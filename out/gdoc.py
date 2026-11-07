@@ -6,6 +6,8 @@ Auth is the user's own gcloud login with Drive access, run once by the user:
     gcloud auth login --enable-gdrive-access
 The doc's id and link are kept beside the .docx in <slug>.gdoc.json, so a re-run replaces that
 doc's content instead of making a duplicate. The doc stays private to the account: nothing is shared.
+A new doc is filed in the "English books" folder of My Drive (made if missing); only newly
+translated books go there, and a refresh never moves a doc.
 
 Google Docs ignores custom paragraph styles, so the uploaded copy has the scripture styles'
 formatting (font, size, alignment, spacing) written onto each of their paragraphs and runs.
@@ -17,6 +19,7 @@ import pathlib
 import re
 import subprocess
 import urllib.error
+import urllib.parse
 import urllib.request
 import uuid
 import zipfile
@@ -25,6 +28,7 @@ DOCX = "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
 UPLOAD = "https://www.googleapis.com/upload/drive/v3/files"
 LOGIN = "gcloud auth login --enable-gdrive-access"
 _FIELDS = "fields=id,webViewLink"
+FOLDER = "English books"
 _INLINE_STYLES = ("QuranArabic", "QuranEnglish", "HadithArabic", "HadithEnglish")
 _EMPTY = re.compile(r"<w:[^>]*/>")   # the styles' children are all self-closing elements
 
@@ -89,8 +93,23 @@ def _send(method, url, body, content_type, token):
         return json.load(r)
 
 
+def _folder_id(token):
+    """Id of the FOLDER in My Drive, made on first use. New books go there; older ones are not moved."""
+    files = "https://www.googleapis.com/drive/v3/files"
+    q = ("name='%s' and mimeType='application/vnd.google-apps.folder' and trashed=false "
+         "and 'root' in parents" % FOLDER)
+    req = urllib.request.Request(files + "?" + urllib.parse.urlencode({"q": q, "fields": "files(id)"}),
+                                 headers={"Authorization": "Bearer " + token})
+    with urllib.request.urlopen(req) as r:
+        found = json.load(r)["files"]
+    if found:
+        return found[0]["id"]
+    meta = {"name": FOLDER, "mimeType": "application/vnd.google-apps.folder"}
+    return _send("POST", files + "?fields=id", json.dumps(meta).encode(), "application/json", token)["id"]
+
+
 def upload(docx, title, token):
-    """Create the Google Doc, or replace the content of the one recorded in <slug>.gdoc.json."""
+    """Create the Google Doc in FOLDER, or replace the content of the one recorded in <slug>.gdoc.json."""
     docx = pathlib.Path(docx)
     record = docx.with_suffix(".gdoc.json")
     data = _inline_styles(docx.read_bytes())
@@ -103,7 +122,8 @@ def upload(docx, title, token):
             if e.code != 404:  # 404: the user deleted that doc, so make a new one
                 raise
     boundary = uuid.uuid4().hex
-    meta = json.dumps({"name": title, "mimeType": "application/vnd.google-apps.document"})
+    meta = json.dumps({"name": title, "mimeType": "application/vnd.google-apps.document",
+                       "parents": [_folder_id(token)]})
     body = ("--%s\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n%s\r\n"
             "--%s\r\nContent-Type: %s\r\n\r\n" % (boundary, meta, boundary, DOCX)).encode()
     body += data + ("\r\n--%s--\r\n" % boundary).encode()

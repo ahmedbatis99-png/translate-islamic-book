@@ -98,7 +98,8 @@ one run: `runs/<slug>/`, with `<work>` = `runs/<slug>/work`. First time here: `.
 11. **Report.** Give the user `output/<slug>.pdf`, `.docx`, `.html` and `review.md`.
     - **Google Doc, only when the user asks:** add `--gdoc` to `finish_book`, or for a book
       already rendered run `python -m out.gdoc runs/<slug>/output/<slug>.docx --title "<title>"`.
-      It uploads to the user's own Drive as a private Google Doc and prints the link; a re-run
+      It uploads to the user's own Drive as a private Google Doc in the "English books" folder (only
+      newly translated books go there) and prints the link; a re-run
       refreshes the same doc. It needs a one-time `gcloud auth login --enable-gdrive-access` that
       the USER runs (never run a login for them).
 

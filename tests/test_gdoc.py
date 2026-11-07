@@ -20,41 +20,58 @@ def _docx(path):
 
 
 class _Drive:
-    """Stands in for urlopen: records each request, answers like Drive v3."""
+    """Stands in for urlopen: records each request, answers like Drive v3. A GET is the folder
+    lookup and finds `folders`; every other successful call creates "doc<n>"."""
 
-    def __init__(self, fail_patch=None):
-        self.calls, self.fail_patch = [], fail_patch
+    def __init__(self, fail_patch=None, folders=({"id": "fold1"},)):
+        self.calls, self.fail_patch, self.folders, self.n = [], fail_patch, list(folders), 0
 
     def __call__(self, req):
         self.calls.append(req)
+        if req.get_method() == "GET":
+            return io.BytesIO(json.dumps({"files": self.folders}).encode())
         if req.get_method() == "PATCH" and self.fail_patch:
             raise urllib.error.HTTPError(req.full_url, self.fail_patch, "x", {}, io.BytesIO(b"{}"))
-        n = len(self.calls)
-        return io.BytesIO(json.dumps({"id": "doc%d" % n,
-                                      "webViewLink": "https://docs/doc%d" % n}).encode())
+        self.n += 1
+        return io.BytesIO(json.dumps({"id": "doc%d" % self.n,
+                                      "webViewLink": "https://docs/doc%d" % self.n}).encode())
 
 
-def test_create_then_refresh_same_doc(tmp_path, monkeypatch):
+def test_create_in_folder_then_refresh_same_doc(tmp_path, monkeypatch):
     docx = tmp_path / "book.docx"
     _docx(docx)
     drive = _Drive()
     monkeypatch.setattr(gdoc.urllib.request, "urlopen", drive)
 
     doc = gdoc.upload(docx, "The Book", "tok")
-    first = drive.calls[0]
-    assert first.get_method() == "POST" and "uploadType=multipart" in first.full_url
-    assert first.get_header("Authorization") == "Bearer tok"
-    assert b'"mimeType": "application/vnd.google-apps.document"' in first.data
-    assert b'"name": "The Book"' in first.data and b"PK\x03\x04" in first.data
+    lookup, create = drive.calls
+    assert lookup.get_method() == "GET" and "English+books" in lookup.full_url
+    assert create.get_method() == "POST" and "uploadType=multipart" in create.full_url
+    assert create.get_header("Authorization") == "Bearer tok"
+    assert b'"mimeType": "application/vnd.google-apps.document"' in create.data
+    assert b'"parents": ["fold1"]' in create.data
+    assert b'"name": "The Book"' in create.data and b"PK\x03\x04" in create.data
     assert json.loads((tmp_path / "book.gdoc.json").read_text()) == {
         "id": "doc1", "url": "https://docs/doc1"}
     assert doc["webViewLink"] == "https://docs/doc1"
 
-    gdoc.upload(docx, "The Book", "tok")  # second run: same doc, new content
-    second = drive.calls[1]
-    assert second.get_method() == "PATCH"
-    assert "/files/doc1?uploadType=media" in second.full_url
-    assert second.data == gdoc._inline_styles(docx.read_bytes())
+    gdoc.upload(docx, "The Book", "tok")  # second run: same doc, new content, not moved
+    refresh = drive.calls[2]
+    assert len(drive.calls) == 3 and refresh.get_method() == "PATCH"
+    assert "/files/doc1?uploadType=media" in refresh.full_url
+    assert refresh.data == gdoc._inline_styles(docx.read_bytes())
+
+
+def test_missing_folder_is_made_first(tmp_path, monkeypatch):
+    docx = tmp_path / "book.docx"
+    _docx(docx)
+    drive = _Drive(folders=())
+    monkeypatch.setattr(gdoc.urllib.request, "urlopen", drive)
+
+    gdoc.upload(docx, "T", "tok")
+    make_folder, create = drive.calls[1:]
+    assert b'"name": "English books"' in make_folder.data and b"folder" in make_folder.data
+    assert b'"parents": ["doc1"]' in create.data      # the folder the fake just made
 
 
 def test_deleted_doc_is_recreated(tmp_path, monkeypatch):
@@ -65,8 +82,8 @@ def test_deleted_doc_is_recreated(tmp_path, monkeypatch):
     monkeypatch.setattr(gdoc.urllib.request, "urlopen", drive)
 
     gdoc.upload(docx, "T", "tok")
-    assert [c.get_method() for c in drive.calls] == ["PATCH", "POST"]
-    assert json.loads((tmp_path / "book.gdoc.json").read_text())["id"] == "doc2"
+    assert [c.get_method() for c in drive.calls] == ["PATCH", "GET", "POST"]
+    assert json.loads((tmp_path / "book.gdoc.json").read_text())["id"] == "doc1"
 
 
 def test_scripture_styles_become_direct_formatting(tmp_path):
