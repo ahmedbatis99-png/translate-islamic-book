@@ -1,11 +1,12 @@
 """Assemble → verify → lint → convert → render one book, in one command.
 
     python -m scripts.finish_book runs/<slug> [--translator NAME] [--edition TEXT]
-                                  [--year YYYY] [--numbered] [--render-anyway]
+                                  [--year YYYY] [--numbered] [--render-anyway] [--gdoc]
 
 Title, author and credit come from the `book` block of <run>/work/glossary.json; flags
 override it. Hadith are cited inline unless --numbered. Nothing is converted or rendered
-while verify or lint report problems, unless --render-anyway.
+while verify or lint report problems, unless --render-anyway. --gdoc also puts the .docx in
+the user's Google Drive as a private Google Doc (see out/gdoc.py; only when the user asks).
 """
 import argparse
 import json
@@ -29,6 +30,8 @@ def main():
     ap.add_argument("--numbered", action="store_true",
                     help="number hadith as a collection instead of citing them inline")
     ap.add_argument("--render-anyway", action="store_true")
+    ap.add_argument("--gdoc", action="store_true",
+                    help="also upload the .docx to Google Drive as a private Google Doc")
     args = ap.parse_args()
 
     run = pathlib.Path(args.run)
@@ -80,6 +83,10 @@ def main():
     if rendered.returncode:
         sys.exit("render failed:\n" + rendered.stderr)
     print("rendered %s" % (output / (slug + ".pdf")))
+    if args.gdoc:
+        from out import gdoc
+        print("google doc %s" % gdoc.publish(output / (slug + ".docx"),
+                                             meta["title_en"])["webViewLink"])
 
 
 if __name__ == "__main__":
