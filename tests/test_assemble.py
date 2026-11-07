@@ -269,7 +269,15 @@ def test_front_matter_translator_and_sacred_note_present():
 
 def test_front_matter_omits_absent_optional_lines():
     fm = front_matter({"title_en": "X", "title_ar": "س", "author_en": "A", "author_ar": "ع"})
-    assert "Edition" not in fm and "Translated by" not in fm
+    assert "Edition" not in fm and "Translated by" not in fm and "Summarized" not in fm
+
+
+def test_front_matter_second_credit_on_cover_and_copyright():
+    fm = front_matter(dict(_META, credit_ar="لخصه واعتنى به: محمد شميس",
+                           credit_en="Summarized and edited by Muhammad Shumays"))
+    cover, rest = fm.split(":::\n\n", 1)
+    assert "محمد شميس" in cover and "Summarized and edited by Muhammad Shumays" in cover
+    assert "Summarized and edited by Muhammad Shumays" in rest.split("{.copyright}", 1)[1]
 
 
 def test_back_matter_is_colophon():

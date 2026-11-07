@@ -67,13 +67,19 @@ def _quran_adjective(meta):
 
 
 def front_matter(meta):
+    # credit_ar/credit_en: an optional second credit the title page prints under the author
+    # (e.g. "Summarized and edited by …"), shown on the cover and the copyright page.
+    credit = ("\n\n%s\n\n%s" % (_ar(meta["credit_ar"]), meta["credit_en"])
+              if meta.get("credit_en") and meta.get("credit_ar") else "")
     cover = ('::: {.cover}\n'
-             '%s\n\n# %s\n\n%s\n\n%s\n:::\n\n'
+             '%s\n\n# %s\n\n%s\n\n%s%s\n:::\n\n'
              % (_ar(meta["title_ar"]), meta["title_en"],
-                _ar(meta["author_ar"]), meta["author_en"]))
+                _ar(meta["author_ar"]), meta["author_en"], credit))
     half = '::: {.half-title}\n%s\n:::\n\n' % meta["title_en"]
     lines = ["::: {.copyright}", "**%s**  " % meta["title_en"],
              "%s  " % meta["author_en"]]
+    if meta.get("credit_en"):
+        lines.append("%s  " % meta["credit_en"])
     if meta.get("translator"):
         lines.append("Translated by %s  " % meta["translator"])
     if meta.get("edition"):
