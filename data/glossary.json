@@ -888,6 +888,10 @@
       "english": "renewal",
       "translit": "tajdid"
     },
+    "التجويد": {
+      "english": "the rules of Qurʾanic recitation",
+      "translit": "tajwīd"
+    },
     "التحري": {
       "english": "diligence in verification",
       "translit": "taharri"
@@ -1614,6 +1618,10 @@
       "english": "Paradise (al-Firdaws)",
       "translit": "al-Firdaws"
     },
+    "الفرقان": {
+      "english": "the criterion that distinguishes truth from falsehood",
+      "translit": "al-furqān"
+    },
     "الفسق": {
       "english": "dissoluteness, moral corruption",
       "translit": "fisq"
@@ -1813,6 +1821,10 @@
     "المعراج": {
       "english": "the Night Journey (al-Mi'raj)",
       "translit": "al-Mi'raj"
+    },
+    "المعطلة": {
+      "english": "those who deny the divine attributes",
+      "translit": "muʿaṭṭila"
     },
     "المعلول": {
       "english": "a hadith carrying a hidden defect",

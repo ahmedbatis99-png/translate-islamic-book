@@ -88,6 +88,142 @@
    "new": "(with this message): He",
    "note": "Dataset English typo/OCR damage surfaced in the muslihat run (review.md).",
    "approved": "2026-11-08, user sign-off in the muslihat review"
+  },
+  {
+   "collection": "muslim",
+   "number": 2351,
+   "old": "0 people",
+   "new": "O people",
+   "note": "Dataset English typo/OCR damage surfaced in the reformers-compass run (review.md).",
+   "approved": "2026-11-08, user sign-off in the reformers-compass review"
+  },
+  {
+   "collection": "muslim",
+   "number": 2351,
+   "old": "Iqima",
+   "new": "Iqama",
+   "note": "Dataset English typo/OCR damage surfaced in the reformers-compass run (review.md).",
+   "approved": "2026-11-08, user sign-off in the reformers-compass review"
+  },
+  {
+   "collection": "muslim",
+   "number": 1888,
+   "old": "Qur'in",
+   "new": "Qur'an",
+   "note": "Dataset English typo/OCR damage surfaced in the reformers-compass run (review.md).",
+   "approved": "2026-11-08, user sign-off in the reformers-compass review"
+  },
+  {
+   "collection": "muslim",
+   "number": 1888,
+   "old": "said:Get together. for",
+   "new": "said: Get together, for",
+   "note": "Dataset English typo/OCR damage surfaced in the reformers-compass run (review.md).",
+   "approved": "2026-11-08, user sign-off in the reformers-compass review"
+  },
+  {
+   "collection": "muslim",
+   "number": 153,
+   "old": "is the, removal",
+   "new": "is the removal",
+   "note": "Dataset English typo/OCR damage surfaced in the reformers-compass run (review.md).",
+   "approved": "2026-11-08, user sign-off in the reformers-compass review"
+  },
+  {
+   "collection": "muslim",
+   "number": 4721,
+   "old": "GlorioUS",
+   "new": "Glorious",
+   "note": "Dataset English typo/OCR damage surfaced in the reformers-compass run (review.md).",
+   "approved": "2026-11-08, user sign-off in the reformers-compass review"
+  },
+  {
+   "collection": "muslim",
+   "number": 4721,
+   "old": "mrneritorious",
+   "new": "meritorious",
+   "note": "Dataset English typo/OCR damage surfaced in the reformers-compass run (review.md).",
+   "approved": "2026-11-08, user sign-off in the reformers-compass review"
+  },
+  {
+   "collection": "muslim",
+   "number": 6774,
+   "old": "your\" if\" opens",
+   "new": "your \"if\" opens",
+   "note": "Dataset English typo/OCR damage surfaced in the reformers-compass run (review.md).",
+   "approved": "2026-11-08, user sign-off in the reformers-compass review"
+  },
+  {
+   "collection": "muslim",
+   "number": 6751,
+   "old": "Allahs Messenger",
+   "new": "Allah's Messenger",
+   "note": "Dataset English typo/OCR damage surfaced in the reformers-compass run (review.md).",
+   "approved": "2026-11-08, user sign-off in the reformers-compass review"
+  },
+  {
+   "collection": "muslim",
+   "number": 6751,
+   "old": "said: 0 Allah",
+   "new": "said: O Allah",
+   "note": "Dataset English typo/OCR damage surfaced in the reformers-compass run (review.md).",
+   "approved": "2026-11-08, user sign-off in the reformers-compass review"
+  },
+  {
+   "collection": "muslim",
+   "number": 6911,
+   "old": "Say,\" O Allah",
+   "new": "Say, \"O Allah",
+   "note": "Dataset English typo/OCR damage surfaced in the reformers-compass run (review.md).",
+   "approved": "2026-11-08, user sign-off in the reformers-compass review"
+  },
+  {
+   "collection": "bukhari",
+   "number": 4380,
+   "old": "who Is really",
+   "new": "who is really",
+   "note": "Dataset English typo/OCR damage surfaced in the reformers-compass run (review.md).",
+   "approved": "2026-11-08, user sign-off in the reformers-compass review"
+  },
+  {
+   "collection": "muslim",
+   "number": 4776,
+   "old": "piedge",
+   "new": "pledge",
+   "note": "Dataset English typo/OCR damage surfaced in the reformers-compass run (review.md).",
+   "approved": "2026-11-08, user sign-off in the reformers-compass review"
+  },
+  {
+   "collection": "muslim",
+   "number": 4776,
+   "old": "It another man",
+   "new": "If another man",
+   "note": "Dataset English typo/OCR damage surfaced in the reformers-compass run (review.md).",
+   "approved": "2026-11-08, user sign-off in the reformers-compass review"
+  },
+  {
+   "collection": "muslim",
+   "number": 4776,
+   "old": "When at (the trial) is over",
+   "new": "When that (trial) is over",
+   "note": "Dataset English typo/OCR damage surfaced in the reformers-compass run (review.md).",
+   "approved": "2026-11-08, user sign-off in the reformers-compass review"
+  },
+  {
+   "collection": "muslim",
+   "number": 6264,
+   "old": "said:You",
+   "new": "said: You",
+   "note": "Dataset English typo/OCR damage surfaced in the reformers-compass run (review.md).",
+   "approved": "2026-11-08, user sign-off in the reformers-compass review"
+  },
+  {
+   "collection": "muslim",
+   "number": 1739,
+   "old": "(may peace be upon him and his Companions",
+   "new": "(may peace be upon him) and his Companions",
+   "note": "Dataset English typo/OCR damage surfaced in the reformers-compass run (review.md).",
+   "approved": "2026-11-08, user sign-off in the reformers-compass review"
   }
  ]
 }
