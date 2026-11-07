@@ -369,7 +369,9 @@ def _rendered_copy(md_path):
         md = f.read()
     rendered_path = md_path + ".rendered.md"
     with open(rendered_path, "w", encoding="utf-8") as f:
-        f.write(_transform_markers(md))
+        # The book has no code; a backtick is the dataset English's ʿayn (`Umar), which
+        # pandoc would otherwise pair into a code span. Escape it so it prints as itself.
+        f.write(_transform_markers(md).replace("`", "\\`"))
     m = _TITLE.search(md) or _H1.search(md)
     title = m.group(1) if m else os.path.splitext(os.path.basename(md_path))[0]
     return rendered_path, title

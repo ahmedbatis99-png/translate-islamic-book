@@ -24,6 +24,19 @@ def test_transform_markers_wraps_quran_block_in_styled_divs():
     assert "<!--quran" not in rendered
 
 
+def test_dataset_backtick_ayn_is_not_a_code_span(tmp_path):
+    # sunnah.com English writes ʿayn as a backtick; two in one block must not pair into <code>.
+    md = tmp_path / "book.md"
+    md.write_text("# Chapter\n\n<!--hadith coll=bukhari num=1 conf=1.0 src=dataset-->\n"
+                  "«نص»\n\"`Umar said to Mu`adh, wait\" (Narrated by al-Bukhari 1)\n"
+                  "<!--/hadith-->\n", encoding="utf-8")
+    out = tmp_path / "book.html"
+    convert.to_html(str(md), str(out))
+    html = out.read_text(encoding="utf-8")
+    assert "<code>" not in html
+    assert "`Umar said to Mu`adh, wait" in html
+
+
 def test_to_html_contains_arabic_and_rtl(tmp_path):
     md = tmp_path / "book.md"
     md.write_text("# Chapter\n\n(بحر نهر) [Al-Fatihah: 1]\n", encoding="utf-8")
