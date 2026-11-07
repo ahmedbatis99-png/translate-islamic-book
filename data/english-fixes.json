@@ -1,4 +1,93 @@
 {
-  "_comment": "Sign-off-gated corrections to the bundled hadith datasets' English (OCR damage, typos). Applied verbatim (old -> new) when the index loads. NEVER add an entry without the user's explicit sign-off — propose candidates under 'English-fix proposals' in the book's review.md first (see SKILL.md, harvest step).",
-  "fixes": []
+ "_comment": "Sign-off-gated corrections to the bundled hadith datasets' English (OCR damage, typos). Applied verbatim (old -> new) when the index loads. NEVER add an entry without the user's explicit sign-off — propose candidates under 'English-fix proposals' in the book's review.md first (see SKILL.md, harvest step).",
+ "fixes": [
+  {
+   "collection": "muslim",
+   "number": 4680,
+   "old": "Abiu Talha",
+   "new": "Abu Talha",
+   "note": "Dataset English typo/OCR damage surfaced in the muslihat run (review.md).",
+   "approved": "2026-11-08, user sign-off in the muslihat review"
+  },
+  {
+   "collection": "muslim",
+   "number": 6378,
+   "old": "Therupon",
+   "new": "Thereupon",
+   "note": "Dataset English typo/OCR damage surfaced in the muslihat run (review.md).",
+   "approved": "2026-11-08, user sign-off in the muslihat review"
+  },
+  {
+   "collection": "muslim",
+   "number": 4433,
+   "old": "sacr ficed",
+   "new": "sacrificed",
+   "note": "Dataset English typo/OCR damage surfaced in the muslihat run (review.md).",
+   "approved": "2026-11-08, user sign-off in the muslihat review"
+  },
+  {
+   "collection": "muslim",
+   "number": 2160,
+   "old": "walling",
+   "new": "wailing",
+   "note": "Dataset English typo/OCR damage surfaced in the muslihat run (review.md).",
+   "approved": "2026-11-08, user sign-off in the muslihat review"
+  },
+  {
+   "collection": "muslim",
+   "number": 7511,
+   "old": "0 mother",
+   "new": "O mother",
+   "note": "Dataset English typo/OCR damage surfaced in the muslihat run (review.md).",
+   "approved": "2026-11-08, user sign-off in the muslihat review"
+  },
+  {
+   "collection": "muslim",
+   "number": 4724,
+   "old": "shal be questioned",
+   "new": "shall be questioned",
+   "note": "Dataset English typo/OCR damage surfaced in the muslihat run (review.md).",
+   "approved": "2026-11-08, user sign-off in the muslihat review"
+  },
+  {
+   "collection": "muslim",
+   "number": 6928,
+   "old": "Mes- senger",
+   "new": "Messenger",
+   "note": "Dataset English typo/OCR damage surfaced in the muslihat run (review.md).",
+   "approved": "2026-11-08, user sign-off in the muslihat review"
+  },
+  {
+   "collection": "muslim",
+   "number": 1056,
+   "old": "cry. ing",
+   "new": "crying",
+   "note": "Dataset English typo/OCR damage surfaced in the muslihat run (review.md).",
+   "approved": "2026-11-08, user sign-off in the muslihat review"
+  },
+  {
+   "collection": "muslim",
+   "number": 7116,
+   "old": "can get. into",
+   "new": "can get into",
+   "note": "Dataset English typo/OCR damage surfaced in the muslihat run (review.md).",
+   "approved": "2026-11-08, user sign-off in the muslihat review"
+  },
+  {
+   "collection": "muslim",
+   "number": 6610,
+   "old": "said to him:I heard",
+   "new": "said to him: I heard",
+   "note": "Dataset English typo/OCR damage surfaced in the muslihat run (review.md).",
+   "approved": "2026-11-08, user sign-off in the muslihat review"
+  },
+  {
+   "collection": "muslim",
+   "number": 2669,
+   "old": "(with this message):He",
+   "new": "(with this message): He",
+   "note": "Dataset English typo/OCR damage surfaced in the muslihat run (review.md).",
+   "approved": "2026-11-08, user sign-off in the muslihat review"
+  }
+ ]
 }

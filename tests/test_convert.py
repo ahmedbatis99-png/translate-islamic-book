@@ -37,6 +37,14 @@ def test_dataset_backtick_ayn_is_not_a_code_span(tmp_path):
     assert "`Umar said to Mu`adh, wait" in html
 
 
+def test_reference_docx_arabic_styles_set_main_font():
+    # Google Docs ignores Word's complex-script-only font (w:cs) and would fall back to a
+    # generic Arabic face; naming the font for all ranges keeps Amiri/Amiri Quran there too.
+    with zipfile.ZipFile(convert._REFERENCE_DOCX) as z:
+        styles = z.read("word/styles.xml").decode("utf-8")
+    assert 'w:ascii="Amiri Quran"' in styles and 'w:ascii="Amiri"' in styles
+
+
 def test_to_html_contains_arabic_and_rtl(tmp_path):
     md = tmp_path / "book.md"
     md.write_text("# Chapter\n\n(بحر نهر) [Al-Fatihah: 1]\n", encoding="utf-8")
