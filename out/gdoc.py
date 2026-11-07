@@ -6,19 +6,69 @@ Auth is the user's own gcloud login with Drive access, run once by the user:
     gcloud auth login --enable-gdrive-access
 The doc's id and link are kept beside the .docx in <slug>.gdoc.json, so a re-run replaces that
 doc's content instead of making a duplicate. The doc stays private to the account: nothing is shared.
+
+Google Docs ignores custom paragraph styles, so the uploaded copy has the scripture styles'
+formatting (font, size, alignment, spacing) written onto each of their paragraphs and runs.
 """
 import argparse
+import io
 import json
 import pathlib
+import re
 import subprocess
 import urllib.error
 import urllib.request
 import uuid
+import zipfile
 
 DOCX = "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
 UPLOAD = "https://www.googleapis.com/upload/drive/v3/files"
 LOGIN = "gcloud auth login --enable-gdrive-access"
 _FIELDS = "fields=id,webViewLink"
+_INLINE_STYLES = ("QuranArabic", "QuranEnglish", "HadithArabic", "HadithEnglish")
+_EMPTY = re.compile(r"<w:[^>]*/>")   # the styles' children are all self-closing elements
+
+
+def _style_props(styles_xml, sid):
+    """The self-closing pPr and rPr children of style `sid` (pStyle itself excluded)."""
+    m = re.search(r'<w:style [^>]*w:styleId="%s".*?</w:style>' % sid, styles_xml, re.S)
+    if not m:
+        return [], []
+    ppr = re.search(r"<w:pPr>(.*?)</w:pPr>", m.group(0), re.S)
+    rpr = re.search(r"<w:rPr>(.*?)</w:rPr>", m.group(0), re.S)
+    return (_EMPTY.findall(ppr.group(1)) if ppr else []), (_EMPTY.findall(rpr.group(1)) if rpr else [])
+
+
+def _merge(existing, extra):
+    """Append the `extra` elements whose tag `existing` does not already carry."""
+    have = set(re.findall(r"<(w:\w+)", existing))
+    return existing + "".join(e for e in extra if re.match(r"<(w:\w+)", e).group(1) not in have)
+
+
+def _inline_styles(docx_bytes):
+    """A copy of the docx with the scripture styles applied as direct formatting."""
+    src = zipfile.ZipFile(io.BytesIO(docx_bytes))
+    styles = src.read("word/styles.xml").decode("utf-8")
+    props = {sid: _style_props(styles, sid) for sid in _INLINE_STYLES}
+
+    def para(m):
+        p = m.group(0)
+        sid = next((s for s in _INLINE_STYLES if 'w:pStyle w:val="%s"' % s in p), None)
+        if not sid:
+            return p
+        ppr, rpr = props[sid]
+        p = re.sub(r"<w:pPr>(.*?)</w:pPr>", lambda x: "<w:pPr>%s</w:pPr>" % _merge(x.group(1), ppr), p, 1, re.S)
+        return re.sub(r"<w:r>(?:<w:rPr>(.*?)</w:rPr>)?",
+                      lambda x: "<w:r><w:rPr>%s</w:rPr>" % _merge(x.group(1) or "", rpr), p, flags=re.S)
+
+    out = io.BytesIO()
+    with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as dst:
+        for item in src.infolist():
+            data = src.read(item.filename)
+            if item.filename in ("word/document.xml", "word/footnotes.xml"):
+                data = re.sub(r"<w:p[ >].*?</w:p>", para, data.decode("utf-8"), flags=re.S).encode("utf-8")
+            dst.writestr(item, data)
+    return out.getvalue()
 
 
 def _token():
@@ -43,7 +93,7 @@ def upload(docx, title, token):
     """Create the Google Doc, or replace the content of the one recorded in <slug>.gdoc.json."""
     docx = pathlib.Path(docx)
     record = docx.with_suffix(".gdoc.json")
-    data = docx.read_bytes()
+    data = _inline_styles(docx.read_bytes())
     if record.exists():
         doc_id = json.loads(record.read_text(encoding="utf-8"))["id"]
         try:
