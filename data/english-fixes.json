@@ -376,6 +376,46 @@
    "new": "came to him and said: What",
    "note": "Missing space after the colon; Muslim 2125 (ʿAbd al-Baqi); surfaced in the afi-sunna-shakk run (review.md).",
    "approved": "2026-11-08, user sign-off in the afi-sunna-shakk review"
+  },
+  {
+   "collection": "muslim",
+   "number": 5977,
+   "old": "as your predecesor on the Cistern",
+   "new": "as your predecessor on the Cistern",
+   "note": "Spelling typo; Muslim 2296 (ʿAbd al-Baqi); surfaced in the mualajat-quran run (review.md).",
+   "approved": "2026-11-08, user sign-off in the mualajat-quran review"
+  },
+  {
+   "collection": "muslim",
+   "number": 4885,
+   "old": "The souls, of the martyrs",
+   "new": "The souls of the martyrs",
+   "note": "Stray comma; Muslim 1887 (ʿAbd al-Baqi); surfaced in the mualajat-quran run (review.md).",
+   "approved": "2026-11-08, user sign-off in the mualajat-quran review"
+  },
+  {
+   "collection": "muslim",
+   "number": 4885,
+   "old": "question). they said",
+   "new": "question). They said",
+   "note": "Capitalization after a full stop; Muslim 1887 (ʿAbd al-Baqi); surfaced in the mualajat-quran run (review.md).",
+   "approved": "2026-11-08, user sign-off in the mualajat-quran review"
+  },
+  {
+   "collection": "bukhari",
+   "number": 3698,
+   "old": "He stroke his (other) hand",
+   "new": "He struck his (other) hand",
+   "note": "Wrong past tense (stroke → struck); surfaced in the mualajat-quran run (review.md).",
+   "approved": "2026-11-08, user sign-off in the mualajat-quran review"
+  },
+  {
+   "collection": "bukhari",
+   "number": 4048,
+   "old": "O Allah ! I appeal",
+   "new": "O Allah! I appeal",
+   "note": "Stray space before the exclamation mark; surfaced in the mualajat-quran run (review.md).",
+   "approved": "2026-11-08, user sign-off in the mualajat-quran review"
   }
  ]
 }
