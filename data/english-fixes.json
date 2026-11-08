@@ -264,6 +264,78 @@
    "new": "What is wahn (enervation), Messenger of Allah (ﷺ)? He replied",
    "note": "Dataset English damage surfaced in the anwar-anbiya run (review.md).",
    "approved": "2026-11-08, user sign-off in the anwar-anbiya review"
+  },
+  {
+   "collection": "bukhari",
+   "number": 107,
+   "old": "let him occupy, his seat in Hellfire",
+   "new": "let him occupy his seat in Hellfire",
+   "note": "Dataset English damage surfaced in the tathbit-sunna run (review.md).",
+   "approved": "2026-11-08, user sign-off in the tathbit-sunna review"
+  },
+  {
+   "collection": "muslim",
+   "number": 989,
+   "old": "On this'Abdullah b. Umar",
+   "new": "On this 'Abdullah b. Umar",
+   "note": "Dataset English damage surfaced in the tathbit-sunna run (review.md).",
+   "approved": "2026-11-08, user sign-off in the tathbit-sunna review"
+  },
+  {
+   "collection": "muslim",
+   "number": 989,
+   "old": "reprimanded him to harshly",
+   "new": "reprimanded him so harshly",
+   "note": "Dataset English damage surfaced in the tathbit-sunna run (review.md).",
+   "approved": "2026-11-08, user sign-off in the tathbit-sunna review"
+  },
+  {
+   "collection": "muslim",
+   "number": 989,
+   "old": "(have the audicity)",
+   "new": "(have the audacity)",
+   "note": "Dataset English damage surfaced in the tathbit-sunna run (review.md).",
+   "approved": "2026-11-08, user sign-off in the tathbit-sunna review"
+  },
+  {
+   "collection": "abudawud",
+   "number": 3646,
+   "old": "signalled with his finger to him mouth",
+   "new": "signalled with his finger to his mouth",
+   "note": "Dataset English damage surfaced in the tathbit-sunna run (review.md).",
+   "approved": "2026-11-08, user sign-off in the tathbit-sunna review"
+  },
+  {
+   "collection": "tirmidhi",
+   "number": 3117,
+   "old": "He has a piece of fire wherever that he drives the clouds",
+   "new": "He has a piece of fire with which he drives the clouds",
+   "note": "Dataset English damage surfaced in the tathbit-sunna run (review.md).",
+   "approved": "2026-11-08, user sign-off in the tathbit-sunna review"
+  },
+  {
+   "collection": "bukhari",
+   "number": 6167,
+   "old": "(ﷺ) ) said, \"And will we too be so? The Prophet",
+   "new": "(ﷺ)) said, \"And will we too be so?\" The Prophet",
+   "note": "Dataset English damage surfaced in the tathbit-sunna run (review.md).",
+   "approved": "2026-11-08, user sign-off in the tathbit-sunna review"
+  },
+  {
+   "collection": "bukhari",
+   "number": 6167,
+   "old": "The Prophet (ﷺ) said. \"If this",
+   "new": "The Prophet (ﷺ) said, \"If this",
+   "note": "Dataset English damage surfaced in the tathbit-sunna run (review.md).",
+   "approved": "2026-11-08, user sign-off in the tathbit-sunna review"
+  },
+  {
+   "collection": "tirmidhi",
+   "number": 2050,
+   "old": "The Prophet (S.A.W) cauterized",
+   "new": "The Prophet (ﷺ) cauterized",
+   "note": "Honorific consistency: every other dataset entry writes (ﷺ); surfaced in the tathbit-sunna run (review.md).",
+   "approved": "2026-11-08, user sign-off in the tathbit-sunna review"
   }
  ]
 }
