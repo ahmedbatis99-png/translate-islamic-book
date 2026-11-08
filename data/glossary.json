@@ -709,6 +709,10 @@
       "english": "atheism",
       "translit": "al-ilhad"
     },
+    "الإله": {
+      "english": "deity",
+      "translit": "ilāh"
+    },
     "الإمام": {
       "english": "the ruler (imam)",
       "translit": "imam"
@@ -899,6 +903,10 @@
     "التأصيل": {
       "english": "grounding (a subject) in its foundations",
       "translit": "al-ta'sil"
+    },
+    "التألّه": {
+      "english": "the heart’s devotion to the Deity",
+      "translit": "taʾalluh"
     },
     "التابعون": {
       "english": "the Successors",
@@ -1243,6 +1251,10 @@
     "الديوان": {
       "english": "register (diwan)",
       "translit": "diwan"
+    },
+    "الرابضة": {
+      "english": "one who lies idle",
+      "translit": "rābiḍa"
     },
     "الرافضة": {
       "english": "the Rafidah (Shia)",
@@ -2731,6 +2743,10 @@
     "لذة الايمان": {
       "english": "the sweetness of faith",
       "translit": "ladhdhat al-iman"
+    },
+    "لكع": {
+      "english": "a base, lowly person",
+      "translit": "lukaʿ"
     },
     "متروك": {
       "english": "matruk (discarded — a graver grade of weakness than da'if)",
