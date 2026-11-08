@@ -589,9 +589,17 @@
       "english": "manners",
       "translit": "adab"
     },
+    "الأدلة العقلية والنقلية": {
+      "english": "rational and textual evidence",
+      "translit": "al-adilla al-ʿaqliyya wa-l-naqliyya"
+    },
     "الأربعين النووية": {
       "english": "al-Nawawi's Forty Hadith",
       "translit": "al-Arba'in al-Nawawiyyah"
+    },
+    "الأسئلة النقدية": {
+      "english": "critical questions",
+      "translit": "al-asʾila al-naqdiyya"
     },
     "الأسانيد": {
       "english": "chains of transmission",
@@ -733,6 +741,10 @@
       "english": "scholarly disagreement",
       "translit": "al-ikhtilaf"
     },
+    "الادعاء": {
+      "english": "claim; mere assertion",
+      "translit": "al-iddiʿaʾ"
+    },
     "الاذان": {
       "english": "the call to prayer",
       "translit": "adhan"
@@ -788,6 +800,10 @@
     "الاستهداء بالسنة": {
       "english": "Guided by the Sunnah",
       "translit": "al-Istihda' bi-l-Sunnah"
+    },
+    "الاضطراب المعرفي": {
+      "english": "epistemic confusion",
+      "translit": "al-idtirab al-maʿrifi"
     },
     "الاعتبار": {
       "english": "corroboration [using supporting narrations]",
@@ -975,6 +991,14 @@
     "التفسير": {
       "english": "Qur'anic exegesis",
       "translit": "tafsir"
+    },
+    "التفكير الناقد": {
+      "english": "critical thinking",
+      "translit": "al-tafkir al-naqid"
+    },
+    "التفكيك": {
+      "english": "breaking down (an idea into its parts)",
+      "translit": "al-tafkik"
     },
     "التفويض": {
       "english": "entrustment [of one's affairs to Allah]",
@@ -1187,6 +1211,22 @@
     "الدعوى": {
       "english": "the bare claim",
       "translit": "al-da'wa"
+    },
+    "الدليل": {
+      "english": "evidence (in the triad evidence – inference – conclusion)",
+      "translit": "al-dalil"
+    },
+    "الدليل الحسي": {
+      "english": "sensory evidence",
+      "translit": "al-dalil al-hissi"
+    },
+    "الدليل الخبري": {
+      "english": "report-based evidence",
+      "translit": "al-dalil al-khabari"
+    },
+    "الدليل العقلي": {
+      "english": "rational evidence",
+      "translit": "al-dalil al-ʿaqli"
     },
     "الديوان": {
       "english": "register (diwan)",
@@ -1646,6 +1686,10 @@
       "english": "the fiqh of conduct",
       "translit": "al-fiqh al-suluki"
     },
+    "الفكرة المنتقدة": {
+      "english": "the idea under critique",
+      "translit": "al-fikra al-muntaqada"
+    },
     "الفواطم والعواتك": {
       "english": "the Fatimahs and the 'Awatik",
       "translit": "al-Fawatim wa-l-'Awatik"
@@ -1681,6 +1725,10 @@
     "القراء": {
       "english": "the Qurra' (reciters of the Qur'an)",
       "translit": "al-Qurra'"
+    },
+    "القواعد النقدية": {
+      "english": "the critical rules",
+      "translit": "al-qawaʿid al-naqdiyya"
     },
     "القوة": {
       "english": "strength",
@@ -1846,6 +1894,10 @@
       "english": "logical fallacies",
       "translit": "mughalatat"
     },
+    "المغالطات المنطقية": {
+      "english": "logical fallacies",
+      "translit": "al-mughalatat al-mantiqiyya"
+    },
     "المغالطة": {
       "english": "a fallacy; a sophistical move",
       "translit": "al-mughalatah"
@@ -1937,6 +1989,10 @@
     "النبيذ": {
       "english": "nabidh (a non-intoxicating date or raisin infusion)",
       "translit": "nabidh"
+    },
+    "النتيجة": {
+      "english": "conclusion",
+      "translit": "al-natija"
     },
     "النحو والصرف": {
       "english": "grammar and morphology",
@@ -2457,6 +2513,10 @@
       "english": "Shari'ah-based (shar'i)",
       "translit": "shar'i"
     },
+    "صاحب الشبهة": {
+      "english": "the one raising the specious argument",
+      "translit": "sahib al-shubha"
+    },
     "صالح": {
       "english": "acceptable (salih)",
       "translit": "salih"
@@ -2583,6 +2643,10 @@
     "قصة الغلام والساحر والراهب": {
       "english": "the story of the boy, the sorcerer, and the monk",
       "translit": "qissat al-ghulam wa'l-sahir wa'l-rahib"
+    },
+    "قطعي": {
+      "english": "definitive",
+      "translit": "qatʿi"
     },
     "قلة ذات اليد": {
       "english": "scarcity of means",
