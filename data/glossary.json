@@ -581,6 +581,10 @@
       "english": "selfishness (al-'athara)",
       "translit": "al-'athara"
     },
+    "الأحاديث القدسية": {
+      "english": "the sacred hadiths",
+      "translit": "al-aḥādīth al-qudsiyya"
+    },
     "الأحزاب": {
       "english": "the Confederates",
       "translit": "al-Ahzab"
@@ -1838,6 +1842,10 @@
       "english": "the core priorities",
       "translit": "markaziyyat"
     },
+    "المسانيد": {
+      "english": "collections arranged by Companion",
+      "translit": "masānīd"
+    },
     "المستهزئون": {
       "english": "the mockers",
       "translit": "al-mustahzi'un"
@@ -1849,6 +1857,10 @@
     "المشككون": {
       "english": "those who cast doubt (on Islam); the skeptics",
       "translit": "al-mushakkikun"
+    },
+    "المشهور": {
+      "english": "well-known (hadith type)",
+      "translit": "mashhūr"
     },
     "المصحف": {
       "english": "the written codex of the Qur'an",
@@ -2803,6 +2815,10 @@
     "منقطع": {
       "english": "disconnected (munqati')",
       "translit": "munqati'"
+    },
+    "منكر": {
+      "english": "objectionable (hadith grading)",
+      "translit": "munkar"
     },
     "منكرو السنة": {
       "english": "the deniers of the Sunnah",

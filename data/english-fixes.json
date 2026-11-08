@@ -336,6 +336,46 @@
    "new": "The Prophet (ﷺ) cauterized",
    "note": "Honorific consistency: every other dataset entry writes (ﷺ); surfaced in the tathbit-sunna run (review.md).",
    "approved": "2026-11-08, user sign-off in the tathbit-sunna review"
+  },
+  {
+   "collection": "bukhari",
+   "number": 40,
+   "old": "facing Mecca (Ka'ba).' Hearing",
+   "new": "facing Mecca (Ka'ba).\" Hearing",
+   "note": "Mismatched closing quote (opened with a double quote); surfaced in the afi-sunna-shakk run (review.md).",
+   "approved": "2026-11-08, user sign-off in the afi-sunna-shakk review"
+  },
+  {
+   "collection": "bukhari",
+   "number": 107,
+   "old": "from so and so?\" Az-Zubair",
+   "new": "from so and so?' Az-Zubair",
+   "note": "Mismatched closing quote (opened with a single quote); surfaced in the afi-sunna-shakk run (review.md).",
+   "approved": "2026-11-08, user sign-off in the afi-sunna-shakk review"
+  },
+  {
+   "collection": "bukhari",
+   "number": 178,
+   "old": "(the Prophet (ﷺ) ) about it",
+   "new": "(the Prophet (ﷺ)) about it",
+   "note": "Stray space before the closing parenthesis; surfaced in the afi-sunna-shakk run (review.md).",
+   "approved": "2026-11-08, user sign-off in the afi-sunna-shakk review"
+  },
+  {
+   "collection": "muslim",
+   "number": 1532,
+   "old": "for the people, but If they",
+   "new": "for the people, but if they",
+   "note": "Capitalization typo; Muslim 673 (ʿAbd al-Baqi); surfaced in the afi-sunna-shakk run (review.md).",
+   "approved": "2026-11-08, user sign-off in the afi-sunna-shakk review"
+  },
+  {
+   "collection": "muslim",
+   "number": 5573,
+   "old": "came to him and said:What",
+   "new": "came to him and said: What",
+   "note": "Missing space after the colon; Muslim 2125 (ʿAbd al-Baqi); surfaced in the afi-sunna-shakk run (review.md).",
+   "approved": "2026-11-08, user sign-off in the afi-sunna-shakk review"
   }
  ]
 }
