@@ -71,13 +71,18 @@ def front_matter(meta):
     # (e.g. "Summarized and edited by …"), shown on the cover and the copyright page.
     credit = ("\n\n%s\n\n%s" % (_ar(meta["credit_ar"]), meta["credit_en"])
               if meta.get("credit_en") and meta.get("credit_ar") else "")
+    # subtitle_ar/subtitle_en: the title page's subtitle, set under the title (not in the h1)
+    sub_ar = "\n\n%s" % _ar(meta["subtitle_ar"]) if meta.get("subtitle_ar") else ""
+    sub_en = "\n\n%s" % meta["subtitle_en"] if meta.get("subtitle_en") else ""
     cover = ('::: {.cover}\n'
-             '%s\n\n# %s\n\n%s\n\n%s%s\n:::\n\n'
-             % (_ar(meta["title_ar"]), meta["title_en"],
+             '%s%s\n\n# %s%s\n\n%s\n\n%s%s\n:::\n\n'
+             % (_ar(meta["title_ar"]), sub_ar, meta["title_en"], sub_en,
                 _ar(meta["author_ar"]), meta["author_en"], credit))
     half = '::: {.half-title}\n%s\n:::\n\n' % meta["title_en"]
-    lines = ["::: {.copyright}", "**%s**  " % meta["title_en"],
-             "%s  " % meta["author_en"]]
+    lines = ["::: {.copyright}", "**%s**  " % meta["title_en"]]
+    if meta.get("subtitle_en"):
+        lines.append("*%s*  " % meta["subtitle_en"])
+    lines.append("%s  " % meta["author_en"])
     if meta.get("credit_en"):
         lines.append("%s  " % meta["credit_en"])
     if meta.get("translator"):

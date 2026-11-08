@@ -272,6 +272,14 @@ def test_front_matter_omits_absent_optional_lines():
     assert "Edition" not in fm and "Translated by" not in fm and "Summarized" not in fm
 
 
+def test_front_matter_subtitle_sits_under_the_title_not_in_it():
+    fm = front_matter(dict(_META, subtitle_ar="تأملات", subtitle_en="Reflections on Reform"))
+    cover = fm.split(":::\n\n", 1)[0]
+    assert "# The Reformer's Compass\n" in cover            # the h1 stays the bare title
+    assert cover.index("# The Reformer's Compass") < cover.index("Reflections on Reform")
+    assert "تأملات" in cover and "*Reflections on Reform*" in fm.split("{.copyright}", 1)[1]
+
+
 def test_front_matter_second_credit_on_cover_and_copyright():
     fm = front_matter(dict(_META, credit_ar="لخصه واعتنى به: محمد شميس",
                            credit_en="Summarized and edited by Muhammad Shumays"))
