@@ -517,6 +517,10 @@
       "english": "chain of transmission",
       "translit": "isnad"
     },
+    "إفحام": {
+      "english": "being reduced to silence",
+      "translit": "ifḥām"
+    },
     "إن شاء الله": {
       "english": "in sha' Allah (God willing)",
       "translit": "in sha' Allah"
@@ -875,6 +879,10 @@
     "البلاء": {
       "english": "trial",
       "translit": "bala'"
+    },
+    "البلاغات": {
+      "english": "reports relayed with ‘it has reached us,’ without a chain",
+      "translit": "balāghāt"
     },
     "البناء الفكري": {
       "english": "al-Bina' al-Fikri (educational program)",
@@ -2066,6 +2074,10 @@
       "english": "bearing (direction)",
       "translit": "wijhah"
     },
+    "الوجوه والنظائر": {
+      "english": "words carrying several senses and words used in parallel senses",
+      "translit": "al-wujūh wa-l-naẓāʾir"
+    },
     "الوحي": {
       "english": "revelation",
       "translit": "wahy"
@@ -2321,6 +2333,10 @@
     "حسن الظن": {
       "english": "having a good opinion of Allah",
       "translit": "husn al-zann"
+    },
+    "حسن صحيح": {
+      "english": "good and authentic",
+      "translit": "ḥasan ṣaḥīḥ"
     },
     "حصر": {
       "english": "a strict restriction",

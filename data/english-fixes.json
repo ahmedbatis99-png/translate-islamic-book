@@ -416,6 +416,22 @@
    "new": "O Allah! I appeal",
    "note": "Stray space before the exclamation mark; surfaced in the mualajat-quran run (review.md).",
    "approved": "2026-11-08, user sign-off in the mualajat-quran review"
+  },
+  {
+   "collection": "bukhari",
+   "number": 5090,
+   "old": "you will be a losers",
+   "new": "you will be a loser",
+   "note": "Grammar typo (a losers → a loser); surfaced in the ila-jil run (review.md).",
+   "approved": "2026-11-08, user sign-off in the ila-jil review"
+  },
+  {
+   "collection": "muslim",
+   "number": 6904,
+   "old": "O Allah. I beg of Thee",
+   "new": "O Allah, I beg of Thee",
+   "note": "Full stop for a comma in the vocative; Muslim 2721 (ʿAbd al-Baqi); surfaced in the ila-jil run (review.md).",
+   "approved": "2026-11-08, user sign-off in the ila-jil review"
   }
  ]
 }
