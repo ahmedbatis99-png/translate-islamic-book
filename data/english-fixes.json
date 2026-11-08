@@ -248,6 +248,22 @@
    "new": "envelop you",
    "note": "Dataset English typo surfaced in the sunan-ilahiyya run (review.md).",
    "approved": "2026-11-08, user sign-off in the sunan-ilahiyya review"
+  },
+  {
+   "collection": "abudawud",
+   "number": 4297,
+   "old": "last enervation into your hearts",
+   "new": "cast enervation into your hearts",
+   "note": "Dataset English damage surfaced in the anwar-anbiya run (review.md).",
+   "approved": "2026-11-08, user sign-off in the anwar-anbiya review"
+  },
+  {
+   "collection": "abudawud",
+   "number": 4297,
+   "old": "What is wahn (enervation). Messenger of Allah (ﷺ): He replied",
+   "new": "What is wahn (enervation), Messenger of Allah (ﷺ)? He replied",
+   "note": "Dataset English damage surfaced in the anwar-anbiya run (review.md).",
+   "approved": "2026-11-08, user sign-off in the anwar-anbiya review"
   }
  ]
 }
