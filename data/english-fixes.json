@@ -432,6 +432,22 @@
    "new": "O Allah, I beg of Thee",
    "note": "Full stop for a comma in the vocative; Muslim 2721 (ʿAbd al-Baqi); surfaced in the ila-jil run (review.md).",
    "approved": "2026-11-08, user sign-off in the ila-jil review"
+  },
+  {
+   "collection": "muslim",
+   "number": 1812,
+   "old": "nearneststo Thee",
+   "new": "nearness to Thee",
+   "note": "Two words fused; Muslim 771 (ʿAbd al-Baqi); surfaced in the kamil-sura run (review.md).",
+   "approved": "2026-11-09, user sign-off in the kamil-sura review"
+  },
+  {
+   "collection": "muslim",
+   "number": 3766,
+   "old": "(may peace he upon him) )",
+   "new": "(may peace be upon him)",
+   "note": "Typo 'he' for 'be' and a stray parenthesis; Muslim 1500 (ʿAbd al-Baqi); surfaced in the sabighat-doubts run (review.md).",
+   "approved": "2026-11-09, user sign-off in the sabighat-doubts review"
   }
  ]
 }

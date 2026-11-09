@@ -493,6 +493,10 @@
       "english": "The Lights of the Muhammadan Sunnah",
       "translit": "Anwar al-Sunnah al-Muhammadiyyah"
     },
+    "أهل الذمة": {
+      "english": "non-Muslims living under the covenant of protection of the Muslim state",
+      "translit": "ahl al-dhimma"
+    },
     "أهل السنة": {
       "english": "the adherents of the Sunnah",
       "translit": "Ahl al-Sunnah"
@@ -976,6 +980,10 @@
       "english": "submission (to the revealed command)",
       "translit": "al-taslim"
     },
+    "التشريق": {
+      "english": "the three days following the Day of Sacrifice",
+      "translit": "tashrīq"
+    },
     "التصديق": {
       "english": "affirmation",
       "translit": "tasdiq"
@@ -1047,6 +1055,10 @@
     "التلازم": {
       "english": "entailment; a necessary connection between evidence and conclusion",
       "translit": "al-talazum"
+    },
+    "التلبية": {
+      "english": "the pilgrim’s call of response",
+      "translit": "talbiya"
     },
     "التمائم": {
       "english": "amulets",
@@ -1813,6 +1825,10 @@
     "المؤلفة قلوبهم": {
       "english": "those whose hearts were to be reconciled",
       "translit": "al-mu'allafah qulubuhum"
+    },
+    "المباهلة": {
+      "english": "mutual imprecation",
+      "translit": "mubāhala"
     },
     "المتأخرين": {
       "english": "the later hadith scholars",
@@ -2784,6 +2800,10 @@
       "english": "unknown narrators",
       "translit": "majahil"
     },
+    "محارات العقول": {
+      "english": "what bewilders minds",
+      "translit": "maḥārāt al-ʿuqūl"
+    },
     "محاسبة النفس": {
       "english": "holding oneself to account",
       "translit": "muhasabah"
@@ -2791,6 +2811,10 @@
     "محاسن الإسلام": {
       "english": "the beauties (excellences) of Islam",
       "translit": "mahasin al-Islam"
+    },
+    "محالات العقول": {
+      "english": "what is impossible to minds",
+      "translit": "muḥālāt al-ʿuqūl"
     },
     "محبة": {
       "english": "love",
