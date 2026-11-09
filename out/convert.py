@@ -242,7 +242,7 @@ span[lang="ar"]{font-family:"Amiri","Amiri Quran",serif;font-size:1.06em;unicode
 .cover::after{bottom:9vh;content:"\\2766";border:none;color:var(--rubric);
   width:auto;left:auto;font-size:1.1rem;bottom:7vh}
 .cover [lang="ar"]{font-family:"Amiri","Amiri Quran",serif;display:block;unicode-bidi:isolate}
-.cover>p{margin:0;text-indent:0}
+.cover>p{margin:0;text-indent:0;text-align:center}
 .cover>p:first-of-type [lang="ar"]{        /* Arabic title — the hero */
   font-size:clamp(1.7rem,7vw,3.6rem);line-height:1.45;color:var(--rubric);
   max-width:100%;overflow-wrap:break-word;
