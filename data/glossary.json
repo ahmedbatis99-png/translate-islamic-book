@@ -1594,6 +1594,10 @@
       "english": "the moral integrity (of a narrator)",
       "translit": "al-'adalah"
     },
+    "العريف": {
+      "english": "the group’s overseer",
+      "translit": "ʿarīf"
+    },
     "العزة": {
       "english": "dignity",
       "translit": "izzah"
@@ -1749,6 +1753,10 @@
     "القراء": {
       "english": "the Qurra' (reciters of the Qur'an)",
       "translit": "al-Qurra'"
+    },
+    "القرن": {
+      "english": "generation",
+      "translit": "qarn"
     },
     "القواعد النقدية": {
       "english": "the critical rules",
