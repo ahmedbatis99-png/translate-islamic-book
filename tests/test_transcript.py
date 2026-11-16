@@ -48,3 +48,11 @@ def test_dropped_speech_and_a_missing_block_fail(tmp_path):
     assert any("no transcript for blocks [1]" in p for p in problems)
     assert any("block 0: only" in p for p in problems)
     assert not (run / "output" / "l1.ar.md").exists()
+
+
+def test_brackets_and_markup_cannot_hide_text_from_the_check(tmp_path):
+    run = _run(tmp_path, ["قال الله تعالى [وهذا كلام طويل أضافه المفرغ هنا] <b>x</b>",
+                          "قال النبي ﷺ في الحديث."])
+    problems, _ = check_run(run, _Quran(), write=False)
+    assert any("too long for an editor's note" in p for p in problems)
+    assert any("non-Arabic text or markup" in p for p in problems)

@@ -31,6 +31,8 @@ _QURAN_REF = re.compile(r"(\d+):(\d+)(?:\s*[-–]\s*(\d+))?")
 _HADITH_REF = re.compile(r"([a-z]+)\s+(\d+)")
 _YOUTUBE = re.compile(r"(?:v=|youtu\.be/)([\w-]{11})")
 _TERMINAL = ".؟?!…"
+_FOREIGN = re.compile(r"[A-Za-z<>]|\]\(")       # Latin, HTML, markdown links
+MAX_NOTE_WORDS = 3                                # [؟] / [غير واضح] / [الأعمال]
 CONTEXT_SEGS = 3
 
 # Skeleton similarity with the captions, per block. Calibrated on the riyad-01 pilot.
@@ -100,7 +102,14 @@ def check_block(run, n, quran_index, data=None):
     path = _block_path(run, n)
     if not path.exists() or not path.read_text(encoding="utf-8").strip():
         return ["block %d: no transcript (%s)" % (n, path)], [], None
-    text, problems, verses = expand(path.read_text(encoding="utf-8"), quran_index)
+    source = path.read_text(encoding="utf-8")
+    text, problems, verses = expand(source, quran_index)
+    # The skeleton check skips brackets and markers, so keep them from hiding speech or markup.
+    bare = QURAN_MARKER.sub(" ", source)
+    problems += ["[%s] is too long for an editor's note (at most %d words)" % (b, MAX_NOTE_WORDS)
+                 for b in re.findall(r"\[([^\]]*)\]", bare) if len(b.split()) > MAX_NOTE_WORDS]
+    if _FOREIGN.search(bare):
+        problems.append("non-Arabic text or markup: %r" % _FOREIGN.search(bare)[0])
     problems = ["block %d: %s" % (n, p) for p in problems]
     paras = _paragraphs(text)
 

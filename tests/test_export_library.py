@@ -26,3 +26,14 @@ def test_only_gated_runs_reach_the_library_and_the_index(tmp_path, monkeypatch):
     assert not (tmp_path / "library" / "lectures").exists()
     readme = (tmp_path / "library" / "README.md").read_text(encoding="utf-8")
     assert "*One*" in readme and "riyad-01" not in readme
+
+
+def test_a_failing_run_keeps_its_last_good_copy_and_says_so(tmp_path, monkeypatch):
+    book = tmp_path / "runs" / "b1"
+    (book / "work").mkdir(parents=True)
+    (book / "work" / "glossary.json").write_text('{"book": {"title_en": "A | B", "title_ar": "ا"}}')
+    (tmp_path / "library" / "books" / "b1").mkdir(parents=True)
+    monkeypatch.setattr(lib, "BOOKS", ["b1"])
+    lib.export(tmp_path / "library", tmp_path / "runs", (lambda r: ["broken"], lambda r: []))
+    readme = (tmp_path / "library" / "README.md").read_text(encoding="utf-8")
+    assert "held back" in readme and "*A / B*" in readme
