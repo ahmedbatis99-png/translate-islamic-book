@@ -116,10 +116,13 @@ rules, marked ours.
 - **Islamic accuracy wins over storytelling.** Keep the meanings of verses, hadith, opinions and
   terms; never invent, alter or misattribute. Where the sources conflict, keep both and list it
   under flags; never silently pick one.
+- **Length follows the material.** Never compress arguments to hit a running time (Prompt #3:
+  no summarizing for brevity). If keeping every point at a talking pace runs past about forty
+  minutes, keep the script whole and propose a split into parts, at chapter breaks, under flags.
 - **Chapters:** `## CHAPTER 1 — <Compelling, descriptive title>`, using natural search keywords,
   one per meaningful shift, no timestamps.
 - **Outputs:** `video/v1-merged.md` holds only the script. `video/show-notes.md` (same `# ` title)
-  holds, from the final script only: **Summary** (2–3 sentences), **Key takeaways**, **SEO
+  holds (Arabic text as `[…]{lang=ar}`), from the final script only: **Summary** (2–3 sentences), **Key takeaways**, **SEO
   keywords**, **YouTube description** ending with "Adapted from the lecture «<Arabic title>» by
   Sheikh Ahmad bin Yusuf Al-Sayyid: <the YouTube link in DISPATCH.md>", and **Flags for the
   editor** (conflicts, evidence you could not place, anything uncertain). Check both files.
