@@ -56,6 +56,11 @@ def _book_files(run):
 SHARE_TYPES = (".docx", ".srt", ".md", ".pdf")
 
 
+def _plain(f):
+    """A regular file, not a link that could pull something else into the library."""
+    return f.is_file() and not f.is_symlink()
+
+
 def _lecture_files(run, video_ok=lambda run, name: True, skipped=None):
     """What a lecture's library folder holds. Anything left out for being unchecked or
     stale is added to `skipped` (shown in the library: line)."""
@@ -67,7 +72,7 @@ def _lecture_files(run, video_ok=lambda run, name: True, skipped=None):
     if notes.exists():
         files["transcript-notes.md"] = notes
     # The English YouTube adaptation (skills/adapt-video): drafts that pass scripts.video check.
-    drafts = {md.stem: md for md in sorted((run / "video").glob("*.md"))}
+    drafts = {md.stem: md for md in sorted((run / "video").glob("*.md")) if _plain(md)}
     ok = {name for name in drafts if video_ok(run, name)}
     skipped += ["%s/video/%s.md (fails scripts.video check)" % (run.name, n)
                 for n in sorted(set(drafts) - ok)]
@@ -76,7 +81,7 @@ def _lecture_files(run, video_ok=lambda run, name: True, skipped=None):
     # while that draft still passes and has not changed since the export.
     for f in sorted((out / "video").glob("*.docx")):
         src = next((n for n in drafts if f.name.startswith(LABELS.get(n, n) + " ")), None)
-        if src in ok and f.stat().st_mtime >= drafts[src].stat().st_mtime:
+        if _plain(f) and src in ok and f.stat().st_mtime >= drafts[src].stat().st_mtime:
             files["video/" + f.name] = f
         else:
             skipped.append("%s/video/%s (its draft fails, changed since, or is gone)" % (run.name, f.name))
@@ -84,11 +89,13 @@ def _lecture_files(run, video_ok=lambda run, name: True, skipped=None):
     # translation. Plain files only, and only if made after the last change to either.
     work = run / "work"
     sources = list((work / "transcript").glob("block_*.txt")) + list((work / "translated").glob("block_*.json"))
+    shared = [f for f in sorted((out / "share").glob("*")) if not f.name.startswith(".")]
+    if shared and not sources:                       # nothing to date them against: fail closed
+        skipped.append("%s/share/ (no transcript or translation to check it against)" % run.name)
+        return files
     newest = max((p.stat().st_mtime for p in sources), default=0)
-    for f in sorted((out / "share").glob("*")):
-        if f.name.startswith("."):
-            continue
-        if f.is_symlink() or not f.is_file() or f.suffix.lower() not in SHARE_TYPES:
+    for f in shared:
+        if not _plain(f) or f.suffix.lower() not in SHARE_TYPES:
             skipped.append("%s/share/%s (not a plain document)" % (run.name, f.name))
         elif f.stat().st_mtime < newest:
             skipped.append("%s/share/%s (older than the latest transcript/translation)" % (run.name, f.name))
