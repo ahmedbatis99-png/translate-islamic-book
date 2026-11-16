@@ -33,6 +33,8 @@ You are given a run (`runs/<slug>`) and ONE stage: `draft`, `deepdive`, `merge`,
   Sheikh's mouth. Keep the marks through every stage; `export` turns them into a visible tag for
   the editor and removes them from the final teleprompter file.
 - **Every file starts with `# <video title>`**, the title the draft sets; keep it identical.
+  A draft ends with `## Flags for the editor`: what you left out and why, doubts, anything
+  sensitive the editor should decide.
 - **Finish:** WRITE the file first, then `python -m scripts.video check runs/<slug> <name>` and fix
   every PROBLEM until it prints OK. Its notes list lecture evidence the file doesn't quote — fine
   for a summary, a gap to close in a script. Return a short status: the file, word count, OK, the
@@ -66,7 +68,7 @@ minutes spoken (≈4,000–4,500 words). End with the key takeaway and a reflect
 ## Stage `deepdive` — replaces manual Steps 2–3 → `video/deepdive.md`
 
 An independent second draft. Read Tasks 1–2 of `video/draft.md` and bilingual.md. Do NOT read the
-Task 3 script: the point is a second angle on the same lecture.
+Task 3 script (its flags at the end you may read): the point is a second angle on the same lecture.
 
 Act as an expert researcher and speechwriter and restructure the lecture's core findings into a
 clear, engaging, ready-to-present piece for a general Muslim audience in the West, spoken by ONE
