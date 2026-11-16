@@ -36,6 +36,7 @@ Run every command from this folder. `python` below means `.venv/bin/python`.
 | An Arabic book PDF | `skills/translate-islamic-book/SKILL.md` |
 | A YouTube link, or an Arabic `.srt`/`.vtt` | `skills/translate-srt/SKILL.md` |
 | A post, quote card, link to a post, or a few paragraphs | `skills/translate-post/SKILL.md` |
+| A translated lecture to turn into an English YouTube script | `skills/adapt-video/SKILL.md` |
 
 Read the whole SKILL.md and follow its steps in order. Do not skip the pilot, the reviser pass or
 the gate because the job looks easy. The briefs in `templates/` are binding for whoever does the
