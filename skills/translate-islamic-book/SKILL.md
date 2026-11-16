@@ -95,6 +95,9 @@ one run: `runs/<slug>/`, with `<work>` = `runs/<slug>/work`. First time here: `.
    - **English-fix proposals:** dataset damage this run surfaced, as `data/english-fixes.json`
      entries. Never edit that file without sign-off.
 10. **Gate.** `python -m scripts.gate runs/<slug>` must exit 0 before you call the book finished.
+    When it passes and the team library exists (`../translations-library`, or
+    `$TRANSLATIONS_LIBRARY`), the gate also exports the book there and commits; it prints a
+    `library:` line. Tell the user it is committed, not pushed, and push only when they say so.
 11. **Report.** Give the user `output/<slug>.pdf`, `.docx`, `.html` and `review.md`.
     - **Google Doc, only when the user asks:** add `--gdoc` to `finish_book`, or for a book
       already rendered run `python -m out.gdoc runs/<slug>/output/<slug>.docx --title "<title>"`.

@@ -3,37 +3,66 @@ import json
 import scripts.export_library as lib
 
 
-def test_only_gated_runs_reach_the_library_and_the_index(tmp_path, monkeypatch):
-    runs = tmp_path / "runs"
-    book = runs / "b1"
-    (book / "work").mkdir(parents=True)
-    (book / "output").mkdir()
-    (book / "work" / "glossary.json").write_text(json.dumps(
-        {"book": {"title_en": "One", "title_ar": "واحد"}}, ensure_ascii=False))
+def _book(runs, slug, title="One"):
+    run = runs / slug
+    (run / "work").mkdir(parents=True)
+    (run / "output").mkdir()
+    (run / "work" / "chunks.json").write_text("[]")
+    (run / "work" / "glossary.json").write_text(json.dumps(
+        {"book": {"title_en": title, "title_ar": "واحد"}}, ensure_ascii=False))
     for ext in (".pdf", ".docx", ".html"):
-        (book / "output" / ("b1" + ext)).write_text("x")
-    (book / "source.pdf").write_text("x")
+        (run / "output" / (slug + ext)).write_text("x")
+    (run / "source.pdf").write_text("x")
+
+
+def test_new_finished_runs_go_in_by_themselves_and_unfinished_ones_stay_out(tmp_path):
+    runs, library = tmp_path / "runs", tmp_path / "library"
+    _book(runs, "b1")
+    _book(runs, "bawsala")                          # superseded: in SKIP
     (runs / "riyad-01" / "work").mkdir(parents=True)
-    (tmp_path / "library" / "books" / "old").mkdir(parents=True)
-    monkeypatch.setattr(lib, "BOOKS", ["b1"])
+    (runs / "riyad-01" / "work" / "blocks.json").write_text("{}")
+    (library / "books" / "gone").mkdir(parents=True)
 
-    failed = lib.export(tmp_path / "library", runs, (lambda r: [], lambda r: ["no transcript"]))
+    failed, unfinished = lib.export(library, runs, (lambda r: [], lambda r: ["no transcript"]))
 
-    assert [name for name, _ in failed] == ["riyad-01"]
-    assert sorted(p.name for p in (tmp_path / "library" / "books" / "b1").iterdir()) == [
+    assert failed == [] and unfinished == ["riyad-01"]
+    assert sorted(p.name for p in (library / "books").iterdir()) == ["b1"]
+    assert sorted(p.name for p in (library / "books" / "b1").iterdir()) == [
         "arabic.pdf", "b1.docx", "b1.html", "b1.pdf"]
-    assert not (tmp_path / "library" / "books" / "old").exists()
-    assert not (tmp_path / "library" / "lectures").exists()
-    readme = (tmp_path / "library" / "README.md").read_text(encoding="utf-8")
+    readme = (library / "README.md").read_text(encoding="utf-8")
     assert "*One*" in readme and "riyad-01" not in readme
 
 
-def test_a_failing_run_keeps_its_last_good_copy_and_says_so(tmp_path, monkeypatch):
-    book = tmp_path / "runs" / "b1"
-    (book / "work").mkdir(parents=True)
-    (book / "work" / "glossary.json").write_text('{"book": {"title_en": "A | B", "title_ar": "ا"}}')
-    (tmp_path / "library" / "books" / "b1").mkdir(parents=True)
-    monkeypatch.setattr(lib, "BOOKS", ["b1"])
-    lib.export(tmp_path / "library", tmp_path / "runs", (lambda r: ["broken"], lambda r: []))
-    readme = (tmp_path / "library" / "README.md").read_text(encoding="utf-8")
+def test_a_run_that_breaks_keeps_its_last_good_copy_and_says_so(tmp_path):
+    runs, library = tmp_path / "runs", tmp_path / "library"
+    _book(runs, "b1", title="A | B")
+    (library / "books" / "b1").mkdir(parents=True)
+    failed, _ = lib.export(library, runs, (lambda r: ["broken"], lambda r: []))
+    assert [name for name, _ in failed] == ["b1"]
+    readme = (library / "README.md").read_text(encoding="utf-8")
     assert "held back" in readme and "*A / B*" in readme
+
+
+def test_a_standalone_lecture_gets_the_lectures_section(tmp_path):
+    runs, library = tmp_path / "runs", tmp_path / "library"
+    run = runs / "khulasat-manhaj"
+    (run / "work").mkdir(parents=True)
+    (run / "output").mkdir()
+    (run / "work" / "blocks.json").write_text("{}")
+    (run / "work" / "timeline.json").write_text(json.dumps(
+        {"source": "https://www.youtube.com/watch?v=It2ZvEB83j0", "title": "خلاصة | أحمد السيد"},
+        ensure_ascii=False))
+    for name in ("khulasat-manhaj.ar.md", "khulasat-manhaj.en.srt", "bilingual.md",
+                 "transcript-changes.md"):
+        (run / "output" / name).write_text("x")
+    lib.export(library, runs, (lambda r: [], lambda r: []))
+    assert (library / "lectures" / "other" / "khulasat-manhaj" / "khulasat-manhaj.ar.md").exists()
+    readme = (library / "README.md").read_text(encoding="utf-8")
+    assert "## Lectures · محاضرات (1)" in readme and "|  | خلاصة |" in readme
+
+
+def test_the_library_switch(tmp_path, monkeypatch):
+    monkeypatch.setenv("TRANSLATIONS_LIBRARY", "")
+    assert lib.default_library() is None
+    monkeypatch.setenv("TRANSLATIONS_LIBRARY", str(tmp_path))
+    assert lib.default_library() == tmp_path

@@ -189,9 +189,10 @@ def _edge_verses(source, quran_index):
 
 def lecture_title(run):
     """(title, video URL) from data/series/<series>-playlist.tsv (episode number, video id,
-    title), else the caption file's name, else the slug."""
+    title), else the video title ingest recorded, else the caption file's name, else the slug."""
     run = pathlib.Path(run)
-    source = json.loads((run / "work" / "timeline.json").read_text(encoding="utf-8")).get("source", "")
+    timeline = json.loads((run / "work" / "timeline.json").read_text(encoding="utf-8"))
+    source = timeline.get("source", "")
     series, _, nn = run.name.partition("-")
     tsv = pathlib.Path("data/series") / ("%s-playlist.tsv" % series)
     if tsv.exists() and nn.isdigit():
@@ -201,7 +202,8 @@ def lecture_title(run):
                 return (" | ".join(cols[2].split(" | ")[:2]).strip(),
                         "https://www.youtube.com/watch?v=%s" % cols[1])
     if _YOUTUBE.search(source):
-        return run.name, source
+        # "Title | Speaker" from YouTube: the title part is enough.
+        return (timeline.get("title") or run.name).split(" | ")[0].strip(), source
     name = pathlib.Path(source).stem.split(" [")[0].strip()
     return (name or run.name), ""
 

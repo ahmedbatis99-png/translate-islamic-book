@@ -86,7 +86,11 @@ one run: `runs/<slug>/`. First time here: `./install.sh`.
    update `data/series/<series>.md` (new episode line + any renderings coined this run) and
    commit: `git add data/glossary.json data/glossary-changelog.md editor/glossary.json
    data/series/ && git commit -m "glossary: <slug>"`. `python -m scripts.gate runs/<slug>` must
-   exit 0 before you call the lecture finished.
+   exit 0 before you call the lecture finished. When it passes and the team library exists
+   (`../translations-library`, or `$TRANSLATIONS_LIBRARY`), the gate also exports the lecture
+   there and commits; it prints a `library:` line. Committed, not pushed: push only when the
+   user says so. A new series gets its titles and video links from
+   `data/series/<series>-playlist.tsv` (episode, video id, title), so add one.
 9. **Deliver + sign-off** — give the user `runs/<slug>/output/<slug>.en.srt` and the Arabic
    transcript `output/<slug>.ar.md`, walk them
    through `review.md` (scripture fallbacks, flags, CPS residuals — all timestamped,

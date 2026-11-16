@@ -7,6 +7,7 @@ may call a run done on its own judgment while this exits 1.
 """
 import argparse
 import json
+import os
 import pathlib
 import re
 import sys
@@ -109,6 +110,8 @@ def gate(run_dir):
 def main():
     ap = argparse.ArgumentParser(description="see module docstring")
     ap.add_argument("run")
+    ap.add_argument("--no-library", action="store_true",
+                    help="do not export a passing run into the team library")
     args = ap.parse_args()
     kind, problems, notes = gate(args.run)
     for note in notes:
@@ -117,7 +120,24 @@ def main():
         print("PROBLEM: %s" % problem)
     print("%s %s: %s" % (kind or "run", args.run,
                          "PASS" if not problems else "FAIL (%d problems)" % len(problems)))
+    if not problems and kind in ("book", "lecture") and not args.no_library:
+        update_library(args.run)
     sys.exit(1 if problems else 0)
+
+
+def update_library(run):
+    """A finished run goes straight into the team library (scripts/export_library.py). The
+    run is finished either way, so a library error never changes the gate's answer."""
+    if os.environ.get("PYTEST_CURRENT_TEST"):
+        return
+    from scripts.export_library import default_library, update
+    library = default_library()
+    if library is None:
+        return
+    try:
+        print(update(library, pathlib.Path(run).name)[0])
+    except Exception as e:  # noqa: BLE001 — report, never fail the gate over the library
+        print("library: NOT updated (%s); run python -m scripts.export_library" % e)
 
 
 if __name__ == "__main__":

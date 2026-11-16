@@ -61,6 +61,14 @@ def fetch_json3(url, work, lang="ar"):
     return line_timed
 
 
+def fetch_title(url):
+    """The video's title (for the library index), or '' when yt-dlp cannot say."""
+    done = subprocess.run([sys.executable, "-m", "yt_dlp", "--skip-download", "--print",
+                           "%(title)s", url], capture_output=True, text=True, env=_ytdlp_env())
+    lines = done.stdout.strip().splitlines() if done.returncode == 0 else []
+    return lines[0] if lines else ""
+
+
 def ingest(source, run_dir, pause=0.6, block_sec=180.0, lang="ar"):
     run_dir = pathlib.Path(run_dir)
     work = run_dir / "work"
@@ -83,8 +91,9 @@ def ingest(source, run_dir, pause=0.6, block_sec=180.0, lang="ar"):
     if not words:
         raise SystemExit("no caption words found in %s" % source)
 
+    title = fetch_title(source) if is_url(source) else ""
     (work / "timeline.json").write_text(json.dumps(
-        {"source": str(source), "kind": kind, "words": words}, ensure_ascii=False),
+        {"source": str(source), "title": title, "kind": kind, "words": words}, ensure_ascii=False),
         encoding="utf-8")
     segments = proto_segments(words, pause=pause)
     blocks = make_blocks(segments, target_sec=block_sec)

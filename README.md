@@ -91,10 +91,12 @@ Every run         ─▶ scripts.gate
 Finished runs     ─▶ scripts.export_library ─▶ a separate, private library repo
 ```
 
-Translations are never committed here. `python -m scripts.export_library <dir>` copies every run
-that passes the gate into a separate library repository (books, lecture transcripts and subtitles,
-and a README index) for the people who read and review them. Keep that repository private: the
-books quote copyrighted Qur'an and hadith translations.
+Translations are never committed here. They go to a separate library repository (books, lecture
+transcripts and subtitles, and a README index) for the people who read and review them: when the
+gate passes a run and `../translations-library` (or `$TRANSLATIONS_LIBRARY`) is a git repo, the
+gate exports every finished run into it and commits there. `python -m scripts.export_library`
+does the same by hand. Nothing is pushed. Keep that repository private: the books quote
+copyrighted Qur'an and hadith translations.
 
 The step-by-step workflows live in [`skills/`](skills/):
 [book](skills/translate-islamic-book/SKILL.md),
