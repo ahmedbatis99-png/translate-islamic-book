@@ -188,16 +188,19 @@ def _edge_verses(source, quran_index):
 
 
 def lecture_title(run):
-    """The video title from data/series/*.tsv, else the caption file's name, else the slug."""
+    """(title, video URL) from data/series/<series>-playlist.tsv (episode number, video id,
+    title), else the caption file's name, else the slug."""
     run = pathlib.Path(run)
     source = json.loads((run / "work" / "timeline.json").read_text(encoding="utf-8")).get("source", "")
-    m = _YOUTUBE.search(source)
-    if m:
-        for tsv in sorted(pathlib.Path("data/series").glob("*.tsv")):
-            for line in tsv.read_text(encoding="utf-8").splitlines():
-                cols = re.split(r"\t|\\t", line)   # yt-dlp --print writes a literal \t
-                if len(cols) >= 3 and cols[1] == m[1]:
-                    return " | ".join(cols[2].split(" | ")[:2]).strip(), source
+    series, _, nn = run.name.partition("-")
+    tsv = pathlib.Path("data/series") / ("%s-playlist.tsv" % series)
+    if tsv.exists() and nn.isdigit():
+        for line in tsv.read_text(encoding="utf-8").splitlines():
+            cols = re.split(r"\t|\\t", line)   # yt-dlp --print writes a literal \t
+            if len(cols) >= 3 and cols[0].isdigit() and int(cols[0]) == int(nn):
+                return (" | ".join(cols[2].split(" | ")[:2]).strip(),
+                        "https://www.youtube.com/watch?v=%s" % cols[1])
+    if _YOUTUBE.search(source):
         return run.name, source
     name = pathlib.Path(source).stem.split(" [")[0].strip()
     return (name or run.name), ""
