@@ -12,10 +12,11 @@ CAPTIONS = ["قال الله تعالى قل هو الله احد وهذه ال�
             "قال النبي صلى الله عليه وسلم في الحديث"]
 
 
-def _run(tmp_path, blocks):
+def _run(tmp_path, blocks, captions=None):
+    captions = captions or CAPTIONS
     run = tmp_path / "l1"
     (run / "work" / "transcript").mkdir(parents=True)
-    segments = [{"i": i, "t0": 10.0 * i, "t1": 10.0 * i + 9, "text": t} for i, t in enumerate(CAPTIONS)]
+    segments = [{"i": i, "t0": 10.0 * i, "t1": 10.0 * i + 9, "text": t} for i, t in enumerate(captions)]
     (run / "work" / "blocks.json").write_text(json.dumps({"segments": segments, "blocks": [
         {"n": 0, "s0": 0, "s1": 1, "context": ""}, {"n": 1, "s0": 2, "s1": 2, "context": ""}]}))
     (run / "work" / "timeline.json").write_text('{"source": "x.srt"}')
@@ -56,3 +57,17 @@ def test_brackets_and_markup_cannot_hide_text_from_the_check(tmp_path):
     problems, _ = check_run(run, _Quran(), write=False)
     assert any("too long for an editor's note" in p for p in problems)
     assert any("non-Arabic text or markup" in p for p in problems)
+
+
+def test_a_verse_cut_by_the_block_edge_is_joined_only_when_no_word_is_missing(tmp_path):
+    captions = ["قال تعالى", "قل هو", "الله احد ثم قال كلاما"]
+    run = _run(tmp_path / "joined", ["قال تعالى: <!--quran s=112 a=1-1 w=1-2-->",
+                          "<!--quran s=112 a=1-1 w=3-4--> ثم قال كلامًا."], captions)
+    assert check_run(run, _Quran())[0] == []
+    md = (run / "output" / "l1.ar.md").read_text(encoding="utf-8")
+    assert "﴿قُلۡ هُوَ ٱللَّهُ أَحَدٌ﴾ [الإخلاص: ١] ثم قال" in md
+    run = _run(tmp_path / "gap", ["قال تعالى: <!--quran s=112 a=1-1 w=1-1-->",
+                          "<!--quran s=112 a=1-1 w=3-4--> ثم قال كلامًا."], captions)
+    check_run(run, _Quran())
+    md = (run / "output" / "l1.ar.md").read_text(encoding="utf-8")
+    assert "﴿قُلۡ﴾ [الإخلاص: ١] ﴿ٱللَّهُ أَحَدٌ﴾" in md

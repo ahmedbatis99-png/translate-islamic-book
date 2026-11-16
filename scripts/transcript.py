@@ -167,7 +167,24 @@ def check_block(run, n, quran_index, data=None):
             warnings.append("block %d: %d words %s in one place: «%s»" % (
                 n, max(i2 - i1, j2 - j1), "dropped" if i2 - i1 > j2 - j1 else "added",
                 " ".join((before if i2 - i1 > j2 - j1 else after).split()[:8])))
-    return problems, warnings, {"paras": out_paras, "ratio": ratio, "changes": changes}
+    head, tail = _edge_verses(source, quran_index)
+    return problems, warnings, {"paras": out_paras, "ratio": ratio, "changes": changes,
+                                "head": head, "tail": tail}
+
+
+def _edge_verses(source, quran_index):
+    """The verse marker a block opens / closes with, as (s, a0, a1, w0, w1), or None."""
+    src = source.strip()
+
+    def span(m):
+        words = _ayat_words(quran_index, int(m[1]), int(m[2]), int(m[3])) or []
+        w0, w1 = (int(m[4]), int(m[5])) if m[4] else (1, len(words))
+        return int(m[1]), int(m[2]), int(m[3]), w0, w1
+
+    marks = list(QURAN_MARKER.finditer(src))
+    head = span(marks[0]) if marks and marks[0].start() == 0 else None
+    tail = span(marks[-1]) if marks and marks[-1].end() == len(src) else None
+    return head, tail
 
 
 def lecture_title(run):
@@ -197,13 +214,14 @@ def _stamp(t, source):
 _VERSE_END = re.compile(r"﴾ (\[[^\]]+\])$")
 
 
-def _join(prev, nxt):
-    """Join text across a block edge, closing the seam in a quotation or a verse that the
-    edge cut in two (»+« and ﴾ [ref]+﴿…﴾ [same ref])."""
+def _join(prev, nxt, verse_continues=False):
+    """Join text across a block edge, closing the seam in a quotation (»+«) or in a verse
+    the edge cut in two. A verse is joined only when the second marker picks up at the very
+    next word (verse_continues): a gap means words were not recited, and must stay visible."""
     if prev.endswith("»") and nxt.startswith("«"):
         return prev[:-1] + " " + nxt[1:]
     m = _VERSE_END.search(prev)
-    if m and nxt.startswith("﴿"):
+    if verse_continues and m and nxt.startswith("﴿"):
         rest = nxt[1:].split("﴾ " + m[1], 1)
         if len(rest) == 2 and "﴾" not in rest[0]:
             return prev[:m.start()] + " " + rest[0] + "﴾ " + m[1] + rest[1]
@@ -214,14 +232,17 @@ def render(run, results):
     """Write output/<slug>.ar.md and output/transcript-changes.md from per-block results."""
     run = pathlib.Path(run)
     title, source = lecture_title(run)
-    paras = []
+    paras, tail = [], None
     for res in results:
+        head = res.get("head")
+        continues = bool(tail and head and tail[:3] == head[:3] and tail[4] + 1 == head[3])
         for i, (t, p) in enumerate(res["paras"]):
             # A block can end mid-sentence: carry on into the next block's first paragraph.
             if i == 0 and paras and not paras[-1][1].rstrip("»\"”)").endswith(tuple(_TERMINAL)):
-                paras[-1] = (paras[-1][0], _join(paras[-1][1], p))
+                paras[-1] = (paras[-1][0], _join(paras[-1][1], p, continues))
             else:
                 paras.append((t, p))
+        tail = res.get("tail")
     head = ["<div dir=\"rtl\">", "", "# %s" % title, ""]
     if source.startswith("http"):
         head += ["[رابط المحاضرة](%s)" % source, ""]
