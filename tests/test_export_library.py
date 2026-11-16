@@ -74,8 +74,11 @@ def test_video_scripts_that_pass_their_check_and_share_copies_go_in(tmp_path):
     (run / "work").mkdir(parents=True)
     (run / "work" / "blocks.json").write_text("{}")
     (run / "work" / "timeline.json").write_text('{"source": "x.srt"}')
-    for d in ("video", "output/video", "output/share"):
+    for d in ("video", "output/video", "output/share", "work/transcript"):
         (run / d).mkdir(parents=True)
+    block = run / "work" / "transcript" / "block_000.txt"
+    block.write_text("x")
+    __import__("os").utime(block, (1, 1))           # the share copies below are newer
     for name in ("riyad-01.ar.md", "riyad-01.en.srt", "bilingual.md", "transcript-changes.md"):
         (run / "output" / name).write_text("x")
     (run / "video" / "draft.md").write_text("x")
