@@ -17,6 +17,7 @@ from retrieval.hadith_index import HadithIndex
 from retrieval.quran_index import QuranIndex
 from scripts.block_brief import check as check_block
 from scripts.run_status import chunk_state
+from scripts.transcript import check_run as check_transcript
 from subs.lint import lint_run
 
 
@@ -76,6 +77,16 @@ def gate_lecture(run, work, quran_index, hadith_index):
     linted = lint_run(str(run), master, quran_index, hadith_index)
     problems += linted["problems"]
     notes.append("%d lint warnings" % len(linted["warnings"]))
+    # The clean Arabic transcript is a lecture deliverable too.
+    transcript_problems, transcript_warnings = check_transcript(run, quran_index, write=False)
+    problems += ["transcript: %s" % p for p in transcript_problems]
+    rendered = run / "output" / ("%s.ar.md" % run.name)
+    blocks = list((work / "transcript").glob("block_*.txt"))
+    if not transcript_problems and (not rendered.exists() or any(
+            b.stat().st_mtime > rendered.stat().st_mtime for b in blocks)):
+        problems.append("transcript: output/%s.ar.md missing or stale: run "
+                        "scripts.transcript check %s" % (run.name, run))
+    notes.append("%d transcript warnings" % len(transcript_warnings))
     return problems, notes
 
 

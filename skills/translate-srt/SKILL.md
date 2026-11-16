@@ -66,7 +66,18 @@ one run: `runs/<slug>/`. First time here: `./install.sh`.
    Minors are fixed in place by the reviser; each MAJOR gets one re-translate round (step 4
    for that block, then re-revise it). At whole-lecture scale run this as a Workflow too
    (see **Scale**).
-7. **Finish** — `python -m scripts.finish_lecture runs/<slug>` (assemble → lint → harvest →
+7. **Transcribe** — the clean Arabic transcript (تفريغ) is a deliverable too. Dispatch ONE
+   transcriber subagent for the whole lecture (a mid-tier model is fine; every block is
+   machine-checked against the captions):
+
+   > You are the transcriber for runs/<slug>. Read templates/lecture-transcriber.md and follow
+   > it exactly, blocks 0 to <last>. Work from the repo root with .venv/bin/python.
+
+   Then `python -m scripts.transcript check runs/<slug>`. It writes
+   `output/<slug>.ar.md` and `output/transcript-changes.md` once no block has a problem; read
+   a few paragraphs and the warnings before you accept it. For several lectures, run one
+   transcriber per lecture in parallel waves.
+8. **Finish** — `python -m scripts.finish_lecture runs/<slug>` (assemble → lint → harvest →
    review.md + bilingual.md; also copies `glossary.json`, this run's `bilingual.md` and
    `.en.srt` into `editor/` so the editor app auto-loads them when served). Add `--italics`
    if the user wants quran/hadith cues wrapped in `<i>` tags (standard subtitle convention;
@@ -76,7 +87,8 @@ one run: `runs/<slug>/`. First time here: `./install.sh`.
    commit: `git add data/glossary.json data/glossary-changelog.md editor/glossary.json
    data/series/ && git commit -m "glossary: <slug>"`. `python -m scripts.gate runs/<slug>` must
    exit 0 before you call the lecture finished.
-8. **Deliver + sign-off** — give the user `runs/<slug>/output/<slug>.en.srt`, walk them
+9. **Deliver + sign-off** — give the user `runs/<slug>/output/<slug>.en.srt` and the Arabic
+   transcript `output/<slug>.ar.md`, walk them
    through `review.md` (scripture fallbacks, flags, CPS residuals — all timestamped,
    glossary conflicts). For proofing, offer the editor: `python3 -m http.server 8777` from
    `editor/` auto-loads the current glossary + this run's bilingual review. Conflicts they

@@ -99,6 +99,9 @@ def _lecture(tmp_path, monkeypatch, sentence):
     (work / "translated" / "block_000.json").write_text(json.dumps(
         {"block": 0, "sentences": [sentence], "new_terms": [], "flags": []}), encoding="utf-8")
     (run / "output" / "s1.en.srt").write_text("1\n00:00:00,000 --> 00:00:03,000\nsea river\n")
+    (work / "transcript").mkdir()
+    (work / "transcript" / "block_000.txt").write_text("نص.", encoding="utf-8")
+    (run / "output" / "s1.ar.md").write_text("x")
     (tmp_path / "data").mkdir()
     (tmp_path / "data" / "glossary.json").write_text('{"terms": {}}')
     monkeypatch.chdir(tmp_path)
@@ -116,3 +119,10 @@ def test_a_lecture_claiming_dataset_for_its_own_words_fails(tmp_path, monkeypatc
                                            "src": "dataset", "en": "the ocean"})
     problems = gate_lecture(run, run / "work", _Quran(), _Hadith())[0]
     assert any("not the dataset's wording" in p for p in problems)
+
+
+def test_a_lecture_without_its_transcript_fails(tmp_path, monkeypatch):
+    run = _lecture(tmp_path, monkeypatch, {"segs": [0, 0], "type": "prose", "en": "text"})
+    (run / "work" / "transcript" / "block_000.txt").unlink()
+    problems = gate_lecture(run, run / "work", _Quran(), _Hadith())[0]
+    assert any("no transcript for blocks [0]" in p for p in problems)
