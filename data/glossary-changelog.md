@@ -965,3 +965,56 @@ Seeded 2026-07-13 from translate-islamic-book master (terms + names; structure d
 - senses: الشبهات → specious arguments (creed and apologetics)
 - senses: السنة → a divine norm; God's unchanging way (a single divine law or pattern, singular of sunan)
 - senses: الاعتبار → taking a lesson / drawing an admonition (general use: drawing a lesson)
+
+## 2026-11-16 — khulasat-manhaj
+- names: أفغانستان → Afghanistan
+- names: بورما → Burma
+- names: تركستان الشرقية → East Turkestan
+- names: سوريا → Syria
+- terms: العلوم الشرعية والإسلامية → al-ʿulum al-sharʿiyya wa'l-islamiyya, the sacred and Islamic sciences
+- terms: السياقات الإسلامية → al-siyaqat al-islamiyya, the Islamic contexts
+- terms: الإسلاميين → al-islamiyyun, the Islamists
+- terms: الصعود → al-suʿūd, the rise (of reformative endeavors)
+- terms: الهبوط → al-hubūṭ, the decline (of reformative endeavors)
+- terms: عز الإسلام → ʿizz al-Islam, the glory of Islam
+- terms: الواجب الشرعي → al-wajib al-sharʿi, the Sharia-based obligation
+- terms: الواقع الخاص → al-waqiʿ al-khass, the specific reality (vs. the general reality, الواقع العام)
+- terms: وسيلة شرعية → wasila sharʿiyya, a Sharia-based means
+- terms: المرجعية الأساسية → marjiʿiyya, the basic authoritative frame of reference
+- terms: اتفاق الكلمة → ittifaq al-kalima, agreement of the word
+- terms: توحيد الراية → tawhid al-raya, unification of the banner
+- terms: العاملون للإسلام → al-ʿamilun lil-Islam, those working for Islam
+- terms: سلسلة إحياء منهاج النبوة → silsilat ihya' minhaj al-nubuwwa, the series on the revival of the methodology of Prophethood
+- terms: الدائرة → al-dāʾira, circle (one of the three groupings of the landmarks)
+- terms: السياقات الحركية → al-siyaqat al-harakiyya, activist contexts
+- terms: السياقات الوطنية → al-siyaqat al-wataniyya, national contexts
+- terms: هيمنة الإسلام → hayminat al-Islam, the hegemony of Islam
+- terms: التلقي → al-talaqqī, receiving (the religion)
+- terms: دائرة التلقي / التربية / الإصلاح → dāʾirat al-talaqqī / al-tarbiya / al-iṣlāḥ, the circle of receiving / spiritual formation / reform
+- terms: الهيمنة → al-haymana, dominance (of the Book over life)
+- terms: سبيل المجرمين → sabil al-mujrimin, the way of the criminals
+- terms: الأسماء والصفات → al-asmāʾ wa-l-ṣifāt, the divine names and attributes
+- terms: الكليات الشرعية → al-kulliyyat al-sharʿiyya, the Sharia faculties
+- terms: الطغاة → al-tughat, the tyrants
+- terms: الإبراهيمية → al-Ibrahimiyya, Abrahamic (the Abrahamic-religion idea)
+- terms: الأحرف السبعة → al-aḥruf al-sabʿa, the seven modes of recitation
+- terms: الاستهداء → al-istihdāʾ, seeking guidance
+- names: بيرحاء → Bayruhaʾ (Abu Talha's farm in Madinah)
+- names: ابن عمر → Ibn ʿUmar
+- terms: كيفية الاستهداء بالقرآن → kayfiyyat al-istihdaʾ bi-l-Qurʾan, How to Seek Guidance from the Qur'an
+- terms: الخلافة الراشدة → al-khilafa al-rashida, the Rightly-Guided Caliphate
+- terms: المعاهد الشرعية → al-maʿahid al-sharʿiyya, Sharia institutes
+- terms: العلمنة → al-ʿalmana, secularization
+- terms: فقه الدعوة → fiqh al-daʿwa, the fiqh of calling to Allah
+- terms: احقاق الحق وإبطال الباطل → iḥqāq al-ḥaqq wa-ibṭāl al-bāṭil, establishing the truth and nullifying falsehood
+- names: حصار خيبر → the siege of Khaybar
+- terms: الصادق المصدوق → al-ṣādiq al-maṣdūq, the Truthful, the Believed
+- terms: الخلافة على منهاج النبوة → khilāfa ʿalā minhāj al-nubuwwa, a caliphate upon the methodology of Prophethood
+- terms: الملك العاض → al-mulk al-ʿāḍḍ, biting kingship
+- terms: الملك الجبري → al-mulk al-jabrī, tyrannical kingship
+- terms: النموذج الإسلامي → al-namudhaj al-islami, the Islamic model
+- terms: أهل الكتاب → ahl al-kitab, the People of the Book
+- terms: جمع الكلمة → jamʿ al-kalima, bringing the word together
+- terms: غار ثور → ghar Thawr, the Cave of Thawr
+- terms: الأسباب → al-asbab, the means
+- terms: الكيان المحتل → al-kayan al-muhtall, the occupying entity

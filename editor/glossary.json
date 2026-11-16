@@ -5,6 +5,8 @@
     "أبو أمامة": "Abu Umamah",
     "أبو أمامة صدي بن عجلان الباهلي": "Abu Umamah Sudayy ibn 'Ajlan al-Bahili",
     "أبو أيوب": "Abu Ayyub",
+    "أبو الدرداء": "Abu al-Dardaʾ",
+    "أبو الطاهر السلفي": "Abu Tahir al-Silafi",
     "أبو القاسم": "Abu al-Qasim",
     "أبو القاسم السهيلي": "Abu al-Qasim al-Suhayli",
     "أبو المنذر": "Abu al-Mundhir",
@@ -16,6 +18,7 @@
     "أبو بكر بن حزم": "Abu Bakr ibn Hazm",
     "أبو بكرة نفيع بن الحارث الثقفي": "Abu Bakrah Nufay' ibn al-Harith al-Thaqafi",
     "أبو تميم الجيشاني": "Abu Tamim al-Jayshani",
+    "أبو جهل": "Abu Jahl",
     "أبو حاتم الرازي": "Abu Hatim al-Razi",
     "أبو حذيفة بن عتبة": "Abu Hudhayfah ibn 'Utbah",
     "أبو حمزة": "Abu Hamzah",
@@ -45,20 +48,35 @@
     "أبي بن كعب": "Ubay ibn Ka'b",
     "أحد": "Uhud",
     "أحمد": "Ahmad (a student present)",
+    "أحمد السيد": "Ahmad bin Yusuf Al-Sayyid",
     "أسامة": "Usamah (a student present)",
     "أسامة بن زيد بن حارثة": "Usamah ibn Zayd ibn Harithah",
+    "أسماء بنت أبي بكر": "Asmaʾ bt. Abi Bakr",
+    "أسماء بنت عميس": "Asmaʾ bt. ʿUmays",
+    "أسماء بنت يزيد بن السكن": "Asmaʾ bt. Yazid b. al-Sakan",
     "أسيد": "Usayd (a student present)",
+    "أفغانستان": "Afghanistan",
+    "أم الدرداء": "Umm al-Dardaʾ",
+    "أم حبيبة": "Umm Habiba",
+    "أم حرام": "Umm Haram",
+    "أم حكيم بنت الحارث": "Umm Hakim bt. al-Harith",
     "أم سلمة": "Umm Salamah",
+    "أم سليط": "Umm Salit",
     "أم سليم": "Umm Sulaym",
     "أم عطية": "Umm 'Atiyyah",
+    "أم عمارة": "Umm ʿUmara",
     "أم كلثوم": "Umm Kulthum",
+    "أم كلثوم بنت عقبة": "Umm Kulthum bt. ʿUqba",
+    "أم منيع": "Umm Maniʿ",
     "أمية بن أبي الصلت": "Umayyah ibn Abi al-Salt",
+    "أنس بن مالك": "Anas b. Malik",
     "أهل السنة": "Ahl al-Sunnah",
     "أوطاس": "Awtas",
     "إبراهيم": "Ibrahim",
     "إبراهيم النخعي": "Ibrahim al-Nakha'i",
     "إدريس": "Idris",
     "إسحاق": "Ishaq",
+    "إسطنبول": "Istanbul",
     "إسماعيل": "Isma'il",
     "إسماعيل بن عياش": "Isma'il ibn 'Ayyash",
     "ابن إسحاق": "Ibn Ishaq",
@@ -69,15 +87,22 @@
     "ابن تيمية": "Ibn Taymiyyah",
     "ابن جريج": "Ibn Jurayj",
     "ابن جرير": "Ibn Jarir (i.e., al-Tabari)",
+    "ابن جزي": "Ibn Juzayy",
     "ابن حبان": "Ibn Hibban",
     "ابن حجر": "Ibn Hajar",
     "ابن حزم": "Ibn Hazm",
     "ابن رجب": "Imam Ibn Rajab",
     "ابن سعد": "Ibn Sa'd",
     "ابن عاشور": "Ibn 'Ashur",
+    "ابن عباس": "Ibn ʿAbbas",
+    "ابن عبد البر": "Ibn ʿAbd al-Barr",
     "ابن عدي": "Ibn 'Adi",
+    "ابن عساكر": "Ibn ʿAsakir",
+    "ابن عمر": "Ibn ʿUmar",
     "ابن عيينة": "Ibn 'Uyaynah",
+    "ابن قدامة": "Ibn Qudama",
     "ابن كثير": "Ibn Kathir",
+    "ابن مسعود": "Ibn Masʿud",
     "ابن منظور": "Ibn Manzur",
     "ابن هشام": "Ibn Hisham",
     "ابو داود الطيالسي": "Abu Dawud al-Tayalisi (a narrator in the hadith's chain; distinct from Abu Dawud, compiler of Sunan Abu Dawud)",
@@ -92,6 +117,7 @@
     "الاشعث بن قيس": "al-Ash'ath ibn Qays (a narrator in the hadith's chain)",
     "الاغر ابن يسار المزني": "al-Aghurr ibn Yasar al-Muzani",
     "الامام البخاري": "Imam al-Bukhari",
+    "الباجي": "al-Baji",
     "البخاري": "al-Bukhari",
     "البراء بن عازب": "al-Bara' ibn 'Azib (kunyah Abu 'Umarah)",
     "البزار": "al-Bazzar",
@@ -101,26 +127,32 @@
     "الحاكم": "Imam al-Hakim",
     "الحبشة": "Abyssinia",
     "الحجاج": "al-Hajjaj",
+    "الحديبية": "al-Hudaybiyya",
     "الحر بن قيس": "al-Hurr ibn Qays",
     "الخزرج": "the Khazraj",
     "الخضر": "al-Khidr",
     "الخطابي": "al-Khattabi",
+    "الخطيب البغدادي": "al-Khatib al-Baghdadi",
     "الخلفاء الراشدون": "the Rightly-Guided Caliphs",
     "الخندق": "the Trench (al-Khandaq)",
     "الدارقطني": "al-Daraqutni",
     "الدجال": "the Dajjal",
     "الذهبي": "al-Dhahabi",
+    "الربيع بنت معوذ": "al-Rubayyiʿ bt. Muʿawwidh",
     "الروم": "the Byzantines (al-Rum)",
     "الزبير بن العوام": "al-Zubayr ibn al-'Awwam",
     "الزرقاني": "al-Zurqani",
     "الزركشي": "al-Zarkashi",
     "الزهري": "Imam al-Zuhri",
     "السعدي": "al-Sa'di",
+    "السلفي": "al-Silafi",
+    "السمعاني": "al-Samʿani",
     "السهيلي": "al-Suhayli",
     "الشاطبي": "al-Shatibi",
     "الشافعي": "al-Shafi'i",
     "الشام": "al-Sham (Syria/the Levant)",
     "الشعبي": "al-Sha'bi",
+    "الشفاء بنت عبد الله": "al-Shifaʾ bt. ʿAbd Allah",
     "الشيخ الطريفي": "Shaykh al-Turayfi",
     "الشيخ طارق عوض الله": "Shaykh Tariq 'Awad Allah",
     "الشيخ كشك": "Shaykh Kishk",
@@ -129,6 +161,7 @@
     "الطائف": "Ta'if",
     "الطبراني": "al-Tabarani",
     "الطبري": "al-Tabari",
+    "الطيالسي": "al-Tayalisi",
     "العاص بن وائل": "al-'As ibn Wa'il",
     "العجلوني": "al-'Ajluni",
     "العرنيون": "the 'Uraniyyun (the men of 'Urayna)",
@@ -144,18 +177,21 @@
     "الكعبة": "the Ka'bah",
     "المخزومية": "the Makhzumi woman",
     "المدينة": "Madinah",
+    "المزي": "al-Mizzi",
     "المسجد الاقصى": "al-Aqsa Mosque",
     "المسجد الحرام": "al-Masjid al-Haram",
     "المسيح الدجال": "al-Masih al-Dajjal (the False Messiah)",
     "المعلمي": "al-Mu'allimi",
     "المهدي": "al-Mahdi",
     "النبي": "the Prophet ﷺ",
+    "النجاشي": "the Negus",
     "النسائي": "al-Nasa'i",
     "النعمان بن مقرن": "al-Nu'man ibn Muqrin",
     "النهروان": "Nahrawan",
     "النووي": "Imam al-Nawawi",
     "الواقدي": "al-Waqidi",
     "الوليد بن المغيرة": "al-Walid ibn al-Mughirah",
+    "اليرموك": "Yarmuk",
     "انس": "Anas",
     "بحيرا": "Bahira (the monk)",
     "بدر": "Badr",
@@ -170,7 +206,10 @@
     "بنو أمية": "Banu Umayyah",
     "بنو إسرائيل": "the Children of Israel (Bani Isra'il)",
     "بني سلمة": "Banu Salamah",
+    "بورما": "Burma",
     "بيت المقدس": "Jerusalem (Bayt al-Maqdis)",
+    "بيرحاء": "Bayruhaʾ (Abu Talha's farm in Madinah)",
+    "تركستان الشرقية": "East Turkestan",
     "تفسير السعدي": "Tafsir al-Sa'di",
     "ثابت": "Thabit (a narrator in the hadith's chain)",
     "ثابت بن اقرم": "Thabit ibn Aqram",
@@ -182,12 +221,16 @@
     "جرير بن عبد الله البجلي": "Jarir ibn 'Abdullah al-Bajali",
     "جليبيب": "Julaibib",
     "جهينة": "Juhaynah",
+    "جويرية": "Juwayriya",
+    "حارثة": "Haritha",
     "حذيفة": "Hudhayfah",
     "حسام عبد الله حمشو": "Husam 'Abdullah Hamshu",
     "حسان": "Hassan",
     "حسين شواط": "Husayn Shawat",
+    "حصار خيبر": "the siege of Khaybar",
     "حضرموت": "Hadramawt",
     "حفصة": "Hafsah",
+    "حفصة بنت سيرين": "Hafsa bt. Sirin",
     "حماد بن سلمة": "Hammad ibn Salamah (a narrator in the hadith's chain)",
     "حمزة": "Hamzah (a student present)",
     "حنش الصنعاني": "Hanash al-San'ani",
@@ -208,6 +251,7 @@
     "رضوان": "Ridwan (a student present)",
     "رقية": "Ruqayyah",
     "رقية بنت رسول الله": "Ruqayyah, daughter of the Messenger of Allah ﷺ",
+    "ريطة بنت الحارث": "Rayta bt. al-Harith",
     "زر بن حبيش": "Zirr ibn Hubaysh",
     "زكريا": "Zakariyya",
     "زياد بن عبد الله البكائي": "Ziyad ibn 'Abdullah al-Bakka'i",
@@ -227,6 +271,7 @@
     "سلع": "Sal'",
     "سليم بن عامر": "Sulaym ibn 'Amir",
     "سليمان بن صرد": "Sulayman ibn Sarad",
+    "سمية": "Sumayya",
     "سهل بن حنيف": "Sahl ibn Hunayf",
     "سهلة بنت سهيل": "Sahlah bint Suhayl",
     "سورة آل عمران": "Surat Aal 'Imran",
@@ -240,9 +285,11 @@
     "سورة سبأ": "Surat Saba",
     "سورة غافر": "Surat Ghafir",
     "سورة يونس": "Surat Yunus",
+    "سوريا": "Syria",
     "شداد بن اوس": "Shaddad ibn Aws (kunyah Abu Ya'la)",
     "شعبة بن الحجاج": "Shu'bah ibn al-Hajjaj",
     "شعيب": "Shu'ayb",
+    "شهدة الكاتبة": "Shuhda al-Katiba",
     "صالح": "Salih",
     "صفوان بن عسال": "Safwan ibn 'Assal",
     "صفين": "Siffin",
@@ -272,6 +319,7 @@
     "عبد الله العجيري": "Abdullah al-'Ajiri",
     "عبد الله بن أبي أوفى": "'Abdullah ibn Abi Awfa",
     "عبد الله بن أم مكتوم": "'Abdullah ibn Umm Maktum",
+    "عبد الله بن الزبير": "ʿAbd Allah b. al-Zubayr",
     "عبد الله بن عباس": "'Abdullah ibn 'Abbas",
     "عبد الله بن عثمان بن عامر بن عمرو بن كعب بن سعد بن تيم بن مرة بن كعب بن لؤي بن غالب القرشي التيمي": "Abu Bakr al-Siddiq's full name/lineage",
     "عبد الله بن عمر": "'Abdullah ibn 'Umar",
@@ -283,12 +331,14 @@
     "عبد المطلب": "'Abd al-Muttalib (the Prophet's ﷺ grandfather)",
     "عبد الملك بن هشام المعافري": "'Abd al-Malik ibn Hisham al-Mu'afiri",
     "عبد بن حميد": "'Abd ibn Humayd",
+    "عبيد الله بن جحش": "ʿUbayd Allah b. Jahsh",
     "عتبة بن عبد": "'Utbah ibn 'Abd",
     "عثمان": "Uthman",
     "عثمان بن عفان": "'Uthman ibn 'Affan",
     "عروة بن الزبير": "'Urwah ibn al-Zubayr",
     "عطاء": "'Ata",
     "عطاء بن أبي رباح": "'Ata' ibn Abi Rabah",
+    "عقبة بن أبي معيط": "ʿUqba b. Abi Muʿayt",
     "عكا": "Acre",
     "عكاش ابن محصن": "'Ukkashah ibn Mihsan",
     "عكاشة بن محصن": "'Ukkashah ibn Mihsan",
@@ -302,6 +352,7 @@
     "عمر بن الخطاب": "'Umar ibn al-Khattab",
     "عمر بن عبد العزيز": "'Umar ibn 'Abd al-'Aziz",
     "عمران بن الحصين الخزاعي": "'Imran ibn al-Husayn al-Khuza'i (Abu Nujayd)",
+    "عمرة بنت عبد الرحمن": "ʿAmra bt. ʿAbd al-Rahman",
     "عمرو": "'Amr (a student present)",
     "عمواس": "Amwas",
     "عيسى": "Isa",
@@ -312,6 +363,7 @@
     "غسان": "Ghassan",
     "فاطمة": "Fatimah, daughter of the Prophet ﷺ (distinct from Fatimah bint al-Khattab)",
     "فاطمة بنت الخطاب": "Fatimah bint al-Khattab",
+    "فاطمة بنت قيس": "Fatima bt. Qays",
     "فرعون": "Pharaoh (Fir'awn)",
     "فريد الأنصاري": "Farid al-Ansari",
     "قارون": "Qarun",
@@ -319,11 +371,13 @@
     "قصي": "Qusayy",
     "قيس بن أبي حازم": "Qays ibn Abi Hazim",
     "قيصر": "Caesar",
+    "كريمة المروزية": "Karima al-Marwaziyya",
     "كسرى": "Chosroes",
     "كعب بن مالك": "Ka'b ibn Malik",
     "لوط": "Lut",
     "مؤيد": "Mu'ayyad (a student present)",
     "محمد": "Muhammad",
+    "محمد أكرم الندوي": "Mohammad Akram Nadwi",
     "محمد بن إسحاق": "Muhammad ibn Ishaq",
     "محمد بن إسحاق المطلبي": "Muhammad ibn Ishaq al-Muttalibi",
     "محمد بن بشار": "Muhammad ibn Bashshar (a narrator in the hadith's chain)",
@@ -333,6 +387,7 @@
     "محمد هاشم بن عبد الغفور السندي الحنفي": "Muhammad Hashim ibn 'Abd al-Ghafur al-Sindi al-Hanafi",
     "محمود بن غيلان": "Mahmud ibn Ghaylan",
     "مرارة بن الربيع العمري": "Murarah ibn al-Rabi' al-'Amri",
+    "مسلم": "Muslim",
     "مسلم بن الحجاج": "Muslim ibn al-Hajjaj",
     "مصطفى السباعي": "Mustafa al-Siba'i",
     "مصعب بن سعد": "Mus'ab ibn Sa'd (a narrator in the hadith's chain)",
@@ -340,6 +395,7 @@
     "معاذ": "Mu'adh",
     "معاذ بن أنس": "Mu'adh ibn Anas",
     "معاذ بن جبل": "Mu'adh ibn Jabal",
+    "معاذة العدوية": "Muʿadha al-ʿAdawiyya",
     "معاوية بن صالح": "Mu'awiyah ibn Salih",
     "معن بن يزيد بن الأخنس": "Ma'n ibn Yazid ibn al-Akhnas",
     "مكة": "Makkah",
@@ -348,7 +404,9 @@
     "ميمون بن مهران": "Maymun ibn Mihran",
     "ميمونة": "Maymunah",
     "نجد": "Najd",
+    "نسيبة بنت كعب": "Nusayba bt. Kaʿb",
     "نوح": "Nuh",
+    "نيتشه": "Nietzsche",
     "هارون": "Harun",
     "هامان": "Haman",
     "هرقل": "Heraclius",
@@ -365,10 +423,24 @@
   },
   "structure": {
     "الباب": "Chapter",
+    "الثغر": "Frontline",
+    "الجانب": "Aspect",
+    "الخاتمة": "Conclusion",
+    "الدليل": "Proof",
+    "الدور": "Role",
+    "الشاهد": "Instance",
     "الفصل": "Chapter",
     "القسم": "Part",
     "المبحث": "Chapter",
-    "المطلب": "Section"
+    "المثال": "Example",
+    "المسؤولية": "Responsibility",
+    "المطلب": "Section",
+    "المظلة": "Umbrella",
+    "المعلم": "Landmark",
+    "المقدمة المنهجية": "Methodological Premise",
+    "الواجب": "Duty",
+    "الوصية": "Recommendation",
+    "مقدمة المؤلف": "Author's Introduction"
   },
   "style": "al- (no sun-letter assimilation); ' for ayn/hamza; no macrons; keep صلى الله عليه وسلم as ﷺ. First use, book: *translit* ([ARABIC]{lang=ar dir=rtl}, english). First use, subtitle or post: english (translit). Short form after.",
   "terms": {
@@ -428,9 +500,17 @@
       "english": "The Lights of the Muhammadan Sunnah",
       "translit": "Anwar al-Sunnah al-Muhammadiyyah"
     },
+    "أهل الذمة": {
+      "english": "non-Muslims living under the covenant of protection of the Muslim state",
+      "translit": "ahl al-dhimma"
+    },
     "أهل السنة": {
       "english": "the adherents of the Sunnah",
       "translit": "Ahl al-Sunnah"
+    },
+    "أهل الكتاب": {
+      "english": "the People of the Book",
+      "translit": "ahl al-kitab"
     },
     "أهواء": {
       "english": "base desires (ahwa')",
@@ -452,9 +532,17 @@
       "english": "chain of transmission",
       "translit": "isnad"
     },
+    "إفحام": {
+      "english": "being reduced to silence",
+      "translit": "ifḥām"
+    },
     "إن شاء الله": {
       "english": "in sha' Allah (God willing)",
       "translit": "in sha' Allah"
+    },
+    "اتفاق الكلمة": {
+      "english": "agreement of the word",
+      "translit": "ittifaq al-kalima"
     },
     "اجتهاد": {
       "english": "independent juristic reasoning (ijtihad)",
@@ -467,6 +555,10 @@
     "احرام": {
       "english": "the pilgrim's garb",
       "translit": "ihram"
+    },
+    "احقاق الحق وإبطال الباطل": {
+      "english": "establishing the truth and nullifying falsehood",
+      "translit": "iḥqāq al-ḥaqq wa-ibṭāl al-bāṭil"
     },
     "ازار": {
       "english": "the waist-wrap",
@@ -516,6 +608,14 @@
       "english": "selfishness (al-'athara)",
       "translit": "al-'athara"
     },
+    "الأحاديث القدسية": {
+      "english": "the sacred hadiths",
+      "translit": "al-aḥādīth al-qudsiyya"
+    },
+    "الأحرف السبعة": {
+      "english": "the seven modes of recitation",
+      "translit": "al-aḥruf al-sabʿa"
+    },
     "الأحزاب": {
       "english": "the Confederates",
       "translit": "al-Ahzab"
@@ -524,13 +624,29 @@
       "english": "manners",
       "translit": "adab"
     },
+    "الأدلة العقلية والنقلية": {
+      "english": "rational and textual evidence",
+      "translit": "al-adilla al-ʿaqliyya wa-l-naqliyya"
+    },
     "الأربعين النووية": {
       "english": "al-Nawawi's Forty Hadith",
       "translit": "al-Arba'in al-Nawawiyyah"
     },
+    "الأسئلة النقدية": {
+      "english": "critical questions",
+      "translit": "al-asʾila al-naqdiyya"
+    },
     "الأسانيد": {
       "english": "chains of transmission",
       "translit": "isnad"
+    },
+    "الأسباب": {
+      "english": "the means",
+      "translit": "al-asbab"
+    },
+    "الأسماء والصفات": {
+      "english": "the divine names and attributes",
+      "translit": "al-asmāʾ wa-l-ṣifāt"
     },
     "الأعرابي": {
       "english": "the Bedouin",
@@ -563,6 +679,10 @@
     "الأيام البيضاء": {
       "english": "the White Days",
       "translit": "al-ayyam al-bid"
+    },
+    "الإبراهيمية": {
+      "english": "Abrahamic (the Abrahamic-religion idea)",
+      "translit": "al-Ibrahimiyya"
     },
     "الإتقان": {
       "english": "precision, thoroughness",
@@ -604,6 +724,10 @@
       "english": "Islam",
       "translit": "Islam"
     },
+    "الإسلاميين": {
+      "english": "the Islamists",
+      "translit": "al-islamiyyun"
+    },
     "الإشكال": {
       "english": "the objection (raised difficulty)",
       "translit": "al-ishkal"
@@ -627,6 +751,10 @@
     "الإلحاد": {
       "english": "atheism",
       "translit": "al-ilhad"
+    },
+    "الإله": {
+      "english": "deity",
+      "translit": "ilāh"
     },
     "الإمام": {
       "english": "the ruler (imam)",
@@ -667,6 +795,10 @@
     "الاختلاف": {
       "english": "scholarly disagreement",
       "translit": "al-ikhtilaf"
+    },
+    "الادعاء": {
+      "english": "claim; mere assertion",
+      "translit": "al-iddiʿaʾ"
     },
     "الاذان": {
       "english": "the call to prayer",
@@ -720,9 +852,17 @@
       "english": "uprightness",
       "translit": "istiqamah"
     },
+    "الاستهداء": {
+      "english": "seeking guidance",
+      "translit": "al-istihdāʾ"
+    },
     "الاستهداء بالسنة": {
       "english": "Guided by the Sunnah",
       "translit": "al-Istihda' bi-l-Sunnah"
+    },
+    "الاضطراب المعرفي": {
+      "english": "epistemic confusion",
+      "translit": "al-idtirab al-maʿrifi"
     },
     "الاعتبار": {
       "english": "corroboration [using supporting narrations]",
@@ -791,6 +931,10 @@
       "english": "trial",
       "translit": "bala'"
     },
+    "البلاغات": {
+      "english": "reports relayed with ‘it has reached us,’ without a chain",
+      "translit": "balāghāt"
+    },
     "البناء الفكري": {
       "english": "al-Bina' al-Fikri (educational program)",
       "translit": "al-Bina' al-Fikri"
@@ -807,6 +951,10 @@
       "english": "grounding (a subject) in its foundations",
       "translit": "al-ta'sil"
     },
+    "التألّه": {
+      "english": "the heart’s devotion to the Deity",
+      "translit": "taʾalluh"
+    },
     "التابعون": {
       "english": "the Successors",
       "translit": "tabi'in"
@@ -822,6 +970,10 @@
     "التجديد": {
       "english": "renewal",
       "translit": "tajdid"
+    },
+    "التجويد": {
+      "english": "the rules of Qurʾanic recitation",
+      "translit": "tajwīd"
     },
     "التحري": {
       "english": "diligence in verification",
@@ -871,6 +1023,10 @@
       "english": "submission (to the revealed command)",
       "translit": "al-taslim"
     },
+    "التشريق": {
+      "english": "the three days following the Day of Sacrifice",
+      "translit": "tashrīq"
+    },
     "التصديق": {
       "english": "affirmation",
       "translit": "tasdiq"
@@ -907,6 +1063,14 @@
       "english": "Qur'anic exegesis",
       "translit": "tafsir"
     },
+    "التفكير الناقد": {
+      "english": "critical thinking",
+      "translit": "al-tafkir al-naqid"
+    },
+    "التفكيك": {
+      "english": "breaking down (an idea into its parts)",
+      "translit": "al-tafkik"
+    },
     "التفويض": {
       "english": "entrustment [of one's affairs to Allah]",
       "translit": "tafwid"
@@ -934,6 +1098,14 @@
     "التلازم": {
       "english": "entailment; a necessary connection between evidence and conclusion",
       "translit": "al-talazum"
+    },
+    "التلبية": {
+      "english": "the pilgrim’s call of response",
+      "translit": "talbiya"
+    },
+    "التلقي": {
+      "english": "receiving (the religion)",
+      "translit": "al-talaqqī"
     },
     "التمائم": {
       "english": "amulets",
@@ -1059,6 +1231,10 @@
       "english": "tribal zeal",
       "translit": "hamiyyah"
     },
+    "الحنفاء": {
+      "english": "upright monotheists",
+      "translit": "ḥunafāʾ"
+    },
     "الحور العين": {
       "english": "the wide-eyed maidens (al-hur al-'in)",
       "translit": "al-hur al-'in"
@@ -1091,6 +1267,14 @@
       "english": "the caliphate upon the way of prophethood",
       "translit": "khilafah"
     },
+    "الخلافة الراشدة": {
+      "english": "the Rightly-Guided Caliphate",
+      "translit": "al-khilafa al-rashida"
+    },
+    "الخلافة على منهاج النبوة": {
+      "english": "a caliphate upon the methodology of Prophethood",
+      "translit": "khilāfa ʿalā minhāj al-nubuwwa"
+    },
     "الخمر": {
       "english": "intoxicants; wine",
       "translit": "khamr"
@@ -1102,6 +1286,10 @@
     "الخيار": {
       "english": "the option to cancel the sale (khiyar)",
       "translit": "khiyar"
+    },
+    "الدائرة": {
+      "english": "circle (one of the three groupings of the landmarks)",
+      "translit": "al-dāʾira"
     },
     "الدجال": {
       "english": "the Antichrist",
@@ -1115,9 +1303,29 @@
       "english": "the bare claim",
       "translit": "al-da'wa"
     },
+    "الدليل": {
+      "english": "evidence (in the triad evidence – inference – conclusion)",
+      "translit": "al-dalil"
+    },
+    "الدليل الحسي": {
+      "english": "sensory evidence",
+      "translit": "al-dalil al-hissi"
+    },
+    "الدليل الخبري": {
+      "english": "report-based evidence",
+      "translit": "al-dalil al-khabari"
+    },
+    "الدليل العقلي": {
+      "english": "rational evidence",
+      "translit": "al-dalil al-ʿaqli"
+    },
     "الديوان": {
       "english": "register (diwan)",
       "translit": "diwan"
+    },
+    "الرابضة": {
+      "english": "one who lies idle",
+      "translit": "rābiḍa"
     },
     "الرافضة": {
       "english": "the Rafidah (Shia)",
@@ -1286,6 +1494,18 @@
       "english": "the tooth-stick",
       "translit": "miswak"
     },
+    "السياقات الإسلامية": {
+      "english": "the Islamic contexts",
+      "translit": "al-siyaqat al-islamiyya"
+    },
+    "السياقات الحركية": {
+      "english": "activist contexts",
+      "translit": "al-siyaqat al-harakiyya"
+    },
+    "السياقات الوطنية": {
+      "english": "national contexts",
+      "translit": "al-siyaqat al-wataniyya"
+    },
     "السيرة": {
       "english": "the Prophetic biography",
       "translit": "sirah"
@@ -1373,6 +1593,10 @@
       "english": "the Deafening Blast (a name of the Resurrection)",
       "translit": "al-Sakhkhah"
     },
+    "الصادق المصدوق": {
+      "english": "the Truthful, the Believed",
+      "translit": "al-ṣādiq al-maṣdūq"
+    },
     "الصبر": {
       "english": "patience",
       "translit": "sabr"
@@ -1388,6 +1612,10 @@
     "الصراط": {
       "english": "the Bridge over Hell",
       "translit": "al-Sirat"
+    },
+    "الصعود": {
+      "english": "the rise (of reformative endeavors)",
+      "translit": "al-suʿūd"
     },
     "الصفات": {
       "english": "the divine attributes",
@@ -1429,6 +1657,10 @@
       "english": "al-Tabaqat al-Kubra",
       "translit": "al-Tabaqat al-Kubra"
     },
+    "الطغاة": {
+      "english": "the tyrants",
+      "translit": "al-tughat"
+    },
     "الظلم": {
       "english": "injustice (dhulm)",
       "translit": "dhulm"
@@ -1440,6 +1672,10 @@
     "العام": {
       "english": "the general",
       "translit": "'amm"
+    },
+    "العاملون للإسلام": {
+      "english": "those working for Islam",
+      "translit": "al-ʿamilun lil-Islam"
     },
     "العباقرة": {
       "english": "the prodigies (the master hadith critics)",
@@ -1457,6 +1693,10 @@
       "english": "the moral integrity (of a narrator)",
       "translit": "al-'adalah"
     },
+    "العريف": {
+      "english": "the group’s overseer",
+      "translit": "ʿarīf"
+    },
     "العزة": {
       "english": "dignity",
       "translit": "izzah"
@@ -1468,6 +1708,10 @@
     "العشره المشهود لهم بالجنه": {
       "english": "the ten given the glad tidings of Paradise",
       "translit": "al-'Asharah al-Mubashsharah bi'l-Jannah"
+    },
+    "العصبية": {
+      "english": "group solidarity",
+      "translit": "ʿaṣabiyya"
     },
     "العفاف": {
       "english": "chastity",
@@ -1492,6 +1736,14 @@
     "العلم الشرعي": {
       "english": "sacred knowledge",
       "translit": "al-'ilm al-shar'i"
+    },
+    "العلمنة": {
+      "english": "secularization",
+      "translit": "al-ʿalmana"
+    },
+    "العلوم الشرعية والإسلامية": {
+      "english": "the sacred and Islamic sciences",
+      "translit": "al-ʿulum al-sharʿiyya wa'l-islamiyya"
     },
     "العمل": {
       "english": "action",
@@ -1549,6 +1801,10 @@
       "english": "Paradise (al-Firdaws)",
       "translit": "al-Firdaws"
     },
+    "الفرقان": {
+      "english": "the criterion that distinguishes truth from falsehood",
+      "translit": "al-furqān"
+    },
     "الفسق": {
       "english": "dissoluteness, moral corruption",
       "translit": "fisq"
@@ -1564,6 +1820,10 @@
     "الفقه السلوكي": {
       "english": "the fiqh of conduct",
       "translit": "al-fiqh al-suluki"
+    },
+    "الفكرة المنتقدة": {
+      "english": "the idea under critique",
+      "translit": "al-fikra al-muntaqada"
     },
     "الفواطم والعواتك": {
       "english": "the Fatimahs and the 'Awatik",
@@ -1601,6 +1861,14 @@
       "english": "the Qurra' (reciters of the Qur'an)",
       "translit": "al-Qurra'"
     },
+    "القرن": {
+      "english": "generation",
+      "translit": "qarn"
+    },
+    "القواعد النقدية": {
+      "english": "the critical rules",
+      "translit": "al-qawaʿid al-naqdiyya"
+    },
     "القوة": {
       "english": "strength",
       "translit": "quwwah"
@@ -1625,6 +1893,10 @@
       "english": "disbelief",
       "translit": "kufr"
     },
+    "الكليات الشرعية": {
+      "english": "the Sharia faculties",
+      "translit": "al-kulliyyat al-sharʿiyya"
+    },
     "الكهنة": {
       "english": "soothsayers",
       "translit": "kahin"
@@ -1632,6 +1904,10 @@
     "الكي": {
       "english": "cautery",
       "translit": "kayy"
+    },
+    "الكيان المحتل": {
+      "english": "the occupying entity",
+      "translit": "al-kayan al-muhtall"
     },
     "اللادينيون": {
       "english": "the non-religious (irreligionists)",
@@ -1652,6 +1928,10 @@
     "المؤلفة قلوبهم": {
       "english": "those whose hearts were to be reconciled",
       "translit": "al-mu'allafah qulubuhum"
+    },
+    "المباهلة": {
+      "english": "mutual imprecation",
+      "translit": "mubāhala"
     },
     "المتأخرين": {
       "english": "the later hadith scholars",
@@ -1705,9 +1985,17 @@
       "english": "the authoritative frame of reference",
       "translit": "marja'iyyah"
     },
+    "المرجعية الأساسية": {
+      "english": "the basic authoritative frame of reference",
+      "translit": "marjiʿiyya"
+    },
     "المركزيات": {
       "english": "the core priorities",
       "translit": "markaziyyat"
+    },
+    "المسانيد": {
+      "english": "collections arranged by Companion",
+      "translit": "masānīd"
     },
     "المستهزئون": {
       "english": "the mockers",
@@ -1720,6 +2008,10 @@
     "المشككون": {
       "english": "those who cast doubt (on Islam); the skeptics",
       "translit": "al-mushakkikun"
+    },
+    "المشهور": {
+      "english": "well-known (hadith type)",
+      "translit": "mashhūr"
     },
     "المصحف": {
       "english": "the written codex of the Qur'an",
@@ -1745,9 +2037,17 @@
       "english": "treatment (of the soul)",
       "translit": "al-mu'alajah"
     },
+    "المعاهد الشرعية": {
+      "english": "Sharia institutes",
+      "translit": "al-maʿahid al-sharʿiyya"
+    },
     "المعراج": {
       "english": "the Night Journey (al-Mi'raj)",
       "translit": "al-Mi'raj"
+    },
+    "المعطلة": {
+      "english": "those who deny the divine attributes",
+      "translit": "muʿaṭṭila"
     },
     "المعلول": {
       "english": "a hadith carrying a hidden defect",
@@ -1760,6 +2060,10 @@
     "المغالطات": {
       "english": "logical fallacies",
       "translit": "mughalatat"
+    },
+    "المغالطات المنطقية": {
+      "english": "logical fallacies",
+      "translit": "al-mughalatat al-mantiqiyya"
     },
     "المغالطة": {
       "english": "a fallacy; a sophistical move",
@@ -1800,6 +2104,14 @@
     "الملحمة الكبرى": {
       "english": "the Great Battle",
       "translit": "al-malhamah al-kubra"
+    },
+    "الملك الجبري": {
+      "english": "tyrannical kingship",
+      "translit": "al-mulk al-jabrī"
+    },
+    "الملك العاض": {
+      "english": "biting kingship",
+      "translit": "al-mulk al-ʿāḍḍ"
     },
     "المناظرة": {
       "english": "formal scholarly disputation",
@@ -1853,6 +2165,10 @@
       "english": "nabidh (a non-intoxicating date or raisin infusion)",
       "translit": "nabidh"
     },
+    "النتيجة": {
+      "english": "conclusion",
+      "translit": "al-natija"
+    },
     "النحو والصرف": {
       "english": "grammar and morphology",
       "translit": "nahw and sarf"
@@ -1861,9 +2177,17 @@
       "english": "the elite (vanguard)",
       "translit": "al-nukhbah"
     },
+    "النظر": {
+      "english": "reflective inquiry",
+      "translit": "naẓar"
+    },
     "النفاق": {
       "english": "hypocrisy",
       "translit": "nifaq"
+    },
+    "النموذج الإسلامي": {
+      "english": "the Islamic model",
+      "translit": "al-namudhaj al-islami"
     },
     "النهي عن المنكر": {
       "english": "forbidding what is wrong",
@@ -1872,6 +2196,10 @@
     "النية": {
       "english": "intention",
       "translit": "niyyah"
+    },
+    "الهبوط": {
+      "english": "the decline (of reformative endeavors)",
+      "translit": "al-hubūṭ"
     },
     "الهجرة": {
       "english": "the emigration",
@@ -1905,9 +2233,25 @@
       "english": "identity",
       "translit": "al-hawiyyah"
     },
+    "الهيمنة": {
+      "english": "dominance (of the Book over life)",
+      "translit": "al-haymana"
+    },
+    "الواجب الشرعي": {
+      "english": "the Sharia-based obligation",
+      "translit": "al-wajib al-sharʿi"
+    },
+    "الواقع الخاص": {
+      "english": "the specific reality (vs. the general reality, الواقع العام)",
+      "translit": "al-waqiʿ al-khass"
+    },
     "الوجهة": {
       "english": "bearing (direction)",
       "translit": "wijhah"
+    },
+    "الوجوه والنظائر": {
+      "english": "words carrying several senses and words used in parallel senses",
+      "translit": "al-wujūh wa-l-naẓāʾir"
     },
     "الوحي": {
       "english": "revelation",
@@ -2089,6 +2433,10 @@
       "english": "the abridgment of Sirat Ibn Hisham",
       "translit": "Tahdhib Sirat Ibn Hisham"
     },
+    "توحيد الراية": {
+      "english": "unification of the banner",
+      "translit": "tawhid al-raya"
+    },
     "توفيق": {
       "english": "enabling success",
       "translit": "tawfiq"
@@ -2108,6 +2456,10 @@
     "جامع العلوم والحكم": {
       "english": "The Compendium of Knowledge and Wisdom",
       "translit": "Jami' al-'Ulum wal-Hikam"
+    },
+    "جمع الكلمة": {
+      "english": "bringing the word together",
+      "translit": "jamʿ al-kalima"
     },
     "جوامع الكلم": {
       "english": "comprehensive words",
@@ -2165,6 +2517,10 @@
       "english": "having a good opinion of Allah",
       "translit": "husn al-zann"
     },
+    "حسن صحيح": {
+      "english": "good and authentic",
+      "translit": "ḥasan ṣaḥīḥ"
+    },
     "حصر": {
       "english": "a strict restriction",
       "translit": "hasr"
@@ -2208,6 +2564,10 @@
     "خير القرون": {
       "english": "Khayr al-Qurun (the speaker's earlier lecture series)",
       "translit": "Khayr al-Qurun"
+    },
+    "دائرة التلقي / التربية / الإصلاح": {
+      "english": "the circle of receiving / spiritual formation / reform",
+      "translit": "dāʾirat al-talaqqī / al-tarbiya / al-iṣlāḥ"
     },
     "دار الاسلام": {
       "english": "the abode of Islam",
@@ -2261,9 +2621,17 @@
       "english": "Zad al-Ma'ad",
       "translit": "Zad al-Ma'ad"
     },
+    "سبيل المجرمين": {
+      "english": "the way of the criminals",
+      "translit": "sabil al-mujrimin"
+    },
     "سجود الشكر": {
       "english": "the prostration of gratitude",
       "translit": "sujud al-shukr"
+    },
+    "سلسلة إحياء منهاج النبوة": {
+      "english": "the series on the revival of the methodology of Prophethood",
+      "translit": "silsilat ihya' minhaj al-nubuwwa"
     },
     "سنن": {
       "english": "the recommended practices",
@@ -2368,6 +2736,10 @@
       "english": "Shari'ah-based (shar'i)",
       "translit": "shar'i"
     },
+    "صاحب الشبهة": {
+      "english": "the one raising the specious argument",
+      "translit": "sahib al-shubha"
+    },
     "صالح": {
       "english": "acceptable (salih)",
       "translit": "salih"
@@ -2443,6 +2815,10 @@
       "english": "the Presentation of the Nations ('ard al-umam)",
       "translit": "'ard al-umam"
     },
+    "عز الإسلام": {
+      "english": "the glory of Islam",
+      "translit": "ʿizz al-Islam"
+    },
     "علة": {
       "english": "a hidden defect ('illah)",
       "translit": "'illah"
@@ -2454,6 +2830,10 @@
     "علم العلل": {
       "english": "the science of hidden defects ('ilal)",
       "translit": "'ilm al-'ilal"
+    },
+    "غار ثور": {
+      "english": "the Cave of Thawr",
+      "translit": "ghar Thawr"
     },
     "غريب": {
       "english": "rare and obscure wording (gharib)",
@@ -2487,6 +2867,10 @@
       "english": "excess talk",
       "translit": "fudul al-kalam"
     },
+    "فقه الدعوة": {
+      "english": "the fiqh of calling to Allah",
+      "translit": "fiqh al-daʿwa"
+    },
     "قصة الغلام والساحر": {
       "english": "the story of the boy and the sorcerer",
       "translit": "Qissat al-Ghulam wa-l-Sahir"
@@ -2494,6 +2878,10 @@
     "قصة الغلام والساحر والراهب": {
       "english": "the story of the boy, the sorcerer, and the monk",
       "translit": "qissat al-ghulam wa'l-sahir wa'l-rahib"
+    },
+    "قطعي": {
+      "english": "definitive",
+      "translit": "qatʿi"
     },
     "قلة ذات اليد": {
       "english": "scarcity of means",
@@ -2543,6 +2931,10 @@
       "english": "suppressing anger (kazm al-ghayz)",
       "translit": "kazm al-ghayz"
     },
+    "كيفية الاستهداء بالقرآن": {
+      "english": "How to Seek Guidance from the Qur'an",
+      "translit": "kayfiyyat al-istihdaʾ bi-l-Qurʾan"
+    },
     "لا إفراط ولا تفريط": {
       "english": "neither excess nor negligence",
       "translit": "la ifrat wa la tafrit"
@@ -2550,6 +2942,10 @@
     "لذة الايمان": {
       "english": "the sweetness of faith",
       "translit": "ladhdhat al-iman"
+    },
+    "لكع": {
+      "english": "a base, lowly person",
+      "translit": "lukaʿ"
     },
     "متروك": {
       "english": "matruk (discarded — a graver grade of weakness than da'if)",
@@ -2579,6 +2975,10 @@
       "english": "unknown narrators",
       "translit": "majahil"
     },
+    "محارات العقول": {
+      "english": "what bewilders minds",
+      "translit": "maḥārāt al-ʿuqūl"
+    },
     "محاسبة النفس": {
       "english": "holding oneself to account",
       "translit": "muhasabah"
@@ -2586,6 +2986,10 @@
     "محاسن الإسلام": {
       "english": "the beauties (excellences) of Islam",
       "translit": "mahasin al-Islam"
+    },
+    "محالات العقول": {
+      "english": "what is impossible to minds",
+      "translit": "muḥālāt al-ʿuqūl"
     },
     "محبة": {
       "english": "love",
@@ -2651,6 +3055,10 @@
       "english": "disconnected (munqati')",
       "translit": "munqati'"
     },
+    "منكر": {
+      "english": "objectionable (hadith grading)",
+      "translit": "munkar"
+    },
     "منكرو السنة": {
       "english": "the deniers of the Sunnah",
       "translit": "munkiru al-Sunnah"
@@ -2687,9 +3095,17 @@
       "english": "a proportional application (nisbah)",
       "translit": "nisbah"
     },
+    "هيمنة الإسلام": {
+      "english": "the hegemony of Islam",
+      "translit": "hayminat al-Islam"
+    },
     "واجب الوقت": {
       "english": "the duty of the hour",
       "translit": "wajib al-waqt"
+    },
+    "وسيلة شرعية": {
+      "english": "a Sharia-based means",
+      "translit": "wasila sharʿiyya"
     },
     "وصية": {
       "english": "instruction",
