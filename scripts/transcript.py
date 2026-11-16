@@ -26,7 +26,9 @@ from subs.srt_io import mmss
 
 QURAN_MARKER = re.compile(r"<!--quran s=(\d+) a=(\d+)-(\d+)(?: w=(\d+)-(\d+))?-->")
 _COMMENT = re.compile(r"<!--.*?-->", re.S)
-_EDITOR = re.compile(r"\[[^\]]*\]")            # [النساء: ٩٧] and other editor's additions
+# What the skeleton check skips: the verse refs expand() adds and the two doubt marks. Any
+# other bracketed word ([الأعمال]) is compared with the captions like speech, so it shows.
+_EDITOR = re.compile(r"\[(?:[^\]\d٠-٩]+: [٠-٩]+(?:-[٠-٩]+)?|؟|غير واضح)\]")
 _QURAN_REF = re.compile(r"(\d+):(\d+)(?:\s*[-–]\s*(\d+))?")
 _HADITH_REF = re.compile(r"([a-z]+)\s+(\d+)")
 _YOUTUBE = re.compile(r"(?:v=|youtu\.be/)([\w-]{11})")
@@ -62,7 +64,9 @@ def _ayat_words(quran_index, s, a0, a1):
         v = quran_index.get_verse(s, a)
         if v is None:
             return None
-        out += [(w, a) for w in fix_kfgqpc_spaces(v["arabic"]).split()]
+        # ۞ (hizb quarter) and ۩ (prostration) are mushaf layout signs, never words of their own.
+        text = fix_kfgqpc_spaces(v["arabic"]).replace("۞", "").replace("۩", "")
+        out += [(w, a) for w in text.split()]
     return out
 
 

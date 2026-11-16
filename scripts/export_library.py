@@ -140,6 +140,8 @@ def _readme(books, lectures, held=()):
 def export(library, runs="runs", gate_fns=None):
     """Returns the names of runs that failed their gate (their old copies are kept)."""
     library, runs = pathlib.Path(library), pathlib.Path(runs)
+    if not runs.is_dir():
+        raise SystemExit("no runs folder at %s: nothing exported, nothing pruned" % runs)
     if gate_fns is None:
         q, h = QuranIndex.load(), HadithIndex.load()
         # A lecture's transcript is re-rendered from its checked blocks before the gate, so
@@ -178,10 +180,14 @@ def export(library, runs="runs", gate_fns=None):
     for stale in (library / "books").glob("*"):
         if stale.name not in BOOKS:
             shutil.rmtree(stale)
-    kept = {library / "lectures" / SERIES[p][0] / r.name.split("-", 1)[1] for p, r in _lectures(runs)}
-    for stale in (library / "lectures").glob("*/*"):
-        if stale not in kept:
-            shutil.rmtree(stale)
+    # Prune only inside a series that still has runs, so a wrong runs/ path wipes nothing.
+    found = list(_lectures(runs))
+    for prefix, (folder, _, _) in SERIES.items():
+        kept = {r.name.split("-", 1)[1] for p, r in found if p == prefix}
+        if kept:
+            for stale in (library / "lectures" / folder).glob("*"):
+                if stale.is_dir() and stale.name not in kept:
+                    shutil.rmtree(stale)
     held = {name for name, _ in failed}
     (library / "README.md").write_text(_readme(books, lectures, held), encoding="utf-8")
     return failed

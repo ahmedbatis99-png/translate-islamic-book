@@ -47,7 +47,9 @@ should find every sentence, in order, and nothing he did not say.
 
 **Never** summarise, reorder, add explanation, add headings or timestamps, or tidy his
 colloquial Arabic into formal Arabic. Use no tashkeel except where a word would otherwise be
-misread. Write `ﷺ` for a spoken صلى الله عليه وسلم; keep every other honorific in words.
+misread. Write `ﷺ` for a spoken صلى الله عليه وسلم after his name; keep it in words when it
+is the verb of a sentence (`فصلى الله عليه وسلم تسليمًا كثيرًا`), and keep every other
+honorific in words.
 Your only additions go in square brackets (`[؟]`, `[غير واضح]`), and use them rarely.
 
 ## Qur'an: a marker, never typed
