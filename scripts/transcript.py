@@ -201,7 +201,13 @@ def lecture_title(run):
             if len(cols) >= 3 and cols[0].isdigit() and int(cols[0]) == int(nn):
                 return (" | ".join(cols[2].split(" | ")[:2]).strip(),
                         "https://www.youtube.com/watch?v=%s" % cols[1])
-    if _YOUTUBE.search(source):
+    m = _YOUTUBE.search(source)
+    for tsv in sorted(pathlib.Path("data/series").glob("*.tsv")) if m else ():
+        for line in tsv.read_text(encoding="utf-8").splitlines():
+            cols = re.split(r"\t|\\t", line)
+            if len(cols) >= 3 and cols[1] == m[1]:
+                return cols[2].split(" | ")[0].strip(), source
+    if m:
         # "Title | Speaker" from YouTube: the title part is enough.
         return (timeline.get("title") or run.name).split(" | ")[0].strip(), source
     name = pathlib.Path(source).stem.split(" [")[0].strip()

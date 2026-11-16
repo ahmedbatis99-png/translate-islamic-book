@@ -52,13 +52,23 @@ def _book_files(run):
     return files
 
 
-def _lecture_files(run):
+def _lecture_files(run, video_ok=lambda run, name: True):
     out = run / "output"
     files = {name: out / name for name in (
         "%s.ar.md" % run.name, "%s.en.srt" % run.name, "bilingual.md", "transcript-changes.md")}
     notes = run / "work" / "transcript" / "notes.md"
     if notes.exists():
         files["transcript-notes.md"] = notes
+    # The English YouTube adaptation (skills/adapt-video): drafts that pass scripts.video
+    # check, the .docx it exported (export refuses a failing draft), and the share/ copies.
+    for md in sorted((run / "video").glob("*.md")):
+        if video_ok(run, md.stem):
+            files["video/" + md.name] = md
+    for f in sorted((out / "video").glob("*.docx")):
+        files["video/" + f.name] = f
+    for f in sorted((out / "share").glob("*")):
+        if f.is_file() and not f.name.startswith("."):
+            files["share/" + f.name] = f
     return files
 
 
@@ -68,6 +78,7 @@ def _replace(dest, files):
         shutil.rmtree(dest)
     dest.mkdir(parents=True)
     for name, src in files.items():
+        (dest / name).parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(src, dest / name)
 
 
@@ -120,7 +131,10 @@ def _readme(books, lectures, held=()):
         "been reviewed by a person yet. `[؟]` marks a word the transcriber was not sure of. "
         "Each lecture's `transcript-notes.md` lists those and the other doubtful places, and "
         "`transcript-changes.md` lists every word that differs from the captions, so a "
-        "reviewer can check them quickly against the video.", "",
+        "reviewer can check them quickly against the video.",
+        "- **YouTube scripts:** where a lecture was adapted into an English video, its `video/` "
+        "folder holds the show notes and every draft (each passed the scripture check), and "
+        "`share/` holds Word copies of the transcript and translation for sending.", "",
         "## Books (%d)" % len(books), "",
         "| | العنوان | Title | Files |", "|---|---|---|---|",
     ]
@@ -150,7 +164,9 @@ def _readme(books, lectures, held=()):
                 "[Bilingual](%sbilingual.md)" % base,
                 "[Changes](%stranscript-changes.md)" % base]
                 + (["[Notes](%stranscript-notes.md)" % base]
-                   if (run / "work" / "transcript" / "notes.md").exists() else []))
+                   if (run / "work" / "transcript" / "notes.md").exists() else [])
+                + (["[YouTube script](%svideo/)" % base] if (run / "video").is_dir() else [])
+                + (["[Word copies](%sshare/)" % base] if (run / "output" / "share").is_dir() else []))
             video = "[YouTube](%s)" % source if source.startswith("http") else ""
             if run.name in held:
                 files += HELD
@@ -161,7 +177,7 @@ def _readme(books, lectures, held=()):
     return "\n".join(lines)
 
 
-def export(library, runs="runs", gate_fns=None):
+def export(library, runs="runs", gate_fns=None, video_ok=None):
     """Returns (failed, unfinished): runs already in the library that now fail (their last
     good copy is kept and marked), and runs not finished yet (left out)."""
     library, runs = pathlib.Path(library), pathlib.Path(runs)
@@ -173,7 +189,11 @@ def export(library, runs="runs", gate_fns=None):
         # a hand-edited output/<slug>.ar.md can never be what gets exported.
         gate_fns = (lambda r: gate_book(r, r / "work", q, h)[0],
                     lambda r: check_transcript(r, q, write=True)[0] or gate_lecture(r, r / "work", q, h)[0])
+        if video_ok is None:
+            from scripts.video import check as check_video
+            video_ok = lambda run, name: not check_video(run, name, q, h)[0]
     book_gate, lecture_gate = gate_fns
+    video_ok = video_ok or (lambda run, name: True)
     found = list(_runs(runs))
     failed, unfinished, books, lectures = [], [], [], []
 
@@ -189,7 +209,7 @@ def export(library, runs="runs", gate_fns=None):
         if problems:
             failed.append((run.name, problems))
         else:
-            _replace(dest, _book_files(run) if kind == "book" else _lecture_files(run))
+            _replace(dest, _book_files(run) if kind == "book" else _lecture_files(run, video_ok))
         if kind == "book":
             meta = json.loads((run / "work" / "glossary.json").read_text(encoding="utf-8"))["book"]
             gdoc_file = run / "output" / ("%s.gdoc.json" % run.name)

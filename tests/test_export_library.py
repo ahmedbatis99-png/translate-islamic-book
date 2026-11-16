@@ -50,7 +50,7 @@ def test_a_standalone_lecture_gets_the_lectures_section(tmp_path):
     (run / "output").mkdir()
     (run / "work" / "blocks.json").write_text("{}")
     (run / "work" / "timeline.json").write_text(json.dumps(
-        {"source": "https://www.youtube.com/watch?v=It2ZvEB83j0", "title": "خلاصة | أحمد السيد"},
+        {"source": "https://www.youtube.com/watch?v=AAAAAAAAAAA", "title": "خلاصة | أحمد السيد"},
         ensure_ascii=False))
     for name in ("khulasat-manhaj.ar.md", "khulasat-manhaj.en.srt", "bilingual.md",
                  "transcript-changes.md"):
@@ -66,3 +66,25 @@ def test_the_library_switch(tmp_path, monkeypatch):
     assert lib.default_library() is None
     monkeypatch.setenv("TRANSLATIONS_LIBRARY", str(tmp_path))
     assert lib.default_library() == tmp_path
+
+
+def test_video_scripts_that_pass_their_check_and_share_copies_go_in(tmp_path):
+    runs, library = tmp_path / "runs", tmp_path / "library"
+    run = runs / "riyad-01"
+    (run / "work").mkdir(parents=True)
+    (run / "work" / "blocks.json").write_text("{}")
+    (run / "work" / "timeline.json").write_text('{"source": "x.srt"}')
+    for d in ("video", "output/video", "output/share"):
+        (run / d).mkdir(parents=True)
+    for name in ("riyad-01.ar.md", "riyad-01.en.srt", "bilingual.md", "transcript-changes.md"):
+        (run / "output" / name).write_text("x")
+    (run / "video" / "draft.md").write_text("x")
+    (run / "video" / "broken.md").write_text("x")
+    (run / "output" / "video" / "V1 merged.docx").write_text("x")
+    (run / "output" / "share" / "Arabic transcript.docx").write_text("x")
+    (run / "output" / "share" / ".DS_Store").write_text("x")
+    lib.export(library, runs, (lambda r: [], lambda r: []), video_ok=lambda r, n: n != "broken")
+    dest = library / "lectures" / "riyad-al-salihin" / "01"
+    assert sorted(p.name for p in (dest / "video").iterdir()) == ["V1 merged.docx", "draft.md"]
+    assert [p.name for p in (dest / "share").iterdir()] == ["Arabic transcript.docx"]
+    assert "[YouTube script](lectures/riyad-al-salihin/01/video/)" in (library / "README.md").read_text()
