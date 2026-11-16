@@ -26,6 +26,7 @@ from retrieval.hadith_index import HadithIndex
 from retrieval.quran_index import QuranIndex
 from scripts.gate import gate_book, gate_lecture
 from scripts.transcript import check_run as check_transcript, lecture_title
+from scripts.video import LABELS
 
 # Runs that never go in: the July editions the manual runs replaced (bawsala ->
 # reformers-compass, ...), al-Minhaj (not redone under the manual), two pilots, and towfan
@@ -52,22 +53,46 @@ def _book_files(run):
     return files
 
 
-def _lecture_files(run, video_ok=lambda run, name: True):
+SHARE_TYPES = (".docx", ".srt", ".md", ".pdf")
+
+
+def _lecture_files(run, video_ok=lambda run, name: True, skipped=None):
+    """What a lecture's library folder holds. Anything left out for being unchecked or
+    stale is added to `skipped` (shown in the library: line)."""
+    skipped = [] if skipped is None else skipped
     out = run / "output"
     files = {name: out / name for name in (
         "%s.ar.md" % run.name, "%s.en.srt" % run.name, "bilingual.md", "transcript-changes.md")}
     notes = run / "work" / "transcript" / "notes.md"
     if notes.exists():
         files["transcript-notes.md"] = notes
-    # The English YouTube adaptation (skills/adapt-video): drafts that pass scripts.video
-    # check, the .docx it exported (export refuses a failing draft), and the share/ copies.
-    for md in sorted((run / "video").glob("*.md")):
-        if video_ok(run, md.stem):
-            files["video/" + md.name] = md
+    # The English YouTube adaptation (skills/adapt-video): drafts that pass scripts.video check.
+    drafts = {md.stem: md for md in sorted((run / "video").glob("*.md"))}
+    ok = {name for name in drafts if video_ok(run, name)}
+    skipped += ["%s/video/%s.md (fails scripts.video check)" % (run.name, n)
+                for n in sorted(set(drafts) - ok)]
+    files.update(("video/%s.md" % n, drafts[n]) for n in sorted(ok))
+    # A .docx is scripts.video's export of a draft ("<label> <title>.docx"): copied only
+    # while that draft still passes and has not changed since the export.
     for f in sorted((out / "video").glob("*.docx")):
-        files["video/" + f.name] = f
+        src = next((n for n in drafts if f.name.startswith(LABELS.get(n, n) + " ")), None)
+        if src in ok and f.stat().st_mtime >= drafts[src].stat().st_mtime:
+            files["video/" + f.name] = f
+        else:
+            skipped.append("%s/video/%s (its draft fails, changed since, or is gone)" % (run.name, f.name))
+    # share/: Word/subtitle copies for sending, made from the checked transcript and
+    # translation. Plain files only, and only if made after the last change to either.
+    work = run / "work"
+    sources = list((work / "transcript").glob("block_*.txt")) + list((work / "translated").glob("block_*.json"))
+    newest = max((p.stat().st_mtime for p in sources), default=0)
     for f in sorted((out / "share").glob("*")):
-        if f.is_file() and not f.name.startswith("."):
+        if f.name.startswith("."):
+            continue
+        if f.is_symlink() or not f.is_file() or f.suffix.lower() not in SHARE_TYPES:
+            skipped.append("%s/share/%s (not a plain document)" % (run.name, f.name))
+        elif f.stat().st_mtime < newest:
+            skipped.append("%s/share/%s (older than the latest transcript/translation)" % (run.name, f.name))
+        else:
             files["share/" + f.name] = f
     return files
 
@@ -195,7 +220,7 @@ def export(library, runs="runs", gate_fns=None, video_ok=None):
     book_gate, lecture_gate = gate_fns
     video_ok = video_ok or (lambda run, name: True)
     found = list(_runs(runs))
-    failed, unfinished, books, lectures = [], [], [], []
+    failed, unfinished, skipped, books, lectures = [], [], [], [], []
 
     for kind, run in found:
         if kind == "book":
@@ -204,12 +229,12 @@ def export(library, runs="runs", gate_fns=None, video_ok=None):
             dest = library / "lectures" / _series_titles(_series(run)[0])[0] / _series(run)[1]
             problems = lecture_gate(run)
         if problems and not dest.exists():
-            unfinished.append(run.name)
+            unfinished.append("%s (not finished yet)" % run.name)
             continue
         if problems:
             failed.append((run.name, problems))
         else:
-            _replace(dest, _book_files(run) if kind == "book" else _lecture_files(run, video_ok))
+            _replace(dest, _book_files(run) if kind == "book" else _lecture_files(run, video_ok, skipped))
         if kind == "book":
             meta = json.loads((run / "work" / "glossary.json").read_text(encoding="utf-8"))["book"]
             gdoc_file = run / "output" / ("%s.gdoc.json" % run.name)
@@ -232,7 +257,7 @@ def export(library, runs="runs", gate_fns=None, video_ok=None):
                     shutil.rmtree(stale)
     held = {name for name, _ in failed}
     (library / "README.md").write_text(_readme(books, lectures, held), encoding="utf-8")
-    return failed, unfinished
+    return failed, unfinished + skipped
 
 
 def default_library():
@@ -251,7 +276,7 @@ def update(library, reason):
     # prints NOT updated and the next gate or export catches the library up.
     failed, unfinished = export(library)
     tail = ("; %d held back" % len(failed) if failed else "") + (
-        "; not finished yet: %s" % ", ".join(unfinished) if unfinished else "")
+        "; left out: %s" % ", ".join(unfinished) if unfinished else "")
     git = ["git", "-C", str(library)]
     subprocess.run(git + ["add", "-A"], check=True, capture_output=True)
     if subprocess.run(git + ["diff", "--cached", "--quiet"]).returncode == 0:

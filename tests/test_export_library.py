@@ -25,7 +25,7 @@ def test_new_finished_runs_go_in_by_themselves_and_unfinished_ones_stay_out(tmp_
 
     failed, unfinished = lib.export(library, runs, (lambda r: [], lambda r: ["no transcript"]))
 
-    assert failed == [] and unfinished == ["riyad-01"]
+    assert failed == [] and unfinished == ["riyad-01 (not finished yet)"]
     assert sorted(p.name for p in (library / "books").iterdir()) == ["b1"]
     assert sorted(p.name for p in (library / "books" / "b1").iterdir()) == [
         "arabic.pdf", "b1.docx", "b1.html", "b1.pdf"]
@@ -80,11 +80,40 @@ def test_video_scripts_that_pass_their_check_and_share_copies_go_in(tmp_path):
         (run / "output" / name).write_text("x")
     (run / "video" / "draft.md").write_text("x")
     (run / "video" / "broken.md").write_text("x")
-    (run / "output" / "video" / "V1 merged.docx").write_text("x")
+    (run / "video" / "v1-merged.md").write_text("x")
+    (run / "output" / "video" / "V1 merged T.docx").write_text("x")
     (run / "output" / "share" / "Arabic transcript.docx").write_text("x")
     (run / "output" / "share" / ".DS_Store").write_text("x")
     lib.export(library, runs, (lambda r: [], lambda r: []), video_ok=lambda r, n: n != "broken")
     dest = library / "lectures" / "riyad-al-salihin" / "01"
-    assert sorted(p.name for p in (dest / "video").iterdir()) == ["V1 merged.docx", "draft.md"]
+    assert sorted(p.name for p in (dest / "video").iterdir()) == ["V1 merged T.docx", "draft.md", "v1-merged.md"]
     assert [p.name for p in (dest / "share").iterdir()] == ["Arabic transcript.docx"]
     assert "[YouTube script](lectures/riyad-al-salihin/01/video/)" in (library / "README.md").read_text()
+
+
+def test_stale_or_unchecked_video_and_share_files_stay_out(tmp_path):
+    import os
+    runs, library = tmp_path / "runs", tmp_path / "library"
+    run = runs / "riyad-02"
+    for d in ("work/transcript", "video", "output/video", "output/share"):
+        (run / d).mkdir(parents=True)
+    (run / "work" / "blocks.json").write_text("{}")
+    (run / "work" / "timeline.json").write_text('{"source": "x.srt"}')
+    for name in ("riyad-02.ar.md", "riyad-02.en.srt", "bilingual.md", "transcript-changes.md"):
+        (run / "output" / name).write_text("x")
+    old_share = run / "output" / "share" / "old.docx"
+    old_share.write_text("x")
+    os.utime(old_share, (1, 1))                      # made before the transcript below
+    (run / "work" / "transcript" / "block_000.txt").write_text("x")
+    (run / "output" / "share" / "notes.exe").write_text("x")
+    (run / "video" / "draft.md").write_text("x")
+    (run / "video" / "deepdive.md").write_text("x")
+    stale = run / "output" / "video" / "initial Claude T.docx"
+    stale.write_text("x")
+    os.utime(stale, (1, 1))                          # exported before the draft changed
+    (run / "output" / "video" / "deepdive T.docx").write_text("x")
+    _, left = lib.export(library, runs, (lambda r: [], lambda r: []), video_ok=lambda r, n: n != "deepdive")
+    dest = library / "lectures" / "riyad-al-salihin" / "02"
+    assert sorted(p.name for p in (dest / "video").iterdir()) == ["draft.md"]
+    assert not (dest / "share").exists()
+    assert len(left) == 5 and all(item.startswith("riyad-02/") for item in left)
