@@ -12,6 +12,7 @@ import os
 import re
 
 _REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+_MANUALS = os.path.realpath(os.path.join(_REPO_ROOT, "docs", "translation-manuals"))
 MARK = re.compile(r"\[([^\[\]]*)\]\{\.mark\}")
 _BROKEN_MARK = re.compile(r"\{\s*\.?\s*mark\w*\s*\}")
 _SECTION = re.compile(r"^## Fixed terminology\s*$(.*?)(?=^## |\Z)", re.M | re.S)
@@ -41,8 +42,12 @@ def _key(text):
 
 def load(path):
     """{normalized form: form as the manual writes it}. A `;` separates alternatives, a
-    parenthesis is a usage note, and a title may be cited by the part before its colon."""
-    with open(os.path.join(_REPO_ROOT, path), encoding="utf-8") as f:
+    parenthesis is a usage note, and a title may be cited by the part before its colon.
+    Only a file in docs/translation-manuals is read (OSError or ValueError otherwise)."""
+    full = os.path.realpath(os.path.join(_REPO_ROOT, path))
+    if os.path.dirname(full) != _MANUALS:
+        raise ValueError("not in docs/translation-manuals")
+    with open(full, encoding="utf-8") as f:
         section = _SECTION.search(f.read())
     forms = {}
     for cell in _ROW.findall(section.group(1) if section else ""):

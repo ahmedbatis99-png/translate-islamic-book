@@ -170,8 +170,9 @@ def lint_chunks(chunk_texts, glossary=None):
     if manual:
         try:
             fixed = fixed_terms.load(manual)
-        except OSError as e:
-            problems.append("book.fixed_terms: %s" % e)
+        except (OSError, ValueError):
+            problems.append("book.fixed_terms: %s is not a readable manual in "
+                            "docs/translation-manuals" % manual)
         else:
             if not fixed:
                 problems.append("book.fixed_terms: no 'Fixed terminology' table in %s" % manual)

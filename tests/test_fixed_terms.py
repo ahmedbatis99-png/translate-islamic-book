@@ -77,9 +77,21 @@ def test_books_without_fixed_terms_are_not_checked_but_may_not_mark():
     assert len(problems) == 1 and "no fixed_terms" in problems[0]
 
 
-def test_a_wrong_manual_path_is_a_problem():
-    problems, _ = _lint("## T\n", {"book": {"fixed_terms": "docs/nope.md"}})
-    assert len(problems) == 1 and "nope.md" in problems[0]
+@pytest.mark.parametrize("path", [
+    "docs/translation-manuals/nope.md", "docs/translation-manuals/../../README.md", "README.md",
+    "/etc/hosts", "docs/translation-manuals"])
+def test_only_a_manual_in_its_folder_is_read(path):
+    problems, _ = _lint("## T\n", {"book": {"fixed_terms": path}})
+    assert len(problems) == 1 and "not a readable manual" in problems[0]
+
+
+def test_a_link_out_of_the_manuals_folder_is_refused(tmp_path, monkeypatch):
+    (tmp_path / "manuals").mkdir()
+    (tmp_path / "outside.md").write_text("## Fixed terminology\n| الوحي | the revelation |\n")
+    (tmp_path / "manuals" / "m.md").symlink_to(tmp_path / "outside.md")
+    monkeypatch.setattr(fixed_terms, "_MANUALS", str((tmp_path / "manuals").resolve()))
+    with pytest.raises(ValueError):
+        fixed_terms.load(str(tmp_path / "manuals" / "m.md"))
 
 
 def test_marks_in_headings_do_not_reach_the_index_or_hide_a_seam():
