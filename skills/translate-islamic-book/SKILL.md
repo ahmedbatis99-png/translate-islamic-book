@@ -35,7 +35,9 @@ one run: `runs/<slug>/`, with `<work>` = `runs/<slug>/work`. First time here: `.
    For Sheikh Ahmad bin Yusuf Al-Sayyid, read
    `docs/translation-manuals/sheikh-ahmad-al-sayyid.md`; its fixed terminology and style override
    conflicting master-glossary entries for this run. Record those choices in the run glossary or
-   DISPATCH.md; do not alter the shared glossary. Otherwise, read ~3 spread-out chunks and ADD
+   DISPATCH.md; do not alter the shared glossary. Set `fixed_terms` in the `book` block to the
+   manual's path: its fixed renderings are then coloured yellow in the .docx and Google Doc (not the
+   PDF/HTML) and lint checks them. Otherwise, read ~3 spread-out chunks and ADD
    book-specific entries under `terms`/`names`/`structure`, keeping the master's transliteration
    style. If this book deliberately renders a master term differently, add
    `"override": "<reason>"` to that entry, otherwise the harvest will flag it as a conflict.
@@ -84,6 +86,9 @@ one run: `runs/<slug>/`, with `<work>` = `runs/<slug>/work`. First time here: `.
      cover, indexes and a glossary appendix of the terms the book actually uses.
    - **A hadith whose English is not verified dataset text gets a † automatically,** and the
      copyright page states how many. Do not add or remove these by hand.
+   - `fixed rendering not marked` / `marked as fixed but…` warnings (`out.lint`): settle each against
+     the Arabic in the chunk file and re-run, so an editor can trust the yellow. Only a deliberate
+     exception goes in review.md.
    - `problems` must be fixed. `flagged` items and lint `warnings` go in review.md: variants, own
      renderings, low-confidence matches, dataset-English damage, possible omissions.
 9. **Write `<work>/review.md`.** Title it with the book. List its hadith and their sources, the

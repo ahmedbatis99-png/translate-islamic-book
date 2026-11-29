@@ -17,6 +17,7 @@ import os
 import re
 import statistics
 
+from out import fixed_terms
 from out.verify import _check_balance
 
 _QURAN_BLOCK = re.compile(r"<!--quran\s[^>]*-->.*?<!--/quran-->", re.S)
@@ -49,7 +50,8 @@ def _strip(pattern, text):
 
 
 def _headings(text):
-    return [(len(m.group(1)), m.group(2)) for m in _HEADING.finditer(text)]
+    return [(len(m.group(1)), m.group(2))
+            for m in _HEADING.finditer(fixed_terms.unmark(text))]
 
 
 def _unclosed_footnotes(text):
@@ -91,7 +93,7 @@ def _known_translits(glossary):
     return known
 
 
-def _chunk_findings(name, text, glossary=None):
+def _chunk_findings(name, text, glossary=None, fixed=None):
     problems, warnings = [], []
 
     # --- problems: things that would corrupt assembly/verify/output
@@ -112,6 +114,10 @@ def _chunk_findings(name, text, glossary=None):
     for pos in _unclosed_footnotes(blocked):
         line = blocked.count("\n", 0, pos) + 1
         problems.append("%s: unclosed footnote ^[ at line %d" % (name, line))
+
+    p, w = fixed_terms.check(name, text, _strip(_COMMENT, blocked), fixed)
+    problems += p
+    warnings += w
 
     # --- warnings: prose-level drift for review.md (sacred block bodies excluded —
     # they are pasted dataset text, verify's jurisdiction)
@@ -159,8 +165,18 @@ def _chunk_findings(name, text, glossary=None):
 def lint_chunks(chunk_texts, glossary=None):
     """chunk_texts: ordered [(name, text)]. Per-chunk checks + seam checks."""
     problems, warnings = [], []
+    manual = ((glossary or {}).get("book") or {}).get("fixed_terms")
+    fixed = None
+    if manual:
+        try:
+            fixed = fixed_terms.load(manual)
+        except OSError as e:
+            problems.append("book.fixed_terms: %s" % e)
+        else:
+            if not fixed:
+                problems.append("book.fixed_terms: no 'Fixed terminology' table in %s" % manual)
     for name, text in chunk_texts:
-        p, w = _chunk_findings(name, text, glossary=glossary)
+        p, w = _chunk_findings(name, text, glossary=glossary, fixed=fixed)
         problems += p
         warnings += w
     for (name_a, a), (name_b, b) in zip(chunk_texts, chunk_texts[1:]):

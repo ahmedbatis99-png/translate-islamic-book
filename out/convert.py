@@ -220,6 +220,9 @@ hr::after{
 /* ---- Inline Arabic inside English prose (glossary glosses, first-use terms) ---- */
 span[lang="ar"]{font-family:"Amiri","Amiri Quran",serif;font-size:1.06em;unicode-bidi:isolate}
 
+/* Fixed renderings are coloured for editors in the .docx only; a reader's copy stays clean */
+mark{background:none;color:inherit}
+
 /* ---- Glossary appendix: hanging-indent entries, no panel ---- */
 .glossary{max-width:30em;margin:0 auto}
 .glossary p{

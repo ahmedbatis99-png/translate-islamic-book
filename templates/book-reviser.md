@@ -50,6 +50,11 @@ conflicting generic conventions and shared-glossary values for this run:
 - Heading levels follow the book-wide scheme; the author's enumeration labels (الحديث الأول:,
   أولًا:, …) are bold run-ins, not headings, where DISPATCH.md says so.
 - Transliteration: `al-` always, no sun-letter assimilation (*al-Sa'di*, never *as-Sa'di*).
+- Fixed renderings (the author profile's "Fixed terminology" tables): every place the Arabic has one
+  of those terms or titles, headings and footnotes included, carries the required English wrapped as
+  `[…]{.mark}`. Add a missing mark; remove one where the Arabic is a different word (an ordinary
+  "central", "development", "explicit") or the wording is not in the tables. Never mark inside a
+  quran/hadith block.
 - Footnotes as pandoc `^[…]` at the reference point; poetry in `| ` line blocks.
 Each violation → **minor**: fix, log.
 

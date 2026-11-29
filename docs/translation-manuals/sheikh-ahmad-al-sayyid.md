@@ -58,6 +58,13 @@ verification requirements. Never alter dataset-sourced sacred text to make it fi
 | السيرة النبوية للمصلحين | *The Sirah for Reformers* |
 | مركزيات الإصلاح | *The Priorities of Reform* |
 
+In book-format output only, wrap every occurrence of these renderings and titles as
+`[the rising generation]{.mark}` (rules in `templates/book-translator.md`): they print yellow in the
+Word/Google Docs copy so editors leave them as they are, and the same wording is used in every book.
+For book runs, set `"fixed_terms": "docs/translation-manuals/sheikh-ahmad-al-sayyid.md"` in the run
+glossary's `book` metadata so the lint checks the marks. A row added to these tables is fixed for
+every later book. Do not mark anything in lectures, posts or video scripts.
+
 In book-format output, on the first occurrence of **مرجعية الوحي**, add a brief explanatory
 footnote: “Meaning the Qur’an and Sunnah as the ultimate reference point.” Do not repeat it at later
 occurrences. In a format that cannot carry footnotes, flag the requested note for the user rather

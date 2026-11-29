@@ -116,6 +116,14 @@ or the run glossary; do not change the shared glossary.
   as printed. They are NOT headings unless the chunk plan lists them as sections.
 - **Cited works**: transliterate the title, italicize, gloss on first use:
   `*Zad al-Masir* (Provisions for the Journey)`.
+- **Fixed renderings are coloured** (when the author profile has "Fixed terminology" tables):
+  wherever you render an Arabic term or title from those tables, use the required English and wrap
+  just that rendering as `[the rising generation]{.mark}` (title: `[*The Map of Frontlines*]{.mark}`).
+  It prints yellow in the Word/Google Docs copy, so editors know not to change it. Mark EVERY
+  occurrence: prose, headings, footnotes, glosses. Take in the article when the table has one; the
+  ending may follow the grammar (`[divine universal law]{.mark}`). Mark by the Arabic, not by the
+  English: "central" or "development" standing for some other Arabic word stays unmarked. Never
+  inside a quran/hadith block, never a term that is not in the tables, no space before `{.mark}`.
 - **Footnotes**: translate the author's footnotes as pandoc inline footnotes: `^[…]` at the
   reference point. For multi-paragraph notes containing scripture blocks, use a reference-style
   note (`[^note-id]` and `[^note-id]: ...`) with every continuation paragraph and marker indented

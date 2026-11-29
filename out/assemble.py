@@ -4,6 +4,7 @@ import glob
 import os
 import re
 
+from out.fixed_terms import unmark
 from out.verify import OWN_RENDERING_MARK, VERIFIED, hadith_status
 from retrieval.normalize import normalize_arabic
 
@@ -158,7 +159,7 @@ def _chapter_at(md, pos):
             best = m.group(1)
         else:
             break
-    return _short_chapter(best)
+    return _short_chapter(unmark(best))
 
 
 def build_indexes(book_md, quran_adjective=_DEFAULT_QURAN_ADJECTIVE):

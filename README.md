@@ -123,7 +123,9 @@ mushaf face and hadith as distinct quotations, a glossary of the terms the book 
 verse and hadith cited, and the author's endnotes. Cardo for English, Amiri and Amiri Quran for
 Arabic, black ink and one rubric red. The HTML and PDF are the verified deliverables; the DOCX is
 checked structurally. Multi-paragraph source notes retain their scripture blocks inside the note,
-including Arabic/English styles, ayah numbering, and any unverified-English marks.
+including Arabic/English styles, ayah numbering, and any unverified-English marks. Where an
+author's manual fixes the rendering of a term, the DOCX (and Google Doc) shows it in yellow so
+editors leave it as it is; the HTML and PDF stay clean.
 
 ## Repository layout
 
