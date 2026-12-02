@@ -2,6 +2,7 @@
 import json
 import pathlib
 
+from retrieval import lang
 from subs.srt_io import mmss as _mmss
 
 
@@ -68,7 +69,7 @@ def write_review(run_dir, stats, harvest_result, lint_result):
         lines.append("Auto-merged this run:")
         for ar, info in added.items():
             val = info["value"]
-            rendered = val if isinstance(val, str) else "%s, %s" % (val["translit"], val["english"])
+            rendered = val if isinstance(val, str) else "%s, %s" % (val.get("translit", ""), lang.rendering(val))
             lines.append("- %s: %s → %s" % (info["section"], ar, rendered))
     else:
         lines.append("No new terms harvested.")
@@ -79,7 +80,7 @@ def write_review(run_dir, stats, harvest_result, lint_result):
                      "`python -m scripts.glossary resolve <run> --accept <arabic,...>`):")
         for c in conflicts:
             master_val, proposed = c["master"], c["proposed"]
-            fmt = lambda v: v if isinstance(v, str) else "%s, %s" % (v.get("translit", ""), v.get("english", ""))
+            fmt = lambda v: v if isinstance(v, str) else "%s, %s" % (v.get("translit", ""), lang.rendering(v))
             lines.append("- %s: master has %r, run proposes %r" % (c["ar"], fmt(master_val), fmt(proposed)))
     lines.append("")
 
