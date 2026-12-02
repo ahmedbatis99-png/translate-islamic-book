@@ -380,11 +380,12 @@ def _rendered_copy(md_path):
     return rendered_path, title
 
 
-def to_docx(md_path, out_path):
+def to_docx(md_path, out_path, toc=True):
     rendered, _title = _rendered_copy(md_path)
     try:
-        args = [rendered, "-f", "markdown", "-o", out_path,
-                "--toc", "--toc-depth", "2"]
+        args = [rendered, "-f", "markdown", "-o", out_path]
+        if toc:
+            args += ["--toc", "--toc-depth", "2"]
         if os.path.exists(_REFERENCE_DOCX):
             args += ["--reference-doc", _REFERENCE_DOCX]
         _pandoc(args)

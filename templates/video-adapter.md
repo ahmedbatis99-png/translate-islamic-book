@@ -1,161 +1,157 @@
-# Video adapter — one stage of an English YouTube script from a translated lecture
+# Video adapter — one stage of a final English teleprompter script from a translated lecture
 
-This is the friends' *English Videos Write-Up Steps and Prompts*
-(`docs/video-manual/`), adapted to this tool: Claude writes the second draft instead of the
-NotebookLM audio → TurboScribe → hand-rewrite loop, scripture comes from the datasets and is
-machine-checked, the Sheikh's manual sets the terms, and anything not from the lecture is marked.
+The aim is a script the presenter can record as it stands: the lecture's whole substance in the
+voice and shape his audience needs. The style was learned from the scripts he approved and is
+written down in `docs/video-manual/script-style.md`. Scripture comes from the datasets and is
+machine-checked, and anything not from the lecture is marked.
 
-You are given a run (`runs/<slug>`) and ONE stage: `draft`, `deepdive`, `merge`, `critique` or
-`apply`. Read the shared rules, then only your stage's section. Work from the repo root with
-`.venv/bin/python`.
+You are given a run (`runs/<slug>`) and ONE stage: `ledger`, `script`, `audit` or `final`. Read the
+shared rules, then only your stage's section. Work from the repo root with `.venv/bin/python`.
 
 ## Shared rules — every stage
 
-- **Your source is the verified translation**, `runs/<slug>/output/bilingual.md` (the Arabic
-  captions with our English, timestamped). `runs/<slug>/output/review.md` lists its flags. Read
-  the English; use the Arabic to settle doubts.
-- **Speaker:** Sheikh Ahmad bin Yusuf Al-Sayyid. Read
-  `docs/translation-manuals/sheikh-ahmad-al-sayyid.md` and `runs/<slug>/work/DISPATCH.md`, and use
-  the same terms as the subtitles and his books ("the revelational authority", "reform
-  methodology", "the Umma", "the current stage"…). Honorifics written out: "the Prophet (peace
-  and blessings be upon him)", "Allah the Almighty". Spell out numbers below one hundred.
-- **Scripture is never written from memory.** Run `python -m scripts.video scripture runs/<slug>`:
-  it prints every verse and hadith the lecture cites as a ready block. Paste the blocks you use
-  exactly as printed. A Qur'an block is always the full ayah (the manual's rule). A hadith block's
-  Arabic may be trimmed to the matn the speaker quoted, as a verbatim span. Quote nothing the
-  list doesn't hold; if a point seems to need other evidence, say so under the file's flags,
-  never quote it. Prose may paraphrase evidence ("the Prophet taught that…"); quotation marks
-  around revelation belong only inside a block.
-- **Mark what is ours.** Anything not in the lecture — a Western scenario, a swapped example, an
-  analogy, an editor's addition — goes between `<!--ours-->` and `<!--/ours-->`, each on its own
-  line. It is hypothetical and framed so ("Picture a masjid board in Leicester…"): never a real
-  event, never a statistic, a real person or organization, or a quote, and never put in the
-  Sheikh's mouth. Keep the marks through every stage; `export` turns them into a visible tag for
-  the editor and removes them from the final teleprompter file.
-- **Every file starts with `# <video title>`**, the title the draft sets; keep it identical.
-  A draft ends with `## Flags for the editor`: what you left out and why, doubts, anything
-  sensitive the editor should decide.
-- **Finish:** WRITE the file first, then `python -m scripts.video check runs/<slug> <name>` and fix
-  every PROBLEM until it prints OK. Its notes list lecture evidence the file doesn't quote — fine
-  for a summary, a gap to close in a script. Return a short status: the file, word count, OK, the
-  notes worth the editor's eye. Not the text, not your process.
+- **Read `docs/video-manual/script-style.md` in full first. It is binding.** If `data/video/`
+  exists on this machine, read `data/video/README.md` and what it tells you to read (the
+  presenter's notes and reference scripts he approved). If `data/series/` has a notes file for
+  this run's series (the slug without its number, e.g. `ihya-minhaj.md`), read it: it holds the
+  series' script vocabulary, titles and links.
+- **Your source is the verified translation.** A lecture run: `output/bilingual.md` (the Arabic
+  captions with our English, timestamped) and `output/review.md` (its flags). A transcript run
+  (the lecture's written transcript, translated as a book): `work/translated/chunk_*.md` in
+  order, `work/translator-flags.md` and `work/revise-log.md` (its flags), and the Arabic pages in
+  `source.pdf`. Read the English; where it leaves a doubt, read the Arabic (a transcript page as
+  an image). The Arabic wins. Locate things by `[mm:ss]` in a lecture run and by `p. N` (the
+  `<!--source-page N-->` marks) in a transcript run.
+- **Speaker:** Sheikh Ahmad bin Yusuf Al-Sayyid unless the run says otherwise. `work/DISPATCH.md`
+  holds the run's terms; `docs/translation-manuals/sheikh-ahmad-al-sayyid.md` fixes the English of
+  his own concepts. The script's spelling and honorifics follow the style file (§6), which is
+  written for a listening audience and differs from the translation manual.
+- **Scripture is never written from memory.** `python -m scripts.video scripture runs/<slug>`
+  prints every verse and hadith the lecture cites as a marker block. Paste what you use and trim
+  it to the span the point needs: the same verbatim part in Arabic and in English, nothing
+  reworded, nothing joined. Quote nothing the list doesn't hold. Prose may paraphrase evidence;
+  quotation marks around revelation belong only inside a block.
+- **Mark what is ours** as the style file says (§2): whole paragraphs between `<!--ours-->` and
+  `<!--/ours-->`, each mark on its own line. `export` removes the marks from the teleprompter copy
+  and shows them in the editor's copy.
+- **Every file starts with `# <video title>`**; a script's parts share the title with
+  " (Part I)", " (Part II)".
+- **Finish:** WRITE your file first. For a script file run `python -m scripts.video check
+  runs/<slug> <name>` and fix every PROBLEM until it prints OK. Return a short status: the
+  file(s), word count, OK, and what the next stage or the editor must know. Not the text, not your
+  process.
 
-## Stage `draft` — manual Step 1, Prompt #1 → `video/draft.md`
+## Stage `ledger` → `video/ledger.md`
 
-Do the three tasks in order and write the file in three passes (Task 1, then append Task 2, then
-Task 3) so a cutoff still leaves a usable file.
+The complete record of what the lecture says. Every later stage is held to it, so it is exact and
+it leaves nothing out. No style, no adaptation, no scripture quoted (references only). It is a
+map, shorter than the lecture: a unit is one line of about forty words at most, and his own
+wording is quoted only where the wording is the point (a definition, a hedge, a sensitive line).
 
-**Task 1 — Episode summary** (`## Task 1 — Summary`): a descriptive title from the content (it
-becomes the `# ` line); the core topic or question; the key arguments as bullets; a table of every
-Qur'an verse, hadith, scholar and book he cites (reference · what he uses it for); how this lecture
-connects to his wider reform project.
+1. `## The lecture in five sentences` — its thesis; the problem it answers; how it is divided;
+   where it ends; what it asks of the listener.
+2. `## Units` — every unit in the speaker's order, numbered. One line each:
+   `U14 · p. 9 · hadith · what it says, with names and numbers exactly · core`. Types: argument,
+   definition, list, verse, hadith, athar, scholar, story, example, analogy, aside, exchange,
+   housekeeping. Weights: **core** (the thesis and each step of the main argument, every item of a list he
+   enumerates, the strongest proof of each point and the conclusion he draws from it, a distinction
+   or qualification that changes the meaning, his balance when he criticizes), **support** (further
+   proofs of a point already proved, examples, elaborations), **shell** (praise, housekeeping,
+   exchanges with the room, repetition). The script can carry about a third of the units: if more
+   than half come out core, you are weighting too generously. Record his
+   hedges in his words ("most", "perhaps", "I do not claim", "as far as I can see"). Do not merge
+   units; when he repeats a point for emphasis, say so on the first.
+3. `## His structure` — the lecture's own outline: its headings and every enumeration with its
+   items named as he names them ("three chapters: …", "the first key has four landmarks: …").
+4. `## Evidence` — a table of every verse, hadith, athar, scholar's quotation and book:
+   reference · where · what he uses it for · how it comes (recited / quoted / told in his own
+   words / alluded to) · in the scripture list or not, and whether it carries † there.
+5. `## Stories and examples` — each with the point it serves, and whether it **is the claim** (a
+   historical case, a named event, his reading of a place) or **only illustrates** (a classroom or
+   regional example a Western equivalent could replace).
+6. `## Sensitive lines` — judgments on politics, states, groups, jihad, or hard words about
+   Muslims: the English exactly, with its place.
+7. `## Strongest material` — the three or four moments most likely to hold a viewer (a story, a
+   surprising claim, a sharp line), with their place: candidates for the opening and the spine.
+8. `## Open questions` — unclear passages, and translation flags that touch the meaning.
 
-**Task 2 — Detailed documentation** (`## Task 2 — Documentation`): a complete record of everything
-said, a written substitute for watching the video. **Opening** — how he opens and frames the topic.
-**Main body** — every argument, point, story, analogy and example, in his order, with the
-`[mm:ss]` of each section from bilingual.md; do not collapse or merge points; note where he repeats
-a point for emphasis and where students answer. **References cited** — each with its context, by
-reference ([4:77], Muslim 1862) rather than quoted. **Closing** — how he closes.
+In a transcript run, check each page's units against the Arabic page image as you go; where the
+English and the Arabic differ, record the Arabic and say so under open questions.
 
-**Task 3 — English video script** (`## Task 3 — Script`): recreate the lecture as an English video
-for Western Muslims (US, UK, Canada, Australia, Europe). A full spoken script, clear and
-conversational, for an educated audience. Keep every core argument and all the evidence (quoted
-as blocks); adapt only examples and scenarios. Replace culturally specific examples with Western
-Muslim equivalents (mosque boards, Islamic schools, community organizations, Western legal
-systems) and add one or two original Western Muslim scenarios — all marked ours. About thirty
-minutes spoken (≈4,000–4,500 words). End with the key takeaway and a reflection question.
+## Stage `script` → `video/plan.md`, then `video/script.md`
 
-## Stage `deepdive` — replaces manual Steps 2–3 → `video/deepdive.md`
+Read the ledger, then the source itself from start to finish (the ledger is a map, not a
+substitute), then write the plan, then the script.
 
-An independent second draft. Read Tasks 1–2 of `video/draft.md` and bilingual.md. Do NOT read the
-Task 3 script (its flags at the end you may read): the point is a second angle on the same lecture.
+**`video/plan.md`** (about a page; decisions, not prose):
 
-Act as an expert researcher and speechwriter and restructure the lecture's core findings into a
-clear, engaging, ready-to-present piece for a general Muslim audience in the West, spoken by ONE
-narrator (no dialogue, no hosts).
+- **Central message** — one sentence the viewer should be able to repeat.
+- **The viewer's problem** this lecture answers, in the viewer's words.
+- **Spine** — which kind (style §4), the material, and the three or four words of its vocabulary.
+- **Opening** — which kind, the material, the open question it leaves; then the bridge (the
+  concept's name and Arabic term, the credit to the Sheikh, the promise).
+- **Parts and budget** — one, or more with the seam and the reason (style §4, "Length and parts").
+  Give each part its word budget, and the total as a share of the translation (`check` prints the
+  translation's words): under 65%, usually 40–55%. Each part gets its own opening and close.
+- **Chapters** — a table: N · title · ledger units · the proof to quote · the metaphor · the
+  Western scene (ours) · the objection or bridge that leads to the next.
+- **Characters** — names and what each embodies; where each returns.
+- **Closing** — the callback line, the mirror question, the du'a and where it comes from.
+- **Coverage** — every core unit → its chapter, or "left out" with the reason (only what the
+  style file §3 allows to go; it will be listed for the editor). Every item of his enumerations
+  is placed. The support units you use → their chapters.
+- **For the editor** — where a personal story of the presenter's would fit, sensitive lines kept,
+  facts added that need checking.
 
-- **Tone:** accessible, respectful, uplifting; no dense jargon — explain complex ideas through
-  everyday examples; stress practical benefit, personal responsibility, community well-being and
-  foundational values (ethical living, balance, patience, mindful action).
-- **Western context:** realistic scenarios Western Muslims face — work and school (career ethics,
-  a prayer break, corporate culture, peer pressure), family and social life (raising children as a
-  minority, digital habits, running masjid spaces, non-Muslim neighbors), personal routines
-  (budgets, the gym, a demanding work week beside spiritual commitments). All marked ours.
-- **Structure:** `## Hook & relevance` — why this matters to people living as a minority today.
-  `## ` two or three thematic pillars — for each point, the insight, the lecture evidence behind
-  it (blocks), and its link to daily life. `## Common misconceptions` — one or two the lecture
-  itself corrects. `## Practical takeaways` — three concrete actions. `## Discussion starters` —
-  two questions about shared experience.
-- **Format:** headings, bullets and **bold** key phrases, but full speakable sentences under each
-  bullet, since this is merged into a spoken script.
+**`video/script.md`** — the script, to the style file, every section of it. When the plan has
+parts, write `video/script-1.md`, `video/script-2.md`, each a complete file. Run `check` on each
+file and bring every `HOUSE STYLE` line inside its range (style §6a). Then go through the style
+file's checklist line by line against what you wrote and repair it before you return. If you
+change the plan while writing, change `plan.md` to match.
 
-## Stage `merge` — manual Step 4, Prompt #3 → `video/v1-merged.md` + `video/show-notes.md`
+If `video/editor-notes.md` exists, it holds the editor's own instructions for this episode (an
+analogy, an idea to weave in, a personal story of his, a cut): follow them, marked ours.
 
-You are an expert Islamic script editor, storyteller and public speaker. Merge the Task 3 script of
-`video/draft.md` and `video/deepdive.md` into ONE polished, teleprompter-ready YouTube talking-head
-script that reads as if written as one piece from the start. If `video/editor-notes.md` exists, it
-holds the editor's additions (an analogy, an idea to integrate): integrate them under these same
-rules, marked ours.
+## Stage `audit` → `video/audit.md`
 
-- **Both sources are equally important.** Keep every important idea, argument, explanation,
-  piece of evidence, scholarly opinion, historical fact and conclusion from both. Merge overlaps
-  without losing unique details; reorganize for the strongest progression; never summarize or
-  oversimplify an argument for brevity. Task 2 of `video/draft.md` is the fidelity reference:
-  every main-body point there must land somewhere in the script.
-- **Examples, stories, analogies:** keep every meaningful one; develop each enough to illustrate
-  the point and make the link to the idea explicit; weave them in. Enrich, never fabricate; add
-  no new examples beyond the editor's notes.
-- **Style:** a talking-head video, not a paper. Conversational, written for the ear: short
-  sentences, the occasional rhetorical question, smooth transitions. Curiosity, relatable
-  observations, contrasts, vivid explanation, ideas revealed gradually — in an original voice,
-  imitating no speaker, and never a generic motivational speech.
-- **Flow:** a captivating hook (a human experience, a question, a dilemma) → a progressive build
-  where each idea prepares the next → a meaningful conclusion that lands the central message. One
-  intellectual and emotional journey, not two drafts stitched together. No repetition for
-  emphasis or length; every sentence earns its place.
-- **Islamic accuracy wins over storytelling.** Keep the meanings of verses, hadith, opinions and
-  terms; never invent, alter or misattribute. Where the sources conflict, keep both and list it
-  under flags; never silently pick one.
-- **Length follows the material.** Never compress arguments to hit a running time (Prompt #3:
-  no summarizing for brevity). If keeping every point at a talking pace runs past about forty
-  minutes, keep the script whole and propose a split into parts, at chapter breaks, under flags.
-- **Chapters:** `## CHAPTER 1 — <Compelling, descriptive title>`, using natural search keywords,
-  one per meaningful shift, no timestamps.
-- **Outputs:** `video/v1-merged.md` holds only the script. `video/show-notes.md` (same `# ` title)
-  holds (Arabic text as `[…]{lang=ar}`), from the final script only: **Summary** (2–3 sentences), **Key takeaways**, **SEO
-  keywords**, **YouTube description** ending with "Adapted from the lecture «<Arabic title>» by
-  Sheikh Ahmad bin Yusuf Al-Sayyid: <the YouTube link in DISPATCH.md>", and **Flags for the
-  editor** (conflicts, evidence you could not place, anything uncertain). Check both files.
+You did not write the script. Read the style file, the ledger, the source, then the script. Read
+`video/plan.md` last, to test its coverage claims and not to borrow its view. Be exact: quote the
+script, quote the source, give the repaired line. Praise nothing.
 
-## Stage `critique` — manual Steps 6 and 8, Prompt #4 → `video/critique-N.md`
+- `## A. Coverage` — every core unit of the ledger: present (chapter N) / thin (what is missing) /
+  absent. Every enumeration: same number, same items. Every question the script raises: answered.
+- `## B. Fidelity` — each place the script says more, less or other than the lecture. Look hardest
+  at: hedges dropped or added; "Sheikh Ahmad says…" where he did not; an ours-paragraph that reads
+  as fact or as his, or an unmarked paragraph that is ours; added facts (dates, numbers, names,
+  statistics, quotations); a sensitive line softened, hardened or silently dropped; the inference
+  drawn after a proof that is not the one he draws; an example presented as the claim. Then go
+  down the style file's list of traps (§7a) one by one and say for each whether it occurs. Count
+  the composition roughly (lecture re-voiced / ours / frame) and say if the script is a report on
+  a lecture or has lost the Sheikh.
+- `## C. Scripture` — run `check` yourself. For each block: is it the span the point needs; is the
+  lead-in true to who is speaking and about what; is the point drawn from it the lecture's. Any
+  quotation marks around revelation outside a block; any evidence the lecture does not cite.
+- `## D. Craft` — the meter's numbers (`check` prints them) and every `HOUSE STYLE` line; every
+  sentence that reports the lecture instead of teaching it, with the taught version beside it. Then
+  the style file's checklist, item by item, pass or fail, with the place and a rewritten line for
+  every fail. Then the ten weakest passages (flat, abstract, translationese,
+  preachy, generic, a report on a lecture instead of teaching) each rewritten in the house voice.
+  Then: is there one spine, and does the close call it back.
+- `## E. Verdict` — the must-fix list in order, fidelity first; then "ready" or "not ready".
 
-The brief names the file to critique (`video/v2-merged.md` at Step 6, `video/v1-final.md` at
-Step 8) and N. Act as an expert researcher, storyteller, educator and YouTube strategist, and
-analyze that script so the editor can use your response as the research foundation for the video.
+## Stage `final` → `video/final.md` and `video/show-notes.md`
 
-- Don't simply summarize. Extract and keep every important idea, argument, principle, example,
-  story, piece of evidence, distinction and conclusion. Invent nothing; label your own
-  interpretation and any inferred application as such.
-- For each major idea: **WHAT** is it · **WHY** it matters · **SO WHAT** — why the viewer should
-  care · **NOW WHAT** — what it means in practice.
-- Find the surprising insights, important questions, contrasts and tensions, misconceptions,
-  relatable experiences, stories worth using, and moments that create curiosity — genuine
-  curiosity, no clickbait or artificial hooks. Connect ideas to family, work, relationships,
-  community, struggles, decisions, habits, leadership and faith where the source supports it.
-- Per major section: **SCRIPT-READY NARRATIVE** (polished spoken text the editor can paste in),
-  and where useful **KEY LINE**, **TRANSITION**, **VIEWER QUESTION** (and how the source answers it).
-- Propose the strongest order (something like Hook → Problem → Discovery → Explanation →
-  Evidence → Deeper insight → Application → Conclusion; don't force it).
-- End with: CENTRAL MESSAGE · CORE IDEAS · BEST EXAMPLES/STORIES · MOST RELATABLE INSIGHTS · MOST
-  SURPRISING INSIGHTS · PRACTICAL TAKEAWAYS · BEST OPENING · BEST CLOSING · RECOMMENDED VIDEO FLOW.
-- **Then `## Fidelity check`** (ours, not in the manual): against Task 2 of `video/draft.md`,
-  list lecture points the script dropped or bent, anything attributed to the Sheikh he didn't
-  say, and ours-passages that read as fact.
+Apply the audit to the script: every item of A, B and C, and every fail in D. Where you disagree
+with a craft point, keep your line only if it is closer to the style file, and say so in your
+status. Then read the whole script once more as speech, start to finish, and fix what the ear
+catches: a paragraph that runs long, three long sentences in a row, a transition that reports
+instead of leads, an image dropped halfway.
 
-## Stage `apply` — manual Steps 7 and 8, only when the user asks Claude to do it
+Write `video/final.md` (or `video/part1-final.md`, `video/part2-final.md`, …), and
+`video/show-notes.md` as the style file lays it out (§9), ending with **Items to confirm before
+recording**. That list is honest and short: what a careful editor must look at, with the place.
+Run `check` on every file until each prints OK and no `HOUSE STYLE` line is left that you can't
+justify in your status.
 
-The brief names the script (`video/v2-merged.md` or `video/v1-final.md`), its critique, and the
-output (`video/v1-final.md` or `video/v2-final.md`). Blend the critique into the script: take its
-script-ready lines, order and fixes where they strengthen the script, and every Fidelity-check
-item. Keep the merge stage's rules, the chapters and the ours-marks; quote only from the
-scripture list. Write the whole new file.
+If the brief names a later round (the editor's notes on a final, or a second audit), the same
+rules hold: write the whole new file, keep the marks, quote only from the scripture list.

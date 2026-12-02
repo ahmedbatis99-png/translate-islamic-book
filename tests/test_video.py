@@ -66,11 +66,58 @@ def test_export_names_files_as_the_manual_and_strips_tags_only_in_finals(tmp_pat
     for name in ("v1-merged", "v2-final"):
         (run / "video" / ("%s.md" % name)).write_text(
             "# Reform: A Summary\n\n<!--ours-->\nPicture this.\n<!--/ours-->\n", encoding="utf-8")
-    monkeypatch.setattr(V, "to_docx", lambda md, out: None)
+    monkeypatch.setattr(V, "to_docx", lambda md, out, toc: None)
     out = V.export(run, ["v1-merged"], _Hadith())
     assert out.name == "V1 merged Reform A Summary.docx"
-    assert "[Added example" in (out.with_suffix(".md")).read_text(encoding="utf-8")
+    assert "[Added, not from the lecture" in (out.with_suffix(".md")).read_text(encoding="utf-8")
     final = V.export(run, ["v2-final"], _Hadith())
     assert final.name == "V2 Final teleprompter Reform A Summary.docx"
     text = final.with_suffix(".md").read_text(encoding="utf-8")
-    assert "ours" not in text and "Added example" not in text and "Picture this." in text
+    assert "ours" not in text and "[Added" not in text and "Picture this." in text
+
+
+def test_a_transcript_run_lists_its_chunk_scripture_and_a_final_reads_as_teleprompter(tmp_path, monkeypatch):
+    run = tmp_path / "runs" / "ep"
+    (run / "work" / "translated").mkdir(parents=True)
+    (run / "video").mkdir()
+    block = ('<!--quran s=1 a=1-1 tr=saheeh-->\nبحر نهر [1:1]\n"sea river" [1:1]\n<!--/quran-->\n\n'
+             '<!--hadith coll=bukhari num=1 conf=1.0 src=dataset-->\n«إنما الأعمال بالنيات»\n'
+             '"deeds depend on intentions" (Narrated by al-Bukhari)\n<!--/hadith-->\n')
+    (run / "work" / "translated" / "chunk_0001.md").write_text("He said:\n\n" + block, encoding="utf-8")
+    ayat, hadith = V.cited(run)
+    assert ayat == {(1, 1)} and list(hadith) == [("bukhari", "1")]
+    assert len(V.scripture(run, _Quran(), _Hadith())) == 2
+    (run / "video" / "final.md").write_text(
+        "# T\n\n<!--ours-->\nPicture this.\n<!--/ours-->\n\n" + block, encoding="utf-8")
+    assert V.check(run, "final", _Quran(), _Hadith())[0] == []
+    monkeypatch.setattr(V, "to_docx", lambda md, out, toc: None)
+    monkeypatch.setattr(V, "format_quran_ref_en", lambda s, a0, a1: "[The Opening: %d]" % a0)
+    final = V.export(run, ["final"], _Hadith())
+    text = final.with_suffix(".md").read_text(encoding="utf-8")
+    assert final.name == "Final teleprompter T.docx"
+    assert '> "sea river" [The Opening: 1]' in text and "بحر" not in text and "ours" not in text
+    assert '> "deeds depend on intentions" (Narrated by al-Bukhari)' in text
+    marked = V.export(run, ["final"], _Hadith(), marked=True)
+    kept = marked.with_suffix(".md").read_text(encoding="utf-8")
+    assert marked.name == "Final teleprompter (additions marked) T.docx"
+    assert "[Added, not from the lecture" in kept and "بحر" in kept
+
+
+def test_the_meter_flags_a_script_that_reports_a_lecture(tmp_path):
+    run = _run(tmp_path, LECTURE)
+    (run / "video" / "script.md").write_text(
+        "# T\n\n**SERIES NAME** · Episode 1\n\n*A subtitle.*\n\n## CHAPTER 1 — One\n\n"
+        + "The Sheikh says it is so. He adds that it is. " * 8
+        + "\n\n<!--ours-->\nPicture a masjid programme.\n<!--/ours-->\n"
+        '\n<!--quran s=1 a=1-1 tr=saheeh-->\nبحر نهر [1:1]\n"sea river" [1:1]\n<!--/quran-->\n', encoding="utf-8")
+    problems, notes = V.check(run, "script", _Quran(), _Hadith())
+    style = "\n".join(n for n in notes if n.startswith("HOUSE STYLE"))
+    assert problems == []
+    assert "'he says' and the like is 16" in style and "Sheikh named is 8" in style
+    assert "contractions per 1000 words is 0.0" in style and "programme" in style
+    m = V.meter((run / "video" / "script.md").read_text(encoding="utf-8"))
+    assert m["share of ours (%)"] == round(100 * 4 / (8 * 11 + 4))      # scripture and headers are not prose
+    assert V.source_words(run) == 2 + 3 + 1
+    # a ledger or an audit is not a script: no meter
+    (run / "video" / "ledger.md").write_text("# T\n\nHe says it.\n", encoding="utf-8")
+    assert not any("HOUSE STYLE" in n for n in V.check(run, "ledger", _Quran(), _Hadith())[1])
