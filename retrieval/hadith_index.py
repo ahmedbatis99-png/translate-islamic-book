@@ -17,7 +17,7 @@ _CANONICAL_RANK = {c: i for i, c in enumerate(COLLECTIONS)}
 _EPS = 0.02
 # Placeholders the datasets use where a hadith has no translation. Treated as absent so
 # they can never be pasted into a book as if they were the hadith's English.
-_NO_ENGLISH = {"empty", "hadith translation not available"}
+_NO_ENGLISH = {"empty", "hadith translation not available", "traduction non disponible"}
 
 
 def _data_dir():
@@ -73,20 +73,26 @@ class HadithIndex:
         return cls(entries)
 
     @classmethod
-    def load(cls, data_dir=None, collections=None):
+    def load(cls, data_dir=None, collections=None, target=None):
+        """`target`: a language code from retrieval/lang.py (None = $TRANSLATE_TARGET or en).
+        Each entry's "english" field holds the published translation in THAT language (the
+        name is historical): French for a French run, empty where none is published."""
+        from .lang import get
+        lang = get(target)
+        tpfx = lang["hadith_prefix"]
         d = data_dir or os.path.join(_data_dir(), "hadith")
         colls = collections or COLLECTIONS
-        # Sign-off-gated corrections to the datasets' English (OCR damage, typos) live
+        # Sign-off-gated corrections to the datasets' translation (OCR damage, typos) live
         # beside the dataset dirs; entries are added only after the user approves them.
-        fixes_path = os.path.abspath(os.path.join(d, os.pardir, "english-fixes.json"))
+        fixes_path = os.path.abspath(os.path.join(d, os.pardir, lang["hadith_fixes"]))
         sources = [os.path.join(d, "%s-%s.json" % (pfx, c))
-                   for c in colls for pfx in ("ara", "eng")] + [fixes_path]
+                   for c in colls for pfx in ("ara", tpfx)] + [fixes_path]
 
         def build():
             fixes = _load_english_fixes(fixes_path)
             records = []
             for c in colls:
-                ap, ep = os.path.join(d, "ara-%s.json" % c), os.path.join(d, "eng-%s.json" % c)
+                ap, ep = os.path.join(d, "ara-%s.json" % c), os.path.join(d, "%s-%s.json" % (tpfx, c))
                 if not os.path.exists(ap):
                     continue
                 with open(ap, encoding="utf-8") as f:
@@ -105,7 +111,8 @@ class HadithIndex:
 
         # Cache the normalized entries (JSON parse + 40k matn normalizations dominate);
         # the inverted index is rebuilt from them at each load, which is cheap.
-        entries = load_cached("hadith_index", sources, build, os.path.join(d, ".cache"))
+        cache_name = "hadith_index" if lang["code"] == "en" else "hadith_index_" + lang["code"]
+        entries = load_cached(cache_name, sources, build, os.path.join(d, ".cache"))
         return cls(entries)
 
     def get(self, collection, number):

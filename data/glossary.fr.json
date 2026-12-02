@@ -1,0 +1,3136 @@
+{
+  "names": {
+    "آدم": "Adam",
+    "آمنة بنت وهب": "Âmina bint Wahb",
+    "أبو أمامة": "Abû Umâma",
+    "أبو أمامة صدي بن عجلان الباهلي": "Abû Umâma Sudayy Ibn ‘Ajlân al-Bâhilî",
+    "أبو أيوب": "Abû Ayyûb",
+    "أبو الدرداء": "Abû al-Dardâ’",
+    "أبو الطاهر السلفي": "Abû Tâhir al-Silafî",
+    "أبو القاسم": "Abû al-Qâsim",
+    "أبو القاسم السهيلي": "Abû al-Qâsim al-Suhaylî",
+    "أبو المنذر": "Abû al-Mundhir",
+    "أبو برزة الأسلمي": "Abû Barza al-Aslamî",
+    "أبو بكر": "Abû Bakr",
+    "أبو بكر الإسماعيلي": "Abû Bakr al-Ismâ‘îlî",
+    "أبو بكر الصديق": "Abû Bakr al-Siddîq",
+    "أبو بكر بن أبي مريم": "Abû Bakr Ibn Abî Maryam (transmetteur de la chaîne du hadith, à distinguer d’Abû Bakr al-Siddîq)",
+    "أبو بكر بن حزم": "Abû Bakr Ibn Hazm",
+    "أبو بكرة نفيع بن الحارث الثقفي": "Abû Bakra Nufay‘ Ibn al-Hârith al-Thaqafî",
+    "أبو تميم الجيشاني": "Abû Tamîm al-Jayshânî",
+    "أبو جهل": "Abû Jahl",
+    "أبو حاتم الرازي": "Abû Hâtim al-Râzî",
+    "أبو حذيفة بن عتبة": "Abû Hudhayfa Ibn ‘Utba",
+    "أبو حمزة": "Abû Hamza",
+    "أبو خالد": "Abû Khâlid (un étudiant présent)",
+    "أبو خالد حكيم بن حزام": "Abû Khâlid Hakîm Ibn Hizâm",
+    "أبو خيثمة الأنصاري": "Abû Khaythama al-Ansârî",
+    "أبو داود": "Abû Dâwud",
+    "أبو ذر": "Abû Dharr",
+    "أبو ذر جندب بن جنادة": "Abû Dharr Jundab Ibn Junâda",
+    "أبو ريّة": "Abû Rayya",
+    "أبو سعيد الخدري": "Abû Sa‘îd al-Khudrî",
+    "أبو سفيان": "Abû Sufyân",
+    "أبو سفيان صخر بن حرب": "Abû Sufyân Sakhr Ibn Harb",
+    "أبو سلمة بن عبد الأسد": "Abû Salama Ibn ‘Abd al-Asad",
+    "أبو طريف عدي بن حاتم الطائي": "Abû Tarîf ‘Adî Ibn Hâtim al-Tâ’î",
+    "أبو طلحة": "Abû Talha",
+    "أبو عامر الأشعري": "Abû ‘Âmir al-Ash‘arî",
+    "أبو عبيدة بن الجراح": "Abû ‘Ubayda Ibn al-Jarrâh",
+    "أبو عمر": "Abû ‘Umar (un étudiant présent)",
+    "أبو قتادة": "Abû Qatâda",
+    "أبو كبشة الأنماري": "Abû Kabsha al-Anmârî",
+    "أبو مالك الحارث بن عاصم الأشعري": "Abû Mâlik al-Hârith Ibn ‘Âsim al-Ash‘arî",
+    "أبو محمد الحسن بن علي": "Abû Muhammad al-Hasan Ibn ‘Alî",
+    "أبو موسى الأشعري": "Abû Mûsâ al-Ash‘arî",
+    "أبو هريرة": "Abû Hurayra",
+    "أبو يحيى صهيب بن سنان": "Abû Yahyâ Suhayb Ibn Sinân",
+    "أبي بن كعب": "Ubayy Ibn Ka‘b",
+    "أحد": "Uhud",
+    "أحمد": "Ahmad (un étudiant présent)",
+    "أحمد السيد": "Ahmad Ibn Yûsuf al-Sayyid",
+    "أسامة": "Usâma (un étudiant présent)",
+    "أسامة بن زيد بن حارثة": "Usâma Ibn Zayd Ibn Hâritha",
+    "أسماء بنت أبي بكر": "Asmâ’ bint Abî Bakr",
+    "أسماء بنت عميس": "Asmâ’ bint ‘Umays",
+    "أسماء بنت يزيد بن السكن": "Asmâ’ bint Yazîd Ibn al-Sakan",
+    "أسيد": "Usayd (un étudiant présent)",
+    "أفغانستان": "l’Afghanistan",
+    "أم الدرداء": "Umm al-Dardâ’",
+    "أم حبيبة": "Umm Habîba",
+    "أم حرام": "Umm Harâm",
+    "أم حكيم بنت الحارث": "Umm Hakîm bint al-Hârith",
+    "أم سلمة": "Umm Salama",
+    "أم سليط": "Umm Salît",
+    "أم سليم": "Umm Sulaym",
+    "أم عطية": "Umm ‘Atiyya",
+    "أم عمارة": "Umm ‘Umâra",
+    "أم كلثوم": "Umm Kulthûm",
+    "أم كلثوم بنت عقبة": "Umm Kulthûm bint ‘Uqba",
+    "أم منيع": "Umm Manî‘",
+    "أمية بن أبي الصلت": "Umayya Ibn Abî al-Salt",
+    "أنس بن مالك": "Anas Ibn Mâlik",
+    "أهل السنة": "les gens de la Sunna",
+    "أوطاس": "Awtâs",
+    "إبراهيم": "Ibrâhîm",
+    "إبراهيم النخعي": "Ibrâhîm al-Nakha‘î",
+    "إدريس": "Idrîs",
+    "إسحاق": "Ishâq",
+    "إسطنبول": "Istanbul",
+    "إسماعيل": "Ismâ‘îl",
+    "إسماعيل بن عياش": "Ismâ‘îl Ibn ‘Ayyâsh",
+    "ابن إسحاق": "Ibn Ishâq",
+    "ابن الجوزي": "Ibn al-Jawzî",
+    "ابن القطان": "Ibn al-Qattân",
+    "ابن القيم": "Ibn al-Qayyim",
+    "ابن المبارك": "Ibn al-Mubârak",
+    "ابن تيمية": "Ibn Taymiyya",
+    "ابن جريج": "Ibn Jurayj",
+    "ابن جرير": "Ibn Jarîr (c.-à-d. al-Tabarî)",
+    "ابن جزي": "Ibn Juzayy",
+    "ابن حبان": "Ibn Hibbân",
+    "ابن حجر": "Ibn Hajar",
+    "ابن حزم": "Ibn Hazm",
+    "ابن رجب": "l’imam Ibn Rajab",
+    "ابن سعد": "Ibn Sa‘d",
+    "ابن عاشور": "Ibn ‘Âshûr",
+    "ابن عباس": "Ibn ‘Abbâs",
+    "ابن عبد البر": "Ibn ‘Abd al-Barr",
+    "ابن عدي": "Ibn ‘Adî",
+    "ابن عساكر": "Ibn ‘Asâkir",
+    "ابن عمر": "Ibn ‘Umar",
+    "ابن عيينة": "Ibn ‘Uyayna",
+    "ابن قدامة": "Ibn Qudâma",
+    "ابن كثير": "Ibn Kathîr",
+    "ابن مسعود": "Ibn Mas‘ûd",
+    "ابن منظور": "Ibn Manzûr",
+    "ابن هشام": "Ibn Hishâm",
+    "ابو داود الطيالسي": "Abû Dâwud al-Tayâlisî (transmetteur de la chaîne du hadith, à distinguer d’Abû Dâwud, auteur des Sunan)",
+    "اسحاق بن راهويه": "Ishâq Ibn Râhawayh",
+    "اسحاق بن عبد الله بن ابي طلحه": "Ishâq Ibn ‘Abd Allah Ibn Abî Talha",
+    "الأعماق": "al-A‘mâq",
+    "الأقرع بن حابس": "al-Aqra‘ Ibn Hâbis",
+    "الأنصار": "les Ansâr",
+    "الإمام أحمد": "l’imam Ahmad",
+    "الإمام مالك": "l’imam Mâlik",
+    "الإمام مسلم": "l’imam Muslim",
+    "الاشعث بن قيس": "al-Ash‘ath Ibn Qays (transmetteur de la chaîne du hadith)",
+    "الاغر ابن يسار المزني": "al-Agharr Ibn Yasâr al-Muzanî",
+    "الامام البخاري": "l’imam al-Bukhârî",
+    "الباجي": "al-Bâjî",
+    "البخاري": "al-Bukhârî",
+    "البراء بن عازب": "al-Barâ’ Ibn ‘Âzib (kunya : Abû ‘Umâra)",
+    "البزار": "al-Bazzâr",
+    "البصرة": "Bassora",
+    "التحرير والتنوير": "al-Tahrîr wal-tanwîr (le commentaire coranique d’Ibn ‘Âshûr)",
+    "الترمذي": "al-Tirmidhî",
+    "الحاكم": "l’imam al-Hâkim",
+    "الحبشة": "l’Abyssinie",
+    "الحجاج": "al-Hajjâj",
+    "الحديبية": "al-Hudaybiyya",
+    "الحر بن قيس": "al-Hurr Ibn Qays",
+    "الخزرج": "les Khazraj",
+    "الخضر": "al-Khadir",
+    "الخطابي": "al-Khattâbî",
+    "الخطيب البغدادي": "al-Khatîb al-Baghdâdî",
+    "الخلفاء الراشدون": "les califes bien-guidés",
+    "الخندق": "la Tranchée (al-Khandaq)",
+    "الدارقطني": "al-Dâraqutnî",
+    "الدجال": "l’Antéchrist (al-Dajjâl)",
+    "الذهبي": "al-Dhahabî",
+    "الربيع بنت معوذ": "al-Rubayyi‘ bint Mu‘awwidh",
+    "الروم": "les Byzantins (al-Rûm)",
+    "الزبير بن العوام": "al-Zubayr Ibn al-‘Awwâm",
+    "الزرقاني": "al-Zurqânî",
+    "الزركشي": "al-Zarkashî",
+    "الزهري": "l’imam al-Zuhrî",
+    "السعدي": "al-Sa‘dî",
+    "السلفي": "al-Silafî",
+    "السمعاني": "al-Sam‘ânî",
+    "السهيلي": "al-Suhaylî",
+    "الشاطبي": "al-Shâtibî",
+    "الشافعي": "al-Shâfi‘î",
+    "الشام": "le Shâm (Syrie, Levant)",
+    "الشعبي": "al-Sha‘bî",
+    "الشفاء بنت عبد الله": "al-Shifâ’ bint ‘Abd Allah",
+    "الشيخ الطريفي": "cheikh al-Turayfî",
+    "الشيخ طارق عوض الله": "cheikh Târiq ‘Awad Allah",
+    "الشيخ كشك": "cheikh Kishk",
+    "الصحابة": "les Compagnons",
+    "الصفا": "al-Safâ",
+    "الطائف": "Tâ’if",
+    "الطبراني": "al-Tabarânî",
+    "الطبري": "al-Tabarî",
+    "الطيالسي": "al-Tayâlisî",
+    "العاص بن وائل": "al-‘Âs Ibn Wâ’il",
+    "العجلوني": "al-‘Ajlûnî",
+    "العرنيون": "les ‘Uraniyyûn (les hommes de ‘Urayna)",
+    "العقبة": "al-‘Aqaba",
+    "العقيلي": "al-‘Uqaylî",
+    "العماد": "al-‘Imâd",
+    "الغوطة": "la Ghûta",
+    "الفاتحة": "al-Fâtiha",
+    "الفطرية": "al-Fitriyya (ouvrage de Farîd al-Ansârî)",
+    "القرآنيون": "les coranistes",
+    "القرطبي": "al-Qurtubî",
+    "القسطنطينية": "Constantinople",
+    "الكعبة": "la Ka‘ba",
+    "المخزومية": "la femme makhzûmite",
+    "المدينة": "Médine",
+    "المزي": "al-Mizzî",
+    "المسجد الاقصى": "la mosquée al-Aqsâ",
+    "المسجد الحرام": "la Mosquée sacrée (al-Masjid al-Harâm)",
+    "المسيح الدجال": "al-Masîh al-Dajjâl (le faux Messie)",
+    "المعلمي": "al-Mu‘allimî",
+    "المهدي": "al-Mahdî",
+    "النبي": "le Prophète ﷺ",
+    "النجاشي": "le Négus",
+    "النسائي": "al-Nasâ’î",
+    "النعمان بن مقرن": "al-Nu‘mân Ibn Muqarrin",
+    "النهروان": "Nahrawân",
+    "النووي": "l’imam al-Nawawî",
+    "الواقدي": "al-Wâqidî",
+    "الوليد بن المغيرة": "al-Walîd Ibn al-Mughîra",
+    "اليرموك": "le Yarmûk",
+    "انس": "Anas",
+    "بحيرا": "Bahîrâ (le moine)",
+    "بدر": "Badr",
+    "براء": "Barâ’ (un étudiant présent)",
+    "برتراند رسل": "Bertrand Russell",
+    "بشر": "Bishr (un étudiant présent)",
+    "بشر بن البراء بن معرور": "Bishr Ibn al-Barâ’ Ibn Ma‘rûr",
+    "بشير": "Bashîr (un étudiant présent)",
+    "بلاد الشام": "les terres du Shâm",
+    "بلال": "Bilâl",
+    "بنو أسد": "les Banû Asad",
+    "بنو أمية": "les Banû Umayya",
+    "بنو إسرائيل": "les fils d’Israël (Banû Isrâ’îl)",
+    "بني سلمة": "les Banû Salima",
+    "بورما": "la Birmanie",
+    "بيت المقدس": "Jérusalem (Bayt al-Maqdis)",
+    "بيرحاء": "Bayruhâ’ (le jardin d’Abû Talha à Médine)",
+    "تركستان الشرقية": "le Turkestan oriental",
+    "تفسير السعدي": "Tafsîr al-Sa‘dî",
+    "ثابت": "Thâbit (transmetteur de la chaîne du hadith)",
+    "ثابت بن اقرم": "Thâbit Ibn Aqram",
+    "ثمود": "les Thamûd",
+    "ثوبان": "Thawbân",
+    "جابر بن عبد الله": "Jâbir Ibn ‘Abd Allah",
+    "جبريل": "Jibrîl",
+    "جبير بن مطعم": "Jubayr Ibn Mut‘im",
+    "جرير بن عبد الله البجلي": "Jarîr Ibn ‘Abd Allah al-Bajalî",
+    "جليبيب": "Julaybîb",
+    "جهينة": "Juhayna",
+    "جويرية": "Juwayriya",
+    "حارثة": "Hâritha",
+    "حذيفة": "Hudhayfa",
+    "حسام عبد الله حمشو": "Husâm ‘Abd Allah Hamshû",
+    "حسان": "Hassân",
+    "حسين شواط": "Husayn Shawwât",
+    "حصار خيبر": "le siège de Khaybar",
+    "حضرموت": "le Hadramaout",
+    "حفصة": "Hafsa",
+    "حفصة بنت سيرين": "Hafsa bint Sîrîn",
+    "حماد بن سلمة": "Hammâd Ibn Salama (transmetteur de la chaîne du hadith)",
+    "حمزة": "Hamza (un étudiant présent)",
+    "حنش الصنعاني": "Hanash al-San‘ânî",
+    "حنين": "Hunayn",
+    "حواء": "Hawwâ’ (Ève)",
+    "خالد": "Khâlid (un étudiant présent)",
+    "خالد بن الوليد": "Khâlid Ibn al-Walîd",
+    "خباب": "Khabbâb Ibn al-Aratt",
+    "خديجة": "Khadîja",
+    "خليل": "Khalîl (un étudiant présent)",
+    "خيبر": "Khaybar",
+    "دابق": "Dâbiq",
+    "دار الأرقم": "Dâr al-Arqam",
+    "داوود الاودي": "Dâwud al-Awdî (transmetteur de la chaîne du hadith)",
+    "دمشق": "Damas",
+    "ذات الرقاع": "Dhât al-Riqâ‘",
+    "رسول الله": "le Messager d’Allah ﷺ",
+    "رضوان": "Ridwân (un étudiant présent)",
+    "رقية": "Ruqayya",
+    "رقية بنت رسول الله": "Ruqayya, fille du Messager d’Allah ﷺ",
+    "ريطة بنت الحارث": "Rayta bint al-Hârith",
+    "زر بن حبيش": "Zirr Ibn Hubaysh",
+    "زكريا": "Zakariyyâ",
+    "زياد بن عبد الله البكائي": "Ziyâd Ibn ‘Abd Allah al-Bakkâ’î",
+    "زيد": "Zayd",
+    "زيد بن الحباب": "Zayd Ibn al-Hubâb",
+    "زيد بن ثابت": "Zayd Ibn Thâbit",
+    "زينب": "Zaynab",
+    "سعد": "Sa‘d (un étudiant présent)",
+    "سعد بن ابي وقاص": "Sa‘d Ibn Abî Waqqâs",
+    "سعد بن خولة": "Sa‘d Ibn Khawla",
+    "سعد بن عبادة": "Sa‘d Ibn ‘Ubâda",
+    "سعيد بن أبي عروبة": "Sa‘îd Ibn Abî ‘Arûba",
+    "سعيد بن المسيب": "Sa‘îd Ibn al-Musayyib",
+    "سفيان": "Sufyân (transmetteur de la chaîne du hadith)",
+    "سفيان بن عبد الله": "Sufyân Ibn ‘Abd Allah (Abû ‘Amr / Abû ‘Amra) al-Thaqafî",
+    "سفيان بن عبد الله الثقفي": "Sufyân Ibn ‘Abd Allah al-Thaqafî (qu’Allah l’agrée)",
+    "سلع": "Sal‘",
+    "سليم بن عامر": "Sulaym Ibn ‘Âmir",
+    "سليمان بن صرد": "Sulaymân Ibn Surad",
+    "سمية": "Sumayya",
+    "سهل بن حنيف": "Sahl Ibn Hunayf",
+    "سهلة بنت سهيل": "Sahla bint Suhayl",
+    "سورة آل عمران": "la sourate Âl ‘Imrân",
+    "سورة الأحزاب": "la sourate al-Ahzâb",
+    "سورة الأعراف": "la sourate al-A‘râf",
+    "سورة الأنعام": "la sourate al-An‘âm",
+    "سورة البقرة": "la sourate al-Baqara",
+    "سورة التوبة": "la sourate al-Tawba",
+    "سورة المؤمنون": "la sourate al-Mu’minûn",
+    "سورة النساء": "la sourate al-Nisâ’",
+    "سورة سبأ": "la sourate Saba’",
+    "سورة غافر": "la sourate Ghâfir",
+    "سورة يونس": "la sourate Yûnus",
+    "سوريا": "la Syrie",
+    "شداد بن اوس": "Shaddâd Ibn Aws (kunya : Abû Ya‘lâ)",
+    "شعبة بن الحجاج": "Shu‘ba Ibn al-Hajjâj",
+    "شعيب": "Shu‘ayb",
+    "شهدة الكاتبة": "Shuhda al-Kâtiba",
+    "صالح": "Sâlih",
+    "صفوان بن عسال": "Safwân Ibn ‘Assâl",
+    "صفين": "Siffîn",
+    "صلاح الدين": "Salâh al-Dîn (Saladin)",
+    "صنعاء": "Sanaa",
+    "صهيب": "Suhayb",
+    "ضماد": "Dimâd",
+    "ضمرة": "Damra (transmetteur de la chaîne du hadith)",
+    "طلال": "Talâl",
+    "طلحة بن عبيد الله": "Talha Ibn ‘Ubayd Allah",
+    "طليحه الاسدي": "Tulayha al-Asadî",
+    "عائشة": "‘Âisha",
+    "عاد": "les ‘Âd",
+    "عاصم": "‘Âsim (transmetteur de la chaîne du hadith)",
+    "عاصم بن عمر بن قتادة": "‘Âsim Ibn ‘Umar Ibn Qatâda",
+    "عامر بن شراحيل": "‘Âmir Ibn Sharâhîl (al-Sha‘bî)",
+    "عامر بن فهيرة": "‘Âmir Ibn Fuhayra",
+    "عبادة بن الصامت": "‘Ubâda Ibn al-Sâmit",
+    "عباس بن مرداس": "‘Abbâs Ibn Mirdâs",
+    "عبد الرحمن": "‘Abd al-Rahmân (un étudiant présent)",
+    "عبد الرحمن المسلي": "‘Abd al-Rahmân al-Muslî (transmetteur de la chaîne du hadith ; nisba incertaine à la transcription)",
+    "عبد الرحمن بن صخر": "‘Abd al-Rahmân Ibn Sakhr",
+    "عبد الرحمن بن عوف": "‘Abd al-Rahmân Ibn ‘Awf",
+    "عبد السلام هارون": "‘Abd al-Salâm Hârûn",
+    "عبد الكريم الدخين": "‘Abd al-Karîm al-Dakhîl",
+    "عبد الله ابن بسر": "‘Abd Allah Ibn Busr",
+    "عبد الله العجيري": "‘Abd Allah al-‘Ajîrî",
+    "عبد الله بن أبي أوفى": "‘Abd Allah Ibn Abî Awfâ",
+    "عبد الله بن أم مكتوم": "‘Abd Allah Ibn Umm Maktûm",
+    "عبد الله بن الزبير": "‘Abd Allah Ibn al-Zubayr",
+    "عبد الله بن عباس": "‘Abd Allah Ibn ‘Abbâs",
+    "عبد الله بن عثمان بن عامر بن عمرو بن كعب بن سعد بن تيم بن مرة بن كعب بن لؤي بن غالب القرشي التيمي": "nom complet et généalogie d’Abû Bakr al-Siddîq",
+    "عبد الله بن عمر": "‘Abd Allah Ibn ‘Umar",
+    "عبد الله بن عمرو بن العاص": "‘Abd Allah Ibn ‘Amr Ibn al-‘Âs",
+    "عبد الله بن قيس": "‘Abd Allah Ibn Qays (c.-à-d. Abû Mûsâ al-Ash‘arî)",
+    "عبد الله بن كعب بن مالك": "‘Abd Allah Ibn Ka‘b Ibn Mâlik",
+    "عبد الله بن مسعود": "‘Abd Allah Ibn Mas‘ûd",
+    "عبد الله بن هبيرة": "‘Abd Allah Ibn Hubayra",
+    "عبد المطلب": "‘Abd al-Muttalib (le grand-père du Prophète ﷺ)",
+    "عبد الملك بن هشام المعافري": "‘Abd al-Malik Ibn Hishâm al-Ma‘âfirî",
+    "عبد بن حميد": "‘Abd Ibn Humayd",
+    "عبيد الله بن جحش": "‘Ubayd Allah Ibn Jahsh",
+    "عتبة بن عبد": "‘Utba Ibn ‘Abd",
+    "عثمان": "‘Uthmân",
+    "عثمان بن عفان": "‘Uthmân Ibn ‘Affân",
+    "عروة بن الزبير": "‘Urwa Ibn al-Zubayr",
+    "عطاء": "‘Atâ’",
+    "عطاء بن أبي رباح": "‘Atâ’ Ibn Abî Rabâh",
+    "عقبة بن أبي معيط": "‘Uqba Ibn Abî Mu‘ayt",
+    "عكا": "Acre",
+    "عكاش ابن محصن": "‘Ukkâsha Ibn Mihsan",
+    "عكاشة بن محصن": "‘Ukkâsha Ibn Mihsan",
+    "عكرمة بن أبي جهل": "‘Ikrima Ibn Abî Jahl",
+    "علي": "‘Alî",
+    "علي بن أبي طالب": "‘Alî Ibn Abî Tâlib",
+    "علي بن المديني": "‘Alî Ibn al-Madînî",
+    "علي زين العابدين": "‘Alî Zayn al-‘Âbidîn Ibn al-Husayn Ibn ‘Alî Ibn Abî Tâlib",
+    "عمار": "‘Ammâr Ibn Yâsir",
+    "عمر": "‘Umar",
+    "عمر بن الخطاب": "‘Umar Ibn al-Khattâb",
+    "عمر بن عبد العزيز": "‘Umar Ibn ‘Abd al-‘Azîz",
+    "عمران بن الحصين الخزاعي": "‘Imrân Ibn al-Husayn al-Khuzâ‘î (Abû Nujayd)",
+    "عمرة بنت عبد الرحمن": "‘Amra bint ‘Abd al-Rahmân",
+    "عمرو": "‘Amr (un étudiant présent)",
+    "عمواس": "‘Amwâs",
+    "عيسى": "‘Îsâ",
+    "عيسى ابن مريم": "‘Îsâ fils de Maryam (Jésus, fils de Marie)",
+    "عيينة بن حصن": "‘Uyayna Ibn Hisn",
+    "غزة": "Gaza",
+    "غزوة تبوك": "l’expédition de Tabûk",
+    "غسان": "les Ghassân",
+    "فاطمة": "Fâtima, fille du Prophète ﷺ (à distinguer de Fâtima bint al-Khattâb)",
+    "فاطمة بنت الخطاب": "Fâtima bint al-Khattâb",
+    "فاطمة بنت قيس": "Fâtima bint Qays",
+    "فرعون": "Pharaon",
+    "فريد الأنصاري": "Farîd al-Ansârî",
+    "قارون": "Qârûn",
+    "قريش": "Quraysh",
+    "قصي": "Qusayy",
+    "قيس بن أبي حازم": "Qays Ibn Abî Hâzim",
+    "قيصر": "César",
+    "كريمة المروزية": "Karîma al-Marwaziyya",
+    "كسرى": "Chosroès",
+    "كعب بن مالك": "Ka‘b Ibn Mâlik",
+    "لوط": "Lût",
+    "مؤيد": "Mu’ayyad (un étudiant présent)",
+    "محمد": "Muhammad",
+    "محمد أكرم الندوي": "Muhammad Akram al-Nadwî",
+    "محمد بن إسحاق": "Muhammad Ibn Ishâq",
+    "محمد بن إسحاق المطلبي": "Muhammad Ibn Ishâq al-Muttalibî",
+    "محمد بن بشار": "Muhammad Ibn Bashshâr (transmetteur de la chaîne du hadith)",
+    "محمد بن زياد الألهاني": "Muhammad Ibn Ziyâd al-Alhânî",
+    "محمد بن سيرين": "Muhammad Ibn Sîrîn",
+    "محمد بن عمرو بن علقمة": "Muhammad Ibn ‘Amr Ibn ‘Alqama (transmetteur de la chaîne du hadith)",
+    "محمد هاشم بن عبد الغفور السندي الحنفي": "Muhammad Hâshim Ibn ‘Abd al-Ghafûr al-Sindî al-Hanafî",
+    "محمود بن غيلان": "Mahmûd Ibn Ghaylân",
+    "مرارة بن الربيع العمري": "Murâra Ibn al-Rabî‘ al-‘Amrî",
+    "مسلم": "Muslim",
+    "مسلم بن الحجاج": "Muslim Ibn al-Hajjâj",
+    "مصطفى السباعي": "Mustafâ al-Sibâ‘î",
+    "مصعب بن سعد": "Mus‘ab Ibn Sa‘d (transmetteur de la chaîne du hadith)",
+    "مصعب بن عمير": "Mus‘ab Ibn ‘Umayr",
+    "معاذ": "Mu‘âdh",
+    "معاذ بن أنس": "Mu‘âdh Ibn Anas",
+    "معاذ بن جبل": "Mu‘âdh Ibn Jabal",
+    "معاذة العدوية": "Mu‘âdha al-‘Adawiyya",
+    "معاوية بن صالح": "Mu‘âwiya Ibn Sâlih",
+    "معن بن يزيد بن الأخنس": "Ma‘n Ibn Yazîd Ibn al-Akhnas",
+    "مكة": "La Mecque",
+    "موسى": "Mûsâ",
+    "ميمون بن أبي شبيب": "Maymûn Ibn Abî Shabîb",
+    "ميمون بن مهران": "Maymûn Ibn Mihrân",
+    "ميمونة": "Maymûna",
+    "نجد": "le Najd",
+    "نسيبة بنت كعب": "Nusayba bint Ka‘b",
+    "نوح": "Nûh",
+    "نيتشه": "Nietzsche",
+    "هارون": "Hârûn",
+    "هامان": "Hâmân",
+    "هرقل": "Héraclius",
+    "هلال بن أمية الواقفي": "Hilâl Ibn Umayya al-Wâqifî",
+    "هلال بن اميه": "Hilâl Ibn Umayya",
+    "هود": "Hûd",
+    "ورقة بن نوفل": "Waraqa Ibn Nawfal",
+    "يأجوج ومأجوج": "Ya’jûj et Ma’jûj (Gog et Magog)",
+    "يحيى بن زكريا": "Yahyâ fils de Zakariyyâ",
+    "يحيى بن معين": "Yahyâ Ibn Ma‘în",
+    "يزيد بن رومان": "Yazîd Ibn Rûmân",
+    "يعقوب": "Ya‘qûb",
+    "يوسف": "Yûsuf"
+  },
+  "structure": {
+    "الباب": "Chapitre",
+    "الثغر": "Front",
+    "الجانب": "Aspect",
+    "الخاتمة": "Conclusion",
+    "الدليل": "Preuve",
+    "الدور": "Rôle",
+    "الشاهد": "Passage probant",
+    "الفصل": "Chapitre",
+    "القسم": "Partie",
+    "المبحث": "Chapitre",
+    "المثال": "Exemple",
+    "المسؤولية": "Responsabilité",
+    "المطلب": "Section",
+    "المظلة": "Ombrelle",
+    "المعلم": "Repère",
+    "المقدمة المنهجية": "Préambule méthodologique",
+    "الواجب": "Devoir",
+    "الوصية": "Recommandation",
+    "مقدمة المؤلف": "Introduction de l’auteur"
+  },
+  "style": "Conventions des traductions françaises Al Bayyinah des livres d’Ahmad Ibn Yûsuf al-Sayyid ; en cas de désaccord, « Vivre l’héritage de la prophétie » (2026) l’emporte. Translittération : voyelles longues â/î/û (Mûsâ, Yûsuf, al-Bukhârî, Ramadân) ; ‘ pour le ‘ayn (Mas‘ûd, ‘Âisha) ; ’ pour la hamza (Abû al-Dardâ’) ; pas de points diacritiques ; al- sans assimilation des lettres solaires (al-Tirmidhî, al-Sa‘dî) ; tâ’ marbûta en -a (Abû Hurayra, Fâtima, rabbâniyya), -at à l’état construit (Khâritat al-thughûr) ; wal-, bil-, lil-, fil- contractés ; « Ibn » avec majuscule (‘Abd Allah Ibn ‘Amr), « bint » pour les femmes ; prophètes sous leur nom arabe (Mûsâ, ‘Îsâ, Ibrâhîm, Nûh), mais Pharaon, La Mecque, Médine. Majuscules : l’Islam, la Révélation, la Sunna, le Livre d’Allah ; islamique en minuscule. Termes techniques translittérés en italique et en minuscules (tazkiya, muhkamât, ijtihâd) ; titres d’ouvrages translittérés (majuscule au premier mot et aux noms propres) suivis du titre français entre parenthèses : Khâritat al-thughûr (La Carte des fronts). Citations entre « » ; citation dans la citation entre “ ”. Versets : traduction de Hamidullah telle que retouchée dans les livres, entre parenthèses ( … ) suivies de (sourate : verset), p. ex. ( Cherchez secours dans la patience et la prière. ) (2 : 45). Hadiths : « Abû Hurayra (qu’Allah l’agrée) rapporte que le Messager d’Allah ﷺ a dit : « … » » puis la référence : « Al-Bukhârî n° 26 et Muslim n° 83. » ; hors des deux Sahîh : « Rapporté par al-Tirmidhî n° 2616, qui dit : « hadith fiable authentique ». » Honorifiques : ﷺ après le Prophète ou le Messager d’Allah ; « qu’Allah l’agrée / les agrée » (Compagnons), « que la paix soit sur lui » (prophètes), « qu’Allah lui fasse miséricorde » (savants) ; Allah suivi de « le Très-Haut », « gloire et louange à Lui » ou « exalté soit-Il ». Notes du traducteur terminées par (NDT). Premier emploi dans un livre : rendu français puis translittération en italique entre parenthèses, p. ex. la purification de l’âme (tazkiya) ; ensuite le rendu français seul. Sous-titres et publications : rendu français seul.",
+  "terms": {
+    "أبجديات الثقافة": {
+      "french": "Les Bases de la culture",
+      "translit": "Abajadiyât al-thaqâfa"
+    },
+    "أدعية الأنبياء": {
+      "french": "les Invocations des Prophètes",
+      "translit": "Ad‘iyat al-anbiyâ’"
+    },
+    "أدعية النبي": {
+      "french": "les Invocations du Prophète",
+      "translit": "Ad‘iyat al-nabî"
+    },
+    "أذكار الصباح": {
+      "french": "les évocations du matin",
+      "translit": "adhkâr al-sabâh"
+    },
+    "أذكار النوم": {
+      "french": "les évocations avant de dormir",
+      "translit": "adhkâr al-nawm"
+    },
+    "أركان الإسلام": {
+      "french": "les piliers de l’Islam",
+      "translit": "arkân al-islâm"
+    },
+    "أسلوب نبوي": {
+      "french": "une méthode prophétique",
+      "translit": "uslûb nabawî"
+    },
+    "أصول التفسير": {
+      "french": "les fondements de l’exégèse",
+      "translit": "usûl al-tafsîr"
+    },
+    "أصول الفقه": {
+      "french": "la principologie (usûl al-fiqh)",
+      "translit": "usûl al-fiqh"
+    },
+    "أعلام النبوة": {
+      "french": "les signes de la prophétie",
+      "translit": "a‘lâm al-nubuwwa"
+    },
+    "أعمال القلوب": {
+      "french": "les œuvres du cœur",
+      "translit": "a‘mâl al-qulûb"
+    },
+    "أم المؤمنين": {
+      "french": "la Mère des croyants",
+      "translit": "Umm al-mu’minîn"
+    },
+    "أنوار الأنبياء": {
+      "french": "Les Lumières des Prophètes",
+      "translit": "Anwâr al-anbiyâ’"
+    },
+    "أنوار السنة المحمدية": {
+      "french": "Les Lumières de la Sunna muhammadienne",
+      "translit": "Anwâr al-Sunna al-muhammadiyya"
+    },
+    "أهل الذمة": {
+      "french": "les non-musulmans vivant sous la protection de l’État musulman (ahl al-dhimma)",
+      "translit": "ahl al-dhimma"
+    },
+    "أهل السنة": {
+      "french": "les gens de la Sunna",
+      "translit": "Ahl al-Sunna"
+    },
+    "أهل الكتاب": {
+      "french": "les gens du Livre",
+      "translit": "ahl al-kitâb"
+    },
+    "أهواء": {
+      "french": "les passions (ahwâ’)",
+      "translit": "ahwâ’"
+    },
+    "أوراد": {
+      "french": "les litanies quotidiennes (awrâd)",
+      "translit": "awrâd"
+    },
+    "أولياء": {
+      "french": "Ses alliés (awliyâ’)",
+      "translit": "awliyâ’"
+    },
+    "إحسان الظن": {
+      "french": "le fait de penser du bien d’autrui",
+      "translit": "ihsân al-zann"
+    },
+    "إسناد": {
+      "french": "la chaîne de transmission",
+      "translit": "isnâd"
+    },
+    "إفحام": {
+      "french": "le fait de réduire au silence",
+      "translit": "ifhâm"
+    },
+    "إن شاء الله": {
+      "french": "si Allah veut",
+      "translit": "in shâ’ Allah"
+    },
+    "اتفاق الكلمة": {
+      "french": "l’accord de la parole",
+      "translit": "ittifâq al-kalima"
+    },
+    "اجتهاد": {
+      "french": "l’ijtihâd (effort d’interprétation)",
+      "translit": "ijtihâd"
+    },
+    "احاديث الانبياء": {
+      "french": "Hadiths des Prophètes",
+      "translit": "Ahâdîth al-anbiyâ’"
+    },
+    "احرام": {
+      "french": "la tenue de sacralisation (ihrâm)",
+      "translit": "ihrâm"
+    },
+    "احقاق الحق وإبطال الباطل": {
+      "french": "le fait d’établir la vérité et d’anéantir le faux",
+      "translit": "ihqâq al-haqq wa ibtâl al-bâtil"
+    },
+    "ازار": {
+      "french": "le pagne (izâr)",
+      "translit": "izâr"
+    },
+    "استتابة المرتدين والمعاندين وقتالهم": {
+      "french": "L’Appel au repentir des apostats et des obstinés, et leur combat",
+      "translit": "Istitâbat al-murtaddîn wal-mu‘ânidîn wa qitâluhum"
+    },
+    "استدراج": {
+      "french": "l’entraînement progressif vers la perte, sous l’apparence d’une faveur (istidrâj)",
+      "translit": "istidrâj"
+    },
+    "استقراء": {
+      "french": "l’induction",
+      "translit": "istiqrâ’"
+    },
+    "استنباط": {
+      "french": "la déduction",
+      "translit": "istinbât"
+    },
+    "اشراط الساعة": {
+      "french": "les signes de l’Heure",
+      "translit": "ashrât al-sâ‘a"
+    },
+    "اعتكاف": {
+      "french": "la retraite spirituelle à la mosquée (i‘tikâf)",
+      "translit": "i‘tikâf"
+    },
+    "الآحاد": {
+      "french": "les hadiths âhâd (rapportés par un nombre restreint)",
+      "translit": "al-âhâd"
+    },
+    "الآداب": {
+      "french": "les bienséances",
+      "translit": "âdâb"
+    },
+    "الأبدال": {
+      "french": "les abdâl (les substituts vertueux)",
+      "translit": "al-abdâl"
+    },
+    "الأثر": {
+      "french": "une tradition (athar)",
+      "translit": "athar"
+    },
+    "الأثرة": {
+      "french": "l’égoïsme",
+      "translit": "al-athara"
+    },
+    "الأحاديث القدسية": {
+      "french": "les hadiths qudsî",
+      "translit": "al-ahâdîth al-qudsiyya"
+    },
+    "الأحرف السبعة": {
+      "french": "les sept modes de récitation (al-ahruf al-sab‘a)",
+      "translit": "al-ahruf al-sab‘a"
+    },
+    "الأحزاب": {
+      "french": "les Coalisés",
+      "translit": "al-Ahzâb"
+    },
+    "الأدب": {
+      "french": "la bienséance",
+      "translit": "adab"
+    },
+    "الأدلة العقلية والنقلية": {
+      "french": "les preuves rationnelles et scripturaires",
+      "translit": "al-adilla al-‘aqliyya wal-naqliyya"
+    },
+    "الأربعين النووية": {
+      "french": "Les Quarante hadiths d’al-Nawawî",
+      "translit": "al-Arba‘ûn al-nawawiyya"
+    },
+    "الأسئلة النقدية": {
+      "french": "les questions critiques",
+      "translit": "al-as’ila al-naqdiyya"
+    },
+    "الأسانيد": {
+      "french": "les chaînes de transmission",
+      "translit": "al-asânîd"
+    },
+    "الأسباب": {
+      "french": "les causes",
+      "translit": "al-asbâb"
+    },
+    "الأسماء والصفات": {
+      "french": "les Noms et Attributs",
+      "translit": "al-asmâ’ wal-sifât"
+    },
+    "الأعرابي": {
+      "french": "le Bédouin",
+      "translit": "al-a‘râbî"
+    },
+    "الألوهية": {
+      "french": "la divinité — le droit exclusif d’Allah à être adoré (ulûhiyya)",
+      "translit": "al-ulûhiyya"
+    },
+    "الأمانة": {
+      "french": "l’honnêteté",
+      "translit": "al-amâna"
+    },
+    "الأمة": {
+      "french": "la communauté",
+      "translit": "al-umma"
+    },
+    "الأمر بالمعروف": {
+      "french": "l’ordre du convenable",
+      "translit": "al-amr bil-ma‘rûf"
+    },
+    "الأمر بالمعروف والنهي عن المنكر": {
+      "french": "l’ordre du convenable et l’interdiction du blâmable",
+      "translit": "al-amr bil-ma‘rûf wal-nahy ‘an al-munkar"
+    },
+    "الأنساب": {
+      "french": "les généalogies",
+      "translit": "al-ansâb"
+    },
+    "الأيام البيضاء": {
+      "french": "les jours blancs",
+      "translit": "al-ayyâm al-bîd"
+    },
+    "الإبراهيمية": {
+      "french": "l’abrahamisme (l’idée de « religion abrahamique »)",
+      "translit": "al-ibrâhîmiyya"
+    },
+    "الإتقان": {
+      "french": "la perfection dans l’ouvrage",
+      "translit": "al-itqân"
+    },
+    "الإجرام": {
+      "french": "la criminalité",
+      "translit": "al-ijrâm"
+    },
+    "الإجماع": {
+      "french": "le consensus",
+      "translit": "al-ijmâ‘"
+    },
+    "الإحسان": {
+      "french": "l’excellence (ihsân)",
+      "translit": "al-ihsân"
+    },
+    "الإحياء": {
+      "french": "la revivification",
+      "translit": "al-ihyâ’"
+    },
+    "الإخلاص": {
+      "french": "la sincérité",
+      "translit": "al-ikhlâs"
+    },
+    "الإرهاصات": {
+      "french": "les signes annonciateurs de la prophétie",
+      "translit": "al-irhâsât"
+    },
+    "الإسراء": {
+      "french": "le Voyage nocturne (al-Isrâ’)",
+      "translit": "al-Isrâ’"
+    },
+    "الإسراء والمعراج": {
+      "french": "le Voyage nocturne et l’Ascension (al-Isrâ’ wal-Mi‘râj)",
+      "translit": "al-Isrâ’ wal-Mi‘râj"
+    },
+    "الإسلام": {
+      "french": "l’Islam",
+      "translit": "al-islâm"
+    },
+    "الإسلاميين": {
+      "french": "les islamistes",
+      "translit": "al-islâmiyyûn"
+    },
+    "الإشكال": {
+      "french": "la difficulté soulevée",
+      "translit": "al-ishkâl"
+    },
+    "الإصلاح": {
+      "french": "la réforme",
+      "translit": "al-islâh"
+    },
+    "الإصلاحي": {
+      "french": "réformateur",
+      "translit": "islâhî"
+    },
+    "الإعجاز": {
+      "french": "l’inimitabilité (du Coran)",
+      "translit": "al-i‘jâz"
+    },
+    "الإفساد": {
+      "french": "la propagation de la corruption sur terre",
+      "translit": "al-ifsâd"
+    },
+    "الإلحاد": {
+      "french": "l’athéisme",
+      "translit": "al-ilhâd"
+    },
+    "الإله": {
+      "french": "la divinité",
+      "translit": "al-ilâh"
+    },
+    "الإمام": {
+      "french": "le dirigeant (imâm)",
+      "translit": "al-imâm"
+    },
+    "الإمامة": {
+      "french": "l’imamat",
+      "translit": "al-imâma"
+    },
+    "الإملاء": {
+      "french": "le sursis accordé par Allah aux injustes",
+      "translit": "al-imlâ’"
+    },
+    "الإمهال": {
+      "french": "le délai accordé par Allah aux injustes",
+      "translit": "al-imhâl"
+    },
+    "الإنابة": {
+      "french": "le retour vers Allah",
+      "translit": "al-inâba"
+    },
+    "الإهلاك": {
+      "french": "l’anéantissement divin d’un peuple injuste",
+      "translit": "al-ihlâk"
+    },
+    "الإيمان": {
+      "french": "la foi",
+      "translit": "al-îmân"
+    },
+    "الابتلاء": {
+      "french": "l’épreuve",
+      "translit": "al-ibtilâ’"
+    },
+    "الاحتساب": {
+      "french": "l’espérance de la récompense (ihtisâb)",
+      "translit": "al-ihtisâb"
+    },
+    "الاختلاف": {
+      "french": "la divergence entre savants",
+      "translit": "al-ikhtilâf"
+    },
+    "الادعاء": {
+      "french": "la prétention ; la simple affirmation",
+      "translit": "al-iddi‘â’"
+    },
+    "الاذان": {
+      "french": "l’appel à la prière (adhân)",
+      "translit": "al-adhân"
+    },
+    "الاذكار": {
+      "french": "les évocations d’Allah (dhikr)",
+      "translit": "al-adhkâr"
+    },
+    "الاستئذان": {
+      "french": "la demande de permission (pour entrer)",
+      "translit": "al-isti’dhân"
+    },
+    "الاستبدال": {
+      "french": "le remplacement d’un peuple par un autre par Allah",
+      "translit": "al-istibdâl"
+    },
+    "الاستخلاف": {
+      "french": "la succession sur terre — l’autorité qu’Allah confie à un peuple",
+      "translit": "al-istikhlâf"
+    },
+    "الاستدلال": {
+      "french": "le raisonnement ; l’inférence à partir de la preuve",
+      "translit": "al-istidlâl"
+    },
+    "الاستشراق": {
+      "french": "l’orientalisme",
+      "translit": "al-istishrâq"
+    },
+    "الاستشفاء": {
+      "french": "la recherche de la guérison",
+      "translit": "al-istishfâ’"
+    },
+    "الاستضعاف": {
+      "french": "l’état d’oppression et de faiblesse",
+      "translit": "al-istid‘âf"
+    },
+    "الاستغاثة": {
+      "french": "l’appel au secours",
+      "translit": "al-istighâtha"
+    },
+    "الاستغفار": {
+      "french": "la demande de pardon",
+      "translit": "al-istighfâr"
+    },
+    "الاستغناء": {
+      "french": "le fait de se suffire (sans dépendre d’autrui)",
+      "translit": "al-istighnâ’"
+    },
+    "الاستقامة": {
+      "french": "la droiture",
+      "translit": "al-istiqâma"
+    },
+    "الاستهداء": {
+      "french": "la quête de la guidance",
+      "translit": "al-istihdâ’"
+    },
+    "الاستهداء بالسنة": {
+      "french": "Se guider par la Sunna",
+      "translit": "al-Istihdâ’ bil-Sunna"
+    },
+    "الاضطراب المعرفي": {
+      "french": "le trouble cognitif",
+      "translit": "al-idtirâb al-ma‘rifî"
+    },
+    "الاعتبار": {
+      "french": "la recherche de corroborations (i‘tibâr)",
+      "senses": [
+        {
+          "context": "usage général : tirer une leçon",
+          "french": "le fait de tirer une leçon",
+          "translit": "i‘tibâr"
+        }
+      ],
+      "translit": "i‘tibâr"
+    },
+    "الاعراب": {
+      "french": "les Bédouins (al-a‘râb)",
+      "translit": "al-a‘râb"
+    },
+    "الافتقار": {
+      "french": "le besoin absolu (d’Allah)",
+      "translit": "al-iftiqâr"
+    },
+    "الاقتداء": {
+      "french": "le fait de suivre l’exemple",
+      "translit": "al-iqtidâ’"
+    },
+    "الانتكاس": {
+      "french": "la rechute après la droiture",
+      "translit": "al-intikâs"
+    },
+    "الباطنية": {
+      "french": "les ésotéristes (bâtiniyya)",
+      "translit": "al-bâtiniyya"
+    },
+    "البداية والنهاية": {
+      "french": "al-Bidâya wal-nihâya",
+      "translit": "al-Bidâya wal-nihâya"
+    },
+    "البر": {
+      "french": "la bonté",
+      "translit": "al-birr"
+    },
+    "البراء": {
+      "french": "le désaveu pour Allah",
+      "translit": "al-barâ’"
+    },
+    "البراهين": {
+      "french": "les preuves démonstratives",
+      "translit": "al-barâhîn"
+    },
+    "البرزخ": {
+      "french": "l’isthme (barzakh) entre la mort et la résurrection",
+      "translit": "al-barzakh"
+    },
+    "البصيرة": {
+      "french": "la clairvoyance",
+      "translit": "al-basîra"
+    },
+    "البطش": {
+      "french": "la violence oppressive (al-batsh)",
+      "translit": "al-batsh"
+    },
+    "البعثة": {
+      "french": "la mission prophétique",
+      "translit": "al-bi‘tha"
+    },
+    "البلاء": {
+      "french": "l’épreuve",
+      "translit": "al-balâ’"
+    },
+    "البلاغات": {
+      "french": "les récits introduits par « il nous est parvenu », sans chaîne",
+      "translit": "al-balâghât"
+    },
+    "البناء الفكري": {
+      "french": "al-Binâ’ al-fikrî (programme éducatif)",
+      "translit": "al-Binâ’ al-fikrî"
+    },
+    "البناء المنهجي": {
+      "french": "al-Binâ’ al-manhajî (programme éducatif)",
+      "translit": "al-Binâ’ al-manhajî"
+    },
+    "البيعة": {
+      "french": "le serment d’allégeance",
+      "translit": "al-bay‘a"
+    },
+    "التأصيل": {
+      "french": "l’enracinement (d’une question) dans ses fondements",
+      "translit": "al-ta’sîl"
+    },
+    "التألّه": {
+      "french": "l’attachement du cœur à Allah en tant que Divinité adorée",
+      "translit": "al-ta’alluh"
+    },
+    "التابعون": {
+      "french": "les Successeurs (tâbi‘ûn)",
+      "translit": "al-tâbi‘ûn"
+    },
+    "التابعين": {
+      "french": "les Successeurs (tâbi‘ûn)",
+      "translit": "al-tâbi‘în"
+    },
+    "التبرج": {
+      "french": "l’exhibition (des atours)",
+      "translit": "al-tabarruj"
+    },
+    "التجديد": {
+      "french": "le renouveau",
+      "translit": "al-tajdîd"
+    },
+    "التجويد": {
+      "french": "les règles de la récitation coranique (tajwîd)",
+      "translit": "al-tajwîd"
+    },
+    "التحري": {
+      "french": "la rigueur dans la vérification",
+      "translit": "al-taharrî"
+    },
+    "التحلية": {
+      "french": "l’embellissement de l’âme par les vertus",
+      "translit": "al-tahliya"
+    },
+    "التحميد": {
+      "french": "la louange d’Allah",
+      "translit": "al-tahmîd"
+    },
+    "التحنيك": {
+      "french": "le fait de mâcher une datte et d’en frotter le palais du nouveau-né (tahnîk)",
+      "translit": "al-tahnîk"
+    },
+    "التخلية": {
+      "french": "l’épuration de l’âme de ses vices",
+      "translit": "al-takhliya"
+    },
+    "التدافع": {
+      "french": "la tradition divine du conflit entre la vérité et le faux (tadâfu‘)",
+      "translit": "al-tadâfu‘"
+    },
+    "التداوي": {
+      "french": "le fait de se soigner",
+      "translit": "al-tadâwî"
+    },
+    "التدوين": {
+      "french": "la consignation par écrit (de la Sunna)",
+      "translit": "al-tadwîn"
+    },
+    "الترف": {
+      "french": "le luxe corrupteur",
+      "translit": "al-taraf"
+    },
+    "التزكية": {
+      "french": "la purification de l’âme (tazkiya)",
+      "translit": "al-tazkiya"
+    },
+    "التسبيح": {
+      "french": "la glorification (dire « Subhân Allah »)",
+      "translit": "al-tasbîh"
+    },
+    "التسليم": {
+      "french": "la soumission (au commandement révélé)",
+      "translit": "al-taslîm"
+    },
+    "التشريق": {
+      "french": "les jours de tashrîq (les trois jours suivant le jour du Sacrifice)",
+      "translit": "al-tashrîq"
+    },
+    "التصديق": {
+      "french": "l’adhésion",
+      "translit": "al-tasdîq"
+    },
+    "التصور": {
+      "french": "la conception (islamique)",
+      "translit": "al-tasawwur"
+    },
+    "التصوف": {
+      "french": "le soufisme",
+      "translit": "al-tasawwuf"
+    },
+    "التعارض": {
+      "french": "la contradiction apparente (entre les textes)",
+      "translit": "al-ta‘ârud"
+    },
+    "التعبد": {
+      "french": "l’acte d’adoration",
+      "translit": "al-ta‘abbud"
+    },
+    "التعطيل": {
+      "french": "le fait de détourner (de l’action)",
+      "translit": "al-ta‘tîl"
+    },
+    "التعظيم": {
+      "french": "la vénération",
+      "translit": "al-ta‘zîm"
+    },
+    "التفاهة": {
+      "french": "la futilité",
+      "translit": "al-tafâha"
+    },
+    "التفسير": {
+      "french": "l’exégèse du Coran",
+      "translit": "al-tafsîr"
+    },
+    "التفكير الناقد": {
+      "french": "la pensée critique",
+      "translit": "al-tafkîr al-nâqid"
+    },
+    "التفكيك": {
+      "french": "la déconstruction (d’une idée en ses éléments)",
+      "translit": "al-tafkîk"
+    },
+    "التفويض": {
+      "french": "le fait de s’en remettre à Allah",
+      "translit": "al-tafwîd"
+    },
+    "التقوى": {
+      "french": "la piété",
+      "translit": "al-taqwâ"
+    },
+    "التقييد": {
+      "french": "la restriction (d’une formulation absolue)",
+      "translit": "al-taqyîd"
+    },
+    "التكبير": {
+      "french": "le takbîr (dire « Allâhu akbar »)",
+      "translit": "al-takbîr"
+    },
+    "التكلف": {
+      "french": "l’affectation",
+      "translit": "al-takalluf"
+    },
+    "التكليف": {
+      "french": "la responsabilité religieuse",
+      "translit": "al-taklîf"
+    },
+    "التلازم": {
+      "french": "le lien nécessaire entre la preuve et la conclusion",
+      "translit": "al-talâzum"
+    },
+    "التلبية": {
+      "french": "la talbiya (formule de réponse du pèlerin)",
+      "translit": "al-talbiya"
+    },
+    "التلقي": {
+      "french": "la réception (de la religion)",
+      "translit": "al-talaqqî"
+    },
+    "التمائم": {
+      "french": "les amulettes",
+      "translit": "al-tamâ’im"
+    },
+    "التمكين": {
+      "french": "l’établissement sur terre (tamkîn)",
+      "translit": "al-tamkîn"
+    },
+    "التنزيه": {
+      "french": "le fait d’exalter Allah au-dessus de toute imperfection",
+      "translit": "al-tanzîh"
+    },
+    "التواتر": {
+      "french": "la transmission massive (tawâtur)",
+      "translit": "al-tawâtur"
+    },
+    "التوبة": {
+      "french": "le repentir",
+      "translit": "al-tawba"
+    },
+    "التوبة النصوح": {
+      "french": "le repentir sincère",
+      "translit": "al-tawba al-nasûh"
+    },
+    "التوحيد": {
+      "french": "le tawhîd (l’unicité d’Allah)",
+      "translit": "al-tawhîd"
+    },
+    "التورية": {
+      "french": "l’allusion équivoque (tawriya)",
+      "translit": "al-tawriya"
+    },
+    "التوكل": {
+      "french": "la confiance en Allah",
+      "translit": "al-tawakkul"
+    },
+    "الثبات": {
+      "french": "la constance",
+      "translit": "al-thabât"
+    },
+    "الثغر": {
+      "french": "le front",
+      "translit": "al-thaghr"
+    },
+    "الثغور": {
+      "french": "les fronts",
+      "translit": "al-thughûr"
+    },
+    "الثوابت": {
+      "french": "les principes établis",
+      "translit": "al-thawâbit"
+    },
+    "الجاهليه": {
+      "french": "la jâhiliyya (l’ère préislamique)",
+      "translit": "al-jâhiliyya"
+    },
+    "الجحود": {
+      "french": "le reniement (des bienfaits d’Allah)",
+      "translit": "al-juhûd"
+    },
+    "الجرح والتعديل": {
+      "french": "la critique et la validation des transmetteurs (al-jarh wal-ta‘dîl)",
+      "translit": "al-jarh wal-ta‘dîl"
+    },
+    "الجمع بين الصحيحين": {
+      "french": "La Réunion des deux Sahîh",
+      "translit": "al-Jam‘ bayna al-Sahîhayn"
+    },
+    "الجهاد": {
+      "french": "le djihad",
+      "translit": "al-jihâd"
+    },
+    "الجواب الصحيح لمن بدل دين المسيح": {
+      "french": "al-Jawâb al-sahîh li-man baddala dîn al-Masîh",
+      "translit": "al-Jawâb al-sahîh li-man baddala dîn al-Masîh"
+    },
+    "الجود بالنفس": {
+      "french": "le don de sa propre vie",
+      "translit": "al-jûd bil-nafs"
+    },
+    "الجيل الصاعد": {
+      "french": "la génération montante",
+      "translit": "al-jîl al-sâ‘id"
+    },
+    "الحج": {
+      "french": "le pèlerinage",
+      "translit": "al-hajj"
+    },
+    "الحد": {
+      "french": "l’infraction passible d’une peine légale (hadd)",
+      "translit": "al-hadd"
+    },
+    "الحدود": {
+      "french": "les peines légales (hudûd)",
+      "translit": "al-hudûd"
+    },
+    "الحرم": {
+      "french": "l’Enceinte sacrée",
+      "translit": "al-Haram"
+    },
+    "الحشر": {
+      "french": "le Rassemblement",
+      "translit": "al-hashr"
+    },
+    "الحفاظ": {
+      "french": "les grands maîtres du hadith (huffâz)",
+      "translit": "al-huffâz"
+    },
+    "الحكمة": {
+      "french": "la sagesse (dans le Coran, comprise comme la Sunna)",
+      "translit": "al-hikma"
+    },
+    "الحلم": {
+      "french": "la longanimité",
+      "translit": "al-hilm"
+    },
+    "الحمد": {
+      "french": "la louange",
+      "translit": "al-hamd"
+    },
+    "الحمية": {
+      "french": "le zèle tribal",
+      "translit": "al-hamiyya"
+    },
+    "الحنفاء": {
+      "french": "les monothéistes purs (hunafâ’)",
+      "translit": "al-hunafâ’"
+    },
+    "الحور العين": {
+      "french": "les houris aux grands yeux (al-hûr al-‘în)",
+      "translit": "al-hûr al-‘în"
+    },
+    "الحوض": {
+      "french": "le Bassin (al-Hawd)",
+      "translit": "al-Hawd"
+    },
+    "الحياء": {
+      "french": "la pudeur",
+      "translit": "al-hayâ’"
+    },
+    "الخارجي": {
+      "french": "le kharijite",
+      "translit": "al-khârijî"
+    },
+    "الخاص": {
+      "french": "le particulier",
+      "translit": "al-khâss"
+    },
+    "الخسف": {
+      "french": "l’engloutissement",
+      "translit": "al-khasf"
+    },
+    "الخشية": {
+      "french": "la crainte révérencielle",
+      "translit": "al-khashya"
+    },
+    "الخلافة": {
+      "french": "le califat selon la voie de la prophétie",
+      "translit": "al-khilâfa"
+    },
+    "الخلافة الراشدة": {
+      "french": "le califat bien-guidé",
+      "translit": "al-khilâfa al-râshida"
+    },
+    "الخلافة على منهاج النبوة": {
+      "french": "un califat selon la voie de la prophétie",
+      "translit": "al-khilâfa ‘alâ minhâj al-nubuwwa"
+    },
+    "الخمر": {
+      "french": "les boissons enivrantes ; le vin",
+      "translit": "al-khamr"
+    },
+    "الخوارج": {
+      "french": "les kharijites",
+      "translit": "al-khawârij"
+    },
+    "الخيار": {
+      "french": "le droit d’annuler la vente (khiyâr)",
+      "translit": "al-khiyâr"
+    },
+    "الدائرة": {
+      "french": "le cercle (l’un des trois regroupements des repères)",
+      "translit": "al-dâ’ira"
+    },
+    "الدجال": {
+      "french": "l’Antéchrist (al-Dajjâl)",
+      "translit": "al-Dajjâl"
+    },
+    "الدعوة": {
+      "french": "l’appel à Allah (la prédication)",
+      "translit": "al-da‘wa"
+    },
+    "الدعوى": {
+      "french": "la simple prétention",
+      "translit": "al-da‘wâ"
+    },
+    "الدليل": {
+      "french": "la preuve (dans la triade preuve – inférence – conclusion)",
+      "translit": "al-dalîl"
+    },
+    "الدليل الحسي": {
+      "french": "la preuve sensible",
+      "translit": "al-dalîl al-hissî"
+    },
+    "الدليل الخبري": {
+      "french": "la preuve rapportée",
+      "translit": "al-dalîl al-khabarî"
+    },
+    "الدليل العقلي": {
+      "french": "la preuve rationnelle",
+      "translit": "al-dalîl al-‘aqlî"
+    },
+    "الديوان": {
+      "french": "le registre (dîwân)",
+      "translit": "al-dîwân"
+    },
+    "الرابضة": {
+      "french": "celui qui reste oisif",
+      "translit": "al-râbida"
+    },
+    "الرافضة": {
+      "french": "les râfidites (chiites)",
+      "translit": "al-râfida"
+    },
+    "الراهب": {
+      "french": "le moine",
+      "translit": "al-râhib"
+    },
+    "الربا": {
+      "french": "l’usure (ribâ)",
+      "translit": "al-ribâ"
+    },
+    "الرباط": {
+      "french": "la garde des frontières dans le sentier d’Allah (ribât)",
+      "translit": "al-ribât"
+    },
+    "الرباني": {
+      "french": "les hommes voués au Seigneur (rabbâniyyûn)",
+      "translit": "al-rabbânî / al-rabbâniyyûn"
+    },
+    "الربوبية": {
+      "french": "la seigneurie",
+      "translit": "al-rubûbiyya"
+    },
+    "الرسالة": {
+      "french": "al-Risâla",
+      "translit": "al-Risâla"
+    },
+    "الرفع": {
+      "french": "le rattachement au Prophète (marfû‘)",
+      "translit": "al-raf‘"
+    },
+    "الرقائق": {
+      "french": "les récits qui attendrissent les cœurs (raqâ’iq)",
+      "translit": "al-raqâ’iq"
+    },
+    "الرقوب": {
+      "french": "celui qui n’a pas vu partir avant lui d’enfant (raqûb)",
+      "translit": "al-raqûb"
+    },
+    "الرقية": {
+      "french": "la ruqya (guérison par le Coran et les invocations)",
+      "translit": "al-ruqya"
+    },
+    "الركوع": {
+      "french": "l’inclinaison",
+      "translit": "al-rukû‘"
+    },
+    "الرواة": {
+      "french": "les transmetteurs",
+      "translit": "al-ruwât"
+    },
+    "الروض الأنف": {
+      "french": "al-Rawd al-unuf",
+      "translit": "al-Rawd al-unuf"
+    },
+    "الروض الأنف والمشرع الروى في تفسير ما اشتمل عليه حديث السيرة واحتوى": {
+      "french": "al-Rawd al-unuf (Le Jardin vierge et l’abreuvoir désaltérant : explication du contenu du récit de la Sîra)",
+      "translit": "al-Rawd al-unuf wal-mashra‘ al-rawâ fî tafsîr mâ ishtamala ‘alayhi hadîth al-sîra wahtawâ"
+    },
+    "الرويبضات": {
+      "french": "les insignifiants (pluriel de ruwaybida)",
+      "translit": "al-ruwaybidât"
+    },
+    "الرويبضة": {
+      "french": "l’insignifiant qui se mêle des affaires publiques (ruwaybida)",
+      "translit": "al-ruwaybida"
+    },
+    "الرياء": {
+      "french": "l’ostentation",
+      "translit": "al-riyâ’"
+    },
+    "الريح": {
+      "french": "le mal (possession par un djinn)",
+      "translit": "al-rîh"
+    },
+    "الرِّبانية": {
+      "french": "la rabbâniyya (l’étroite relation au Seigneur)",
+      "translit": "al-rabbâniyya"
+    },
+    "الزكاة": {
+      "french": "la zakât",
+      "translit": "al-zakât"
+    },
+    "الزنا": {
+      "french": "la fornication (zinâ)",
+      "translit": "al-zinâ"
+    },
+    "الزندقة": {
+      "french": "l’hérésie (zandaqa)",
+      "translit": "al-zandaqa"
+    },
+    "الزهد": {
+      "french": "l’ascétisme (zuhd)",
+      "translit": "al-zuhd"
+    },
+    "الساحر": {
+      "french": "le sorcier",
+      "translit": "al-sâhir"
+    },
+    "الساعة": {
+      "french": "l’Heure",
+      "translit": "al-sâ‘a"
+    },
+    "السبع الموبقات": {
+      "french": "les sept péchés destructeurs",
+      "translit": "al-sab‘ al-mûbiqât"
+    },
+    "السبعين الفا": {
+      "french": "les soixante-dix mille",
+      "translit": "al-sab‘ûn alfan"
+    },
+    "السجود": {
+      "french": "la prosternation",
+      "translit": "al-sujûd"
+    },
+    "السداد": {
+      "french": "la justesse (dans la voie suivie)",
+      "translit": "al-sadâd"
+    },
+    "السرايا": {
+      "french": "les détachements",
+      "translit": "al-sarâyâ"
+    },
+    "السفسطة": {
+      "french": "la sophistique",
+      "translit": "al-safsata"
+    },
+    "السكينة": {
+      "french": "la sérénité",
+      "translit": "al-sakîna"
+    },
+    "السلف الصالح": {
+      "french": "les pieux prédécesseurs",
+      "translit": "al-salaf al-sâlih"
+    },
+    "السلوك": {
+      "french": "le cheminement spirituel",
+      "translit": "al-sulûk"
+    },
+    "السمع والطاعة": {
+      "french": "l’écoute et l’obéissance",
+      "translit": "al-sam‘ wal-tâ‘a"
+    },
+    "السنة": {
+      "french": "la Sunna",
+      "senses": [
+        {
+          "context": "une loi ou tradition divine, singulier de sunan",
+          "french": "une tradition divine ; la voie immuable d’Allah",
+          "translit": "sunna"
+        }
+      ],
+      "translit": "al-Sunna"
+    },
+    "السنة النبوية": {
+      "french": "la Sunna prophétique",
+      "translit": "al-Sunna al-nabawiyya"
+    },
+    "السنن الإلهية": {
+      "french": "les traditions divines",
+      "translit": "al-sunan al-ilâhiyya"
+    },
+    "السواك": {
+      "french": "le siwâk (bâtonnet pour les dents)",
+      "translit": "al-siwâk"
+    },
+    "السياقات الإسلامية": {
+      "french": "les contextes islamiques",
+      "translit": "al-siyâqât al-islâmiyya"
+    },
+    "السياقات الحركية": {
+      "french": "les contextes militants",
+      "translit": "al-siyâqât al-harakiyya"
+    },
+    "السياقات الوطنية": {
+      "french": "les contextes nationaux",
+      "translit": "al-siyâqât al-wataniyya"
+    },
+    "السيرة": {
+      "french": "la biographie prophétique (sîra)",
+      "translit": "al-sîra"
+    },
+    "السيرة الشامية": {
+      "french": "al-Sîra al-shâmiyya",
+      "translit": "al-Sîra al-shâmiyya"
+    },
+    "السيرة النبوية": {
+      "french": "la biographie prophétique",
+      "translit": "al-sîra al-nabawiyya"
+    },
+    "السيرة النبوية للمصلحين": {
+      "french": "La Biographie prophétique pour les réformateurs",
+      "translit": "al-Sîra al-nabawiyya lil-muslihîn"
+    },
+    "السيرة النبوية من خلال الكتب الستة دراسة معاصرة": {
+      "french": "La Biographie prophétique à travers les Six Livres : étude contemporaine",
+      "translit": "al-Sîra al-nabawiyya min khilâl al-kutub al-sitta : dirâsa mu‘âsira"
+    },
+    "الشاهد": {
+      "french": "le passage probant (shâhid)",
+      "translit": "al-shâhid"
+    },
+    "الشبهات": {
+      "french": "les choses douteuses",
+      "senses": [
+        {
+          "context": "dogme et apologétique",
+          "french": "les équivoques",
+          "translit": "al-shubuhât"
+        }
+      ],
+      "translit": "al-shubuhât"
+    },
+    "الشراح": {
+      "french": "les commentateurs",
+      "translit": "al-shurrâh"
+    },
+    "الشرع": {
+      "french": "la Loi (révélée)",
+      "translit": "al-shar‘"
+    },
+    "الشرك": {
+      "french": "l’association (shirk)",
+      "translit": "al-shirk"
+    },
+    "الشريعة": {
+      "french": "la charia (Loi islamique)",
+      "translit": "al-sharî‘a"
+    },
+    "الشعارات": {
+      "french": "les slogans",
+      "translit": "al-shi‘ârât"
+    },
+    "الشفاعة": {
+      "french": "l’intercession",
+      "translit": "al-shafâ‘a"
+    },
+    "الشكر": {
+      "french": "la gratitude",
+      "translit": "al-shukr"
+    },
+    "الشمائل": {
+      "french": "les nobles qualités (shamâ’il)",
+      "translit": "al-shamâ’il"
+    },
+    "الشهادة": {
+      "french": "le martyre (shahâda)",
+      "translit": "al-shahâda"
+    },
+    "الشهوات": {
+      "french": "les passions (appétits charnels)",
+      "translit": "al-shahawât"
+    },
+    "الشيخين": {
+      "french": "les deux Cheikhs (al-Bukhârî et Muslim)",
+      "translit": "al-Shaykhayn"
+    },
+    "الشيطان": {
+      "french": "le Diable (Satan)",
+      "translit": "al-Shaytân"
+    },
+    "الصاخة": {
+      "french": "le Fracas assourdissant (un nom de la Résurrection)",
+      "translit": "al-Sâkhkha"
+    },
+    "الصادق المصدوق": {
+      "french": "le Véridique, l’Avéré",
+      "translit": "al-sâdiq al-masdûq"
+    },
+    "الصبر": {
+      "french": "la patience",
+      "translit": "al-sabr"
+    },
+    "الصحيحين": {
+      "french": "les deux Sahîh",
+      "translit": "al-Sahîhayn"
+    },
+    "الصدق": {
+      "french": "la véracité",
+      "translit": "al-sidq"
+    },
+    "الصراط": {
+      "french": "le Pont (al-Sirât) au-dessus de l’Enfer",
+      "translit": "al-Sirât"
+    },
+    "الصعود": {
+      "french": "l’essor (des efforts réformateurs)",
+      "translit": "al-su‘ûd"
+    },
+    "الصفات": {
+      "french": "les Attributs divins",
+      "translit": "al-sifât"
+    },
+    "الصفة": {
+      "french": "le trait",
+      "translit": "al-sifa"
+    },
+    "الصنعة الإسنادية": {
+      "french": "la critique des chaînes de transmission",
+      "translit": "al-sinâ‘a al-isnâdiyya"
+    },
+    "الضبط": {
+      "french": "la précision (dabt)",
+      "translit": "al-dabt"
+    },
+    "الضحى": {
+      "french": "le milieu de la matinée (duhâ)",
+      "translit": "al-duhâ"
+    },
+    "الضروريات": {
+      "french": "les vérités évidentes et nécessaires",
+      "translit": "al-darûriyyât"
+    },
+    "الطائفة المنصورة": {
+      "french": "le groupe secouru, qui demeure sur la vérité",
+      "translit": "al-tâ’ifa al-mansûra"
+    },
+    "الطاعون": {
+      "french": "la peste",
+      "translit": "al-tâ‘ûn"
+    },
+    "الطبقات": {
+      "french": "al-Tabaqât (d’Ibn Sa‘d)",
+      "translit": "al-Tabaqât"
+    },
+    "الطبقات الكبرى": {
+      "french": "al-Tabaqât al-kubrâ",
+      "translit": "al-Tabaqât al-kubrâ"
+    },
+    "الطغاة": {
+      "french": "les tyrans",
+      "translit": "al-tughât"
+    },
+    "الظلم": {
+      "french": "l’injustice",
+      "translit": "al-zulm"
+    },
+    "العافية": {
+      "french": "la préservation (‘âfiya)",
+      "translit": "al-‘âfiya"
+    },
+    "العام": {
+      "french": "le général",
+      "translit": "al-‘âmm"
+    },
+    "العاملون للإسلام": {
+      "french": "les acteurs de l’action islamique",
+      "translit": "al-‘âmilûn lil-islâm"
+    },
+    "العباقرة": {
+      "french": "les génies (les grands critiques du hadith)",
+      "translit": "al-‘abâqira"
+    },
+    "العبودية": {
+      "french": "la servitude (envers Allah)",
+      "translit": "al-‘ubûdiyya"
+    },
+    "العجب": {
+      "french": "l’étonnement",
+      "translit": "al-‘ajab"
+    },
+    "العدالة": {
+      "french": "la probité (d’un transmetteur)",
+      "translit": "al-‘adâla"
+    },
+    "العريف": {
+      "french": "le responsable du groupe",
+      "translit": "al-‘arîf"
+    },
+    "العزة": {
+      "french": "la fierté (‘izza)",
+      "translit": "al-‘izza"
+    },
+    "العشرة المبشرون بالجنة": {
+      "french": "les dix à qui le Paradis a été annoncé",
+      "translit": "al-‘ashara al-mubashsharûn bil-janna"
+    },
+    "العشره المشهود لهم بالجنه": {
+      "french": "les dix à qui le Paradis a été annoncé",
+      "translit": "al-‘ashara al-mashhûd lahum bil-janna"
+    },
+    "العصبية": {
+      "french": "l’esprit de clan (‘asabiyya)",
+      "translit": "al-‘asabiyya"
+    },
+    "العفاف": {
+      "french": "la chasteté",
+      "translit": "al-‘afâf"
+    },
+    "العقيدة": {
+      "french": "le dogme (‘aqîda)",
+      "translit": "al-‘aqîda"
+    },
+    "العلاقة بين أعمال القلوب": {
+      "french": "La Relation entre les œuvres du cœur",
+      "translit": "al-‘Alâqa bayna a‘mâl al-qulûb"
+    },
+    "العلل": {
+      "french": "les défauts cachés (‘ilal)",
+      "translit": "al-‘ilal"
+    },
+    "العلم": {
+      "french": "le savoir",
+      "translit": "al-‘ilm"
+    },
+    "العلم الشرعي": {
+      "french": "le savoir religieux",
+      "translit": "al-‘ilm al-shar‘î"
+    },
+    "العلمنة": {
+      "french": "la laïcisation",
+      "translit": "al-‘almana"
+    },
+    "العلوم الشرعية والإسلامية": {
+      "french": "les sciences religieuses et islamiques",
+      "translit": "al-‘ulûm al-shar‘iyya wal-islâmiyya"
+    },
+    "العمل": {
+      "french": "l’action",
+      "translit": "al-‘amal"
+    },
+    "الغاسق اذا وقب": {
+      "french": "l’obscurité quand elle s’approfondit",
+      "translit": "al-ghâsiq idhâ waqab"
+    },
+    "الغاية من الوجود": {
+      "french": "le but de l’existence",
+      "translit": "al-ghâya min al-wujûd"
+    },
+    "الغثائية": {
+      "french": "l’état d’écume — la faiblesse de la communauté annoncée dans le hadith",
+      "translit": "al-ghuthâ’iyya"
+    },
+    "الغرور": {
+      "french": "le Trompeur",
+      "translit": "al-gharûr"
+    },
+    "الغلو": {
+      "french": "l’extrémisme",
+      "translit": "al-ghuluww"
+    },
+    "الغلول": {
+      "french": "le détournement (du butin)",
+      "translit": "al-ghulûl"
+    },
+    "الغنائم": {
+      "french": "le butin",
+      "translit": "al-ghanâ’im"
+    },
+    "الغيب": {
+      "french": "l’invisible (ghayb)",
+      "translit": "al-ghayb"
+    },
+    "الغيرة": {
+      "french": "la jalousie protectrice (ghîra)",
+      "translit": "al-ghîra"
+    },
+    "الفتح": {
+      "french": "la Conquête (de La Mecque)",
+      "translit": "al-Fath"
+    },
+    "الفتن": {
+      "french": "les troubles (fitan)",
+      "translit": "al-fitan"
+    },
+    "الفتوحات": {
+      "french": "les conquêtes (futûhât)",
+      "translit": "al-futûhât"
+    },
+    "الفردوس": {
+      "french": "le Paradis (al-Firdaws)",
+      "translit": "al-Firdaws"
+    },
+    "الفرقان": {
+      "french": "le discernement entre la vérité et le faux (furqân)",
+      "translit": "al-furqân"
+    },
+    "الفسق": {
+      "french": "la perversité",
+      "translit": "al-fisq"
+    },
+    "الفطرة": {
+      "french": "la nature originelle (fitra)",
+      "translit": "al-fitra"
+    },
+    "الفقه": {
+      "french": "le fiqh",
+      "translit": "al-fiqh"
+    },
+    "الفقه السلوكي": {
+      "french": "le fiqh du comportement",
+      "translit": "al-fiqh al-sulûkî"
+    },
+    "الفكرة المنتقدة": {
+      "french": "l’idée critiquée",
+      "translit": "al-fikra al-muntaqada"
+    },
+    "الفواطم والعواتك": {
+      "french": "les Fâtima et les ‘Âtika",
+      "translit": "al-Fawâtim wal-‘Awâtik"
+    },
+    "الفوضى المعرفية": {
+      "french": "le chaos cognitif",
+      "translit": "al-fawdâ al-ma‘rifiyya"
+    },
+    "القبلة": {
+      "french": "la qibla",
+      "translit": "al-qibla"
+    },
+    "القدر": {
+      "french": "le décret divin (qadar)",
+      "translit": "al-qadar"
+    },
+    "القدوة": {
+      "french": "le modèle à suivre",
+      "translit": "al-qudwa"
+    },
+    "القدوة الحسنة": {
+      "french": "le bon exemple",
+      "translit": "al-qudwa al-hasana"
+    },
+    "القذف": {
+      "french": "l’accusation calomnieuse de fornication (qadhf)",
+      "translit": "al-qadhf"
+    },
+    "القرآنيون": {
+      "french": "les coranistes (qui rejettent la Sunna comme source)",
+      "translit": "al-qur’âniyyûn"
+    },
+    "القراء": {
+      "french": "les récitateurs du Coran (qurrâ’)",
+      "translit": "al-qurrâ’"
+    },
+    "القرن": {
+      "french": "la génération",
+      "translit": "al-qarn"
+    },
+    "القواعد النقدية": {
+      "french": "les règles critiques",
+      "translit": "al-qawâ‘id al-naqdiyya"
+    },
+    "القوة": {
+      "french": "la force",
+      "translit": "al-quwwa"
+    },
+    "الكتاب": {
+      "french": "le Livre (le Coran)",
+      "translit": "al-Kitâb"
+    },
+    "الكتب الستة": {
+      "french": "les Six Livres",
+      "translit": "al-kutub al-sitta"
+    },
+    "الكشافات": {
+      "french": "les projecteurs (kashshâfât)",
+      "translit": "al-kashshâfât"
+    },
+    "الكفارة": {
+      "french": "l’expiation",
+      "translit": "al-kaffâra"
+    },
+    "الكفر": {
+      "french": "la mécréance",
+      "translit": "al-kufr"
+    },
+    "الكليات الشرعية": {
+      "french": "les facultés de sciences religieuses",
+      "translit": "al-kulliyyât al-shar‘iyya"
+    },
+    "الكهنة": {
+      "french": "les devins",
+      "translit": "al-kahana"
+    },
+    "الكي": {
+      "french": "la cautérisation",
+      "translit": "al-kayy"
+    },
+    "الكيان المحتل": {
+      "french": "l’entité occupante",
+      "translit": "al-kiyân al-muhtall"
+    },
+    "اللادينيون": {
+      "french": "les sans-religion",
+      "translit": "al-lâdîniyyûn"
+    },
+    "الله اكبر": {
+      "french": "Allâhu akbar (Allah est le plus grand)",
+      "translit": "Allâhu akbar"
+    },
+    "الله المستعان": {
+      "french": "c’est Allah dont on implore l’aide",
+      "translit": "Allah al-musta‘ân"
+    },
+    "المآلات": {
+      "french": "les conséquences finales",
+      "translit": "al-ma’âlât"
+    },
+    "المؤلفة قلوبهم": {
+      "french": "ceux dont les cœurs sont à gagner",
+      "translit": "al-mu’allafa qulûbuhum"
+    },
+    "المباهلة": {
+      "french": "l’exécration mutuelle (mubâhala)",
+      "translit": "al-mubâhala"
+    },
+    "المتأخرين": {
+      "french": "les savants tardifs du hadith",
+      "translit": "al-muta’akhkhirîn"
+    },
+    "المترفون": {
+      "french": "les opulents corrompus par le luxe",
+      "translit": "al-mutrafûn"
+    },
+    "المتشابه": {
+      "french": "le texte équivoque (mutashâbih)",
+      "translit": "al-mutashâbih"
+    },
+    "المتن": {
+      "french": "le texte (matn) du hadith, distinct de sa chaîne",
+      "translit": "al-matn"
+    },
+    "المتواتر": {
+      "french": "le hadith de transmission massive (mutawâtir)",
+      "translit": "al-mutawâtir"
+    },
+    "المتوكل": {
+      "french": "al-Mutawakkil (celui qui place toute sa confiance en Allah) — nom donné au Prophète ﷺ dans les Écritures antérieures",
+      "translit": "al-Mutawakkil"
+    },
+    "المجاهدين": {
+      "french": "ceux qui luttent dans le sentier d’Allah",
+      "translit": "al-mujâhidîn"
+    },
+    "المحكم": {
+      "french": "le texte clair (muhkam)",
+      "translit": "al-muhkam"
+    },
+    "المحكمات": {
+      "french": "les vérités formelles (muhkamât)",
+      "translit": "al-muhkamât"
+    },
+    "المداولة": {
+      "french": "l’alternance des jours entre les hommes",
+      "translit": "al-mudâwala"
+    },
+    "المدلول": {
+      "french": "la conclusion (ce que la preuve indique)",
+      "translit": "al-madlûl"
+    },
+    "المذهب": {
+      "french": "l’école juridique (madhhab)",
+      "translit": "al-madhhab"
+    },
+    "المرجعية": {
+      "french": "la référence (cadre de référence faisant autorité)",
+      "translit": "al-marja‘iyya"
+    },
+    "المرجعية الأساسية": {
+      "french": "la référence fondamentale",
+      "translit": "al-marja‘iyya al-asâsiyya"
+    },
+    "المركزيات": {
+      "french": "les centralités",
+      "translit": "al-markaziyyât"
+    },
+    "المسانيد": {
+      "french": "les recueils classés par Compagnon (masânîd)",
+      "translit": "al-masânîd"
+    },
+    "المستهزئون": {
+      "french": "les railleurs",
+      "translit": "al-mustahzi’ûn"
+    },
+    "المشركون": {
+      "french": "les polythéistes",
+      "translit": "al-mushrikûn"
+    },
+    "المشككون": {
+      "french": "les sceptiques",
+      "translit": "al-mushakkikûn"
+    },
+    "المشهور": {
+      "french": "le hadith célèbre (mashhûr)",
+      "translit": "al-mashhûr"
+    },
+    "المصحف": {
+      "french": "le mushaf (exemplaire écrit du Coran)",
+      "translit": "al-mushaf"
+    },
+    "المصطفى": {
+      "french": "l’Élu",
+      "translit": "al-Mustafâ"
+    },
+    "المصلح": {
+      "french": "le réformateur",
+      "translit": "al-muslih"
+    },
+    "المصلحون": {
+      "french": "les réformateurs",
+      "translit": "al-muslihûn"
+    },
+    "المصلحين": {
+      "french": "les réformateurs",
+      "translit": "al-muslihîn"
+    },
+    "المعالجة": {
+      "french": "le traitement (de l’âme)",
+      "translit": "al-mu‘âlaja"
+    },
+    "المعاهد الشرعية": {
+      "french": "les instituts de sciences religieuses",
+      "translit": "al-ma‘âhid al-shar‘iyya"
+    },
+    "المعراج": {
+      "french": "l’Ascension (al-Mi‘râj)",
+      "translit": "al-Mi‘râj"
+    },
+    "المعطلة": {
+      "french": "ceux qui nient les Attributs divins (mu‘attila)",
+      "translit": "al-mu‘attila"
+    },
+    "المعلول": {
+      "french": "le hadith entaché d’un défaut caché (ma‘lûl)",
+      "translit": "al-ma‘lûl"
+    },
+    "المغازي": {
+      "french": "les expéditions militaires (maghâzî)",
+      "translit": "al-maghâzî"
+    },
+    "المغالطات": {
+      "french": "les sophismes",
+      "translit": "al-mughâlatât"
+    },
+    "المغالطات المنطقية": {
+      "french": "les sophismes logiques",
+      "translit": "al-mughâlatât al-mantiqiyya"
+    },
+    "المغالطة": {
+      "french": "un sophisme",
+      "translit": "al-mughâlata"
+    },
+    "المفسدون": {
+      "french": "les corrupteurs",
+      "translit": "al-mufsidûn"
+    },
+    "المفسرون": {
+      "french": "les exégètes",
+      "translit": "al-mufassirûn"
+    },
+    "المقاربة": {
+      "french": "la juste mesure — sans excès ni manquement",
+      "translit": "al-muqâraba"
+    },
+    "المقاصد": {
+      "french": "les finalités (de la charia)",
+      "translit": "al-maqâsid"
+    },
+    "المقام المحمود": {
+      "french": "la station glorieuse",
+      "translit": "al-maqâm al-mahmûd"
+    },
+    "المقطع": {
+      "french": "le passage (de versets)",
+      "translit": "al-maqta‘"
+    },
+    "الملاحم": {
+      "french": "les grandes batailles (malâhim)",
+      "translit": "al-malâhim"
+    },
+    "الملحدون": {
+      "french": "les athées",
+      "translit": "al-mulhidûn"
+    },
+    "الملحمة الكبرى": {
+      "french": "la grande bataille",
+      "translit": "al-malhama al-kubrâ"
+    },
+    "الملك الجبري": {
+      "french": "la royauté tyrannique",
+      "translit": "al-mulk al-jabrî"
+    },
+    "الملك العاض": {
+      "french": "la royauté mordante",
+      "translit": "al-mulk al-‘âdd"
+    },
+    "المناظرة": {
+      "french": "la controverse savante (munâzara)",
+      "translit": "al-munâzara"
+    },
+    "المنافقون": {
+      "french": "les hypocrites",
+      "translit": "al-munâfiqûn"
+    },
+    "المنع": {
+      "french": "la privation",
+      "translit": "al-man‘"
+    },
+    "المنهاج": {
+      "french": "al-Minhâj (commentaire de l’imam al-Nawawî sur Sahîh Muslim)",
+      "translit": "al-Minhâj"
+    },
+    "المنهجية العلمية": {
+      "french": "la méthodologie scientifique",
+      "translit": "al-manhajiyya al-‘ilmiyya"
+    },
+    "الموافقات": {
+      "french": "al-Muwâfaqât",
+      "translit": "al-Muwâfaqât"
+    },
+    "الموالاة": {
+      "french": "l’allégeance",
+      "translit": "al-muwâlât"
+    },
+    "المواهب اللدنية": {
+      "french": "al-Mawâhib (avec le commentaire d’al-Zurqânî)",
+      "translit": "al-Mawâhib al-laduniyya"
+    },
+    "الموجة التشكيكية": {
+      "french": "la vague de scepticisme",
+      "translit": "al-mawja al-tashkîkiyya"
+    },
+    "الموطأ": {
+      "french": "al-Muwatta’",
+      "translit": "al-Muwatta’"
+    },
+    "الموقوف": {
+      "french": "attribué au Compagnon (mawqûf)",
+      "translit": "al-mawqûf"
+    },
+    "النبوة": {
+      "french": "la prophétie",
+      "translit": "al-nubuwwa"
+    },
+    "النبيذ": {
+      "french": "le nabîdh (macération non enivrante de dattes ou de raisins secs)",
+      "translit": "al-nabîdh"
+    },
+    "النتيجة": {
+      "french": "la conclusion",
+      "translit": "al-natîja"
+    },
+    "النحو والصرف": {
+      "french": "la grammaire et la morphologie",
+      "translit": "al-nahw wal-sarf"
+    },
+    "النخبة": {
+      "french": "l’élite",
+      "translit": "al-nukhba"
+    },
+    "النظر": {
+      "french": "la réflexion (nazar)",
+      "translit": "al-nazar"
+    },
+    "النفاق": {
+      "french": "l’hypocrisie",
+      "translit": "al-nifâq"
+    },
+    "النموذج الإسلامي": {
+      "french": "le modèle islamique",
+      "translit": "al-namûdhaj al-islâmî"
+    },
+    "النهي عن المنكر": {
+      "french": "l’interdiction du blâmable",
+      "translit": "al-nahy ‘an al-munkar"
+    },
+    "النية": {
+      "french": "l’intention",
+      "translit": "al-niyya"
+    },
+    "الهبوط": {
+      "french": "le déclin (des efforts réformateurs)",
+      "translit": "al-hubût"
+    },
+    "الهجرة": {
+      "french": "l’émigration (hijra)",
+      "translit": "al-hijra"
+    },
+    "الهجرة إلى الحبشة": {
+      "french": "l’émigration en Abyssinie",
+      "translit": "al-hijra ilâ al-Habasha"
+    },
+    "الهداية": {
+      "french": "la guidance",
+      "translit": "al-hidâya"
+    },
+    "الهدي": {
+      "french": "la guidance pratique (hady)",
+      "translit": "al-hady"
+    },
+    "الهدي الفعلي": {
+      "french": "la guidance en actes",
+      "translit": "al-hady al-fi‘lî"
+    },
+    "الهدي النبوي": {
+      "french": "la guidance prophétique",
+      "translit": "al-hady al-nabawî"
+    },
+    "الهوى": {
+      "french": "la passion",
+      "translit": "al-hawâ"
+    },
+    "الهوية": {
+      "french": "l’identité",
+      "translit": "al-hawiyya"
+    },
+    "الهيمنة": {
+      "french": "la prépondérance (du Livre sur la vie)",
+      "translit": "al-haymana"
+    },
+    "الواجب الشرعي": {
+      "french": "l’obligation religieuse",
+      "translit": "al-wâjib al-shar‘î"
+    },
+    "الواقع الخاص": {
+      "french": "la réalité particulière (par opposition à la réalité générale, al-wâqi‘ al-‘âmm)",
+      "translit": "al-wâqi‘ al-khâss"
+    },
+    "الوجهة": {
+      "french": "l’orientation",
+      "translit": "al-wijha"
+    },
+    "الوجوه والنظائر": {
+      "french": "les termes polysémiques et les termes parallèles (al-wujûh wal-nazâ’ir)",
+      "translit": "al-wujûh wal-nazâ’ir"
+    },
+    "الوحي": {
+      "french": "la Révélation",
+      "translit": "al-wahy"
+    },
+    "الورع": {
+      "french": "le scrupule religieux (wara‘)",
+      "translit": "al-wara‘"
+    },
+    "الوسواس": {
+      "french": "les suggestions obsédantes (waswâs)",
+      "translit": "al-waswâs"
+    },
+    "الوسيلة": {
+      "french": "la wasîla (la plus haute station au Paradis)",
+      "translit": "al-wasîla"
+    },
+    "الوصيه الصغرى": {
+      "french": "La Petite Recommandation",
+      "translit": "al-Wasiyya al-sughrâ"
+    },
+    "الوضوء": {
+      "french": "les ablutions (wudû’)",
+      "translit": "al-wudû’"
+    },
+    "الوعي": {
+      "french": "la conscience",
+      "translit": "al-wa‘y"
+    },
+    "الوقاية": {
+      "french": "la protection",
+      "translit": "al-wiqâya"
+    },
+    "الولاء": {
+      "french": "l’alliance et l’amour pour Allah",
+      "translit": "al-walâ’"
+    },
+    "الولاء والبراء": {
+      "french": "l’alliance et le désaveu (al-walâ’ wal-barâ’)",
+      "translit": "al-walâ’ wal-barâ’"
+    },
+    "الوهن": {
+      "french": "le wahn — l’amour de ce bas monde et la répulsion de la mort",
+      "translit": "al-wahn"
+    },
+    "اليأس والإحباط": {
+      "french": "le désespoir et la frustration",
+      "translit": "al-ya’s wal-ihbât"
+    },
+    "اليقين": {
+      "french": "la certitude",
+      "translit": "al-yaqîn"
+    },
+    "انقطاع": {
+      "french": "une rupture dans la chaîne (inqitâ‘)",
+      "translit": "inqitâ‘"
+    },
+    "انكار المنكر": {
+      "french": "la réprobation du blâmable",
+      "translit": "inkâr al-munkar"
+    },
+    "باب الإخلاص": {
+      "french": "le chapitre de la sincérité",
+      "translit": "Bâb al-ikhlâs"
+    },
+    "باب الإخلاص والنية": {
+      "french": "le chapitre de la sincérité et de l’intention",
+      "translit": "Bâb al-ikhlâs wal-niyya"
+    },
+    "باب التقوى": {
+      "french": "le chapitre de la piété",
+      "translit": "Bâb al-taqwâ"
+    },
+    "باب التوبة": {
+      "french": "le chapitre du repentir",
+      "translit": "Bâb al-tawba"
+    },
+    "باب الريان": {
+      "french": "la porte d’al-Rayyân",
+      "translit": "Bâb al-Rayyân"
+    },
+    "باب الصبر": {
+      "french": "le chapitre de la patience",
+      "translit": "Bâb al-sabr"
+    },
+    "باب الصدق": {
+      "french": "le chapitre de la véracité",
+      "translit": "Bâb al-sidq"
+    },
+    "باب المراقبة": {
+      "french": "le chapitre de la vigilance envers Allah",
+      "translit": "Bâb al-murâqaba"
+    },
+    "باب اليقين والتوكل": {
+      "french": "le chapitre de la certitude et de la confiance en Allah",
+      "translit": "Bâb al-yaqîn wal-tawakkul"
+    },
+    "بدر": {
+      "french": "Badr",
+      "translit": "Badr"
+    },
+    "بذل القوة في حوادث سني النبوة": {
+      "french": "Badhl al-quwwa fî hawâdith sinî al-nubuwwa",
+      "translit": "Badhl al-quwwa fî hawâdith sinî al-nubuwwa"
+    },
+    "برنس": {
+      "french": "le burnous",
+      "translit": "burnus"
+    },
+    "بوصلة": {
+      "french": "la boussole",
+      "translit": "bûsala"
+    },
+    "بيان القرآن سبيل المجرمين": {
+      "french": "L’Exposé du Coran de la voie des criminels",
+      "translit": "Bayân al-qur’ân lisabîl al-mujrimîn"
+    },
+    "بيعة الرضوان": {
+      "french": "le serment d’al-Ridwân",
+      "translit": "bay‘at al-Ridwân"
+    },
+    "بيعة العقبة": {
+      "french": "le serment d’al-‘Aqaba",
+      "translit": "bay‘at al-‘Aqaba"
+    },
+    "تابعي": {
+      "french": "un Successeur (tâbi‘î)",
+      "translit": "tâbi‘î"
+    },
+    "تاريخ الفكر الغربي": {
+      "french": "L’Histoire de la pensée occidentale",
+      "translit": "Târîkh al-fikr al-gharbî"
+    },
+    "تحسين": {
+      "french": "le fait de juger un hadith fiable (hasan)",
+      "translit": "tahsîn"
+    },
+    "تربية": {
+      "french": "l’éducation (tarbiya)",
+      "translit": "tarbiya"
+    },
+    "تساهل": {
+      "french": "le laxisme (tasâhul)",
+      "translit": "tasâhul"
+    },
+    "تصحيح": {
+      "french": "le fait de juger un hadith authentique (sahîh)",
+      "translit": "tashîh"
+    },
+    "تصحيح المعايير": {
+      "french": "la correction des critères",
+      "translit": "tashîh al-ma‘âyîr"
+    },
+    "تعليل": {
+      "french": "la détection des défauts cachés (‘ilal) dans la transmission d’un hadith",
+      "translit": "ta‘lîl"
+    },
+    "تفريغ الحملة": {
+      "french": "le fait de libérer [des porteurs] à plein temps pour cette œuvre",
+      "translit": "tafrîgh al-hamala"
+    },
+    "تفسير الطبري": {
+      "french": "le Tafsîr d’al-Tabarî",
+      "translit": "Tafsîr al-Tabarî"
+    },
+    "تقرير": {
+      "french": "l’approbation tacite",
+      "translit": "taqrîr"
+    },
+    "تكفير السيئات": {
+      "french": "l’expiation des mauvaises actions",
+      "translit": "takfîr al-sayyi’ât"
+    },
+    "تهذيب": {
+      "french": "l’affinement",
+      "translit": "tahdhîb"
+    },
+    "تهذيب سيرة ابن هشام": {
+      "french": "l’abrégé de la Sîra d’Ibn Hishâm",
+      "translit": "Tahdhîb Sîrat Ibn Hishâm"
+    },
+    "توحيد الراية": {
+      "french": "l’unification de la bannière",
+      "translit": "tawhîd al-râya"
+    },
+    "توفيق": {
+      "french": "la réussite accordée par Allah (tawfîq)",
+      "translit": "tawfîq"
+    },
+    "ثقة": {
+      "french": "digne de confiance (thiqa)",
+      "translit": "thiqa"
+    },
+    "ثوب": {
+      "french": "le vêtement",
+      "translit": "thawb"
+    },
+    "جامع الحكم": {
+      "french": "Jâmi‘ al-‘ulûm wal-hikam (Le Recueil des sciences et des sagesses)",
+      "translit": "Jâmi‘ al-‘ulûm wal-hikam"
+    },
+    "جامع العلوم والحكم": {
+      "french": "Jâmi‘ al-‘ulûm wal-hikam (Le Recueil des sciences et des sagesses)",
+      "translit": "Jâmi‘ al-‘ulûm wal-hikam"
+    },
+    "جمع الكلمة": {
+      "french": "l’union de la parole",
+      "translit": "jam‘ al-kalima"
+    },
+    "جوامع الكلم": {
+      "french": "les paroles concises et riches de sens (jawâmi‘ al-kalim)",
+      "translit": "jawâmi‘ al-kalim"
+    },
+    "جيد": {
+      "french": "jayyid (bon, recevable comme preuve)",
+      "translit": "jayyid"
+    },
+    "حادثة الفيل": {
+      "french": "l’événement de l’Éléphant",
+      "translit": "hâdithat al-fîl"
+    },
+    "حافظ": {
+      "french": "le mémorisateur (hâfiz)",
+      "translit": "hâfiz"
+    },
+    "حجة الوداع": {
+      "french": "le pèlerinage d’adieu",
+      "translit": "hijjat al-wadâ‘"
+    },
+    "حجية السنة": {
+      "french": "l’autorité probante de la Sunna",
+      "translit": "hujjiyyat al-Sunna"
+    },
+    "حدثنا": {
+      "french": "« il nous a rapporté » (formule de transmission)",
+      "translit": "haddathanâ"
+    },
+    "حديث حسن": {
+      "french": "hadith fiable (hasan)",
+      "translit": "hadîth hasan"
+    },
+    "حديث قدسي": {
+      "french": "hadith qudsî",
+      "translit": "hadîth qudsî"
+    },
+    "حسبنا الله ونعم الوكيل": {
+      "french": "Allah nous suffit, Il est notre meilleur garant",
+      "translit": "hasbunâ Allah wa ni‘ma al-wakîl"
+    },
+    "حسن": {
+      "french": "fiable (hasan)",
+      "translit": "hasan"
+    },
+    "حسن الإسلام": {
+      "french": "la beauté de l’Islam d’une personne",
+      "translit": "husn al-islâm"
+    },
+    "حسن الخلق": {
+      "french": "le bon caractère",
+      "translit": "husn al-khuluq"
+    },
+    "حسن الظن": {
+      "french": "la bonne opinion d’Allah",
+      "translit": "husn al-zann"
+    },
+    "حسن صحيح": {
+      "french": "fiable authentique (hasan sahîh)",
+      "translit": "hasan sahîh"
+    },
+    "حصر": {
+      "french": "la restriction stricte",
+      "translit": "hasr"
+    },
+    "حق التقوى": {
+      "french": "la véritable piété",
+      "translit": "haqq al-taqwâ"
+    },
+    "حق التوكل": {
+      "french": "la véritable confiance en Allah",
+      "translit": "haqq al-tawakkul"
+    },
+    "حلقات الهم والحزن": {
+      "french": "les épisodes sur le souci et la tristesse (série antérieure de l’auteur)",
+      "translit": "Halaqât al-hamm wal-huzn"
+    },
+    "خائنة الأعين": {
+      "french": "la trahison des yeux",
+      "translit": "khâ’inat al-a‘yun"
+    },
+    "خبر الآحاد": {
+      "french": "les hadiths âhâd",
+      "translit": "khabar al-âhâd"
+    },
+    "خبر الواحد": {
+      "french": "le hadith rapporté par une seule voie (khabar al-wâhid)",
+      "translit": "khabar al-wâhid"
+    },
+    "خشوع": {
+      "french": "le recueillement (khushû‘)",
+      "translit": "khushû‘"
+    },
+    "خطبة": {
+      "french": "le sermon (khutba)",
+      "translit": "khutba"
+    },
+    "خليل الرحمن": {
+      "french": "l’ami intime du Tout Miséricordieux",
+      "translit": "Khalîl al-Rahmân"
+    },
+    "خير القرون": {
+      "french": "Khayr al-qurûn (Les Meilleures générations, série antérieure de l’auteur)",
+      "translit": "Khayr al-qurûn"
+    },
+    "دائرة التلقي / التربية / الإصلاح": {
+      "french": "le cercle de la réception / de l’éducation / de la réforme",
+      "translit": "dâ’irat al-talaqqî / al-tarbiya / al-islâh"
+    },
+    "دار الاسلام": {
+      "french": "la demeure de l’Islam",
+      "translit": "Dâr al-islâm"
+    },
+    "دار الكفر": {
+      "french": "la demeure de la mécréance",
+      "translit": "Dâr al-kufr"
+    },
+    "داعية": {
+      "french": "un prédicateur",
+      "translit": "dâ‘iya"
+    },
+    "دعاء": {
+      "french": "l’invocation",
+      "translit": "du‘â’"
+    },
+    "دلائل النبوة": {
+      "french": "les preuves de la prophétie",
+      "translit": "dalâ’il al-nubuwwa"
+    },
+    "دية": {
+      "french": "le prix du sang (diya)",
+      "translit": "diya"
+    },
+    "رباعية": {
+      "french": "l’incisive",
+      "translit": "rubâ‘iyya"
+    },
+    "رجل القش": {
+      "french": "l’homme de paille (sophisme)",
+      "translit": "rajul al-qashsh"
+    },
+    "رداء": {
+      "french": "le manteau (ridâ’)",
+      "translit": "ridâ’"
+    },
+    "رغبة": {
+      "french": "le désir ardent",
+      "translit": "raghba"
+    },
+    "رهبة": {
+      "french": "la crainte",
+      "translit": "rahba"
+    },
+    "رياض الصالحين": {
+      "french": "Riyâd al-sâlihîn (Les Jardins des vertueux)",
+      "translit": "Riyâd al-sâlihîn"
+    },
+    "زاد المعاد": {
+      "french": "Zâd al-ma‘âd",
+      "translit": "Zâd al-ma‘âd"
+    },
+    "سبيل المجرمين": {
+      "french": "la voie des criminels",
+      "translit": "sabîl al-mujrimîn"
+    },
+    "سجود الشكر": {
+      "french": "la prosternation de gratitude",
+      "translit": "sujûd al-shukr"
+    },
+    "سلسلة إحياء منهاج النبوة": {
+      "french": "la série sur la revivification de la voie de la prophétie",
+      "translit": "silsilat ihyâ’ minhâj al-nubuwwa"
+    },
+    "سنن": {
+      "french": "les pratiques recommandées (sunan)",
+      "senses": [
+        {
+          "context": "les voies d’Allah dans l’histoire et la société (al-sunan al-ilâhiyya)",
+          "french": "les traditions divines",
+          "translit": "sunan"
+        }
+      ],
+      "translit": "sunan"
+    },
+    "سوء الظن": {
+      "french": "la mauvaise opinion d’Allah",
+      "translit": "sû’ al-zann"
+    },
+    "سورة الأحقاف": {
+      "french": "la sourate al-Ahqâf",
+      "translit": "al-Ahqâf"
+    },
+    "سورة الأنبياء": {
+      "french": "la sourate al-Anbiyâ’",
+      "translit": "sûrat al-Anbiyâ’"
+    },
+    "سورة الأنفال": {
+      "french": "la sourate al-Anfâl",
+      "translit": "sûrat al-Anfâl"
+    },
+    "سورة التحريم": {
+      "french": "la sourate al-Tahrîm",
+      "translit": "sûrat al-Tahrîm"
+    },
+    "سورة الحديد": {
+      "french": "la sourate al-Hadîd",
+      "translit": "sûrat al-Hadîd"
+    },
+    "سورة الحشر": {
+      "french": "la sourate al-Hashr",
+      "translit": "sûrat al-Hashr"
+    },
+    "سورة الدخان": {
+      "french": "la sourate al-Dukhân",
+      "translit": "sûrat al-Dukhân"
+    },
+    "سورة الضحى": {
+      "french": "la sourate al-Duhâ",
+      "translit": "sûrat al-Duhâ"
+    },
+    "سورة القصص": {
+      "french": "la sourate al-Qasas",
+      "translit": "sûrat al-Qasas"
+    },
+    "سورة المزمل": {
+      "french": "la sourate al-Muzzammil",
+      "translit": "sûrat al-Muzzammil"
+    },
+    "سورة النازعات": {
+      "french": "la sourate al-Nâzi‘ât",
+      "translit": "al-Nâzi‘ât"
+    },
+    "سورة محمد": {
+      "french": "la sourate Muhammad (aussi appelée sourate al-Qitâl)",
+      "translit": "sûrat Muhammad"
+    },
+    "سورة يوسف": {
+      "french": "la sourate Yûsuf",
+      "translit": "sûrat Yûsuf"
+    },
+    "سيد الاستغفار": {
+      "french": "la meilleure formule de demande de pardon (Sayyid al-istighfâr)",
+      "translit": "Sayyid al-istighfâr"
+    },
+    "سيرة ابن إسحاق": {
+      "french": "la Sîra d’Ibn Ishâq",
+      "translit": "Sîrat Ibn Ishâq"
+    },
+    "سيرة ابن هشام": {
+      "french": "la Sîra d’Ibn Hishâm",
+      "translit": "Sîrat Ibn Hishâm"
+    },
+    "سيرة رسول الله": {
+      "french": "La Biographie du Messager d’Allah ﷺ",
+      "translit": "Sîrat rasûl Allah"
+    },
+    "شاذ": {
+      "french": "isolé et contraire (shâdhdh)",
+      "translit": "shâdhdh"
+    },
+    "شبهة": {
+      "french": "une équivoque",
+      "translit": "shubha"
+    },
+    "شذوذ": {
+      "french": "l’anomalie (shudhûdh)",
+      "translit": "shudhûdh"
+    },
+    "شرح الترمذي": {
+      "french": "son commentaire d’al-Tirmidhî",
+      "translit": "Sharh al-Tirmidhî"
+    },
+    "شرعي": {
+      "french": "religieux (shar‘î)",
+      "translit": "shar‘î"
+    },
+    "صاحب الشبهة": {
+      "french": "l’auteur de l’équivoque",
+      "translit": "sâhib al-shubha"
+    },
+    "صالح": {
+      "french": "recevable (sâlih)",
+      "translit": "sâlih"
+    },
+    "صحيح": {
+      "french": "authentique (sahîh)",
+      "translit": "sahîh"
+    },
+    "صحيح البخاري": {
+      "french": "Sahîh al-Bukhârî",
+      "translit": "Sahîh al-Bukhârî"
+    },
+    "صحيح مسلم": {
+      "french": "Sahîh Muslim",
+      "translit": "Sahîh Muslim"
+    },
+    "صدوق": {
+      "french": "véridique (sadûq)",
+      "translit": "sadûq"
+    },
+    "صديق": {
+      "french": "le véridique par excellence (siddîq)",
+      "translit": "siddîq"
+    },
+    "صناعة المحاور": {
+      "french": "Sinâ‘at al-mahâwir (La Construction des axes)",
+      "translit": "Sinâ‘at al-mahâwir"
+    },
+    "صناعة المصلحين": {
+      "french": "la formation des réformateurs",
+      "translit": "sinâ‘at al-muslihîn"
+    },
+    "ضرورة دينية": {
+      "french": "une évidence de la religion (connue de tous par nécessité)",
+      "translit": "darûra dîniyya"
+    },
+    "ضعيف": {
+      "french": "faible (da‘îf)",
+      "translit": "da‘îf"
+    },
+    "طبقة": {
+      "french": "la couche (de transmetteurs)",
+      "translit": "tabaqa"
+    },
+    "طروق": {
+      "french": "le fait de rentrer chez soi de nuit sans prévenir",
+      "translit": "turûq"
+    },
+    "طول الامل": {
+      "french": "les longs espoirs illusoires",
+      "translit": "tûl al-amal"
+    },
+    "عالم الشهادة": {
+      "french": "le monde visible (‘âlam al-shahâda)",
+      "translit": "‘âlam al-shahâda"
+    },
+    "عام الحزن": {
+      "french": "l’Année de la tristesse",
+      "translit": "‘âm al-huzn"
+    },
+    "عدل": {
+      "french": "un transmetteur intègre (‘adl)",
+      "senses": [
+        {
+          "context": "la justice, en usage général",
+          "french": "la justice",
+          "translit": "‘adl"
+        }
+      ],
+      "translit": "‘adl"
+    },
+    "عرض الأمم": {
+      "french": "la présentation des communautés (‘ard al-umam)",
+      "translit": "‘ard al-umam"
+    },
+    "عز الإسلام": {
+      "french": "la puissance de l’Islam",
+      "translit": "‘izz al-islâm"
+    },
+    "علة": {
+      "french": "un défaut caché (‘illa)",
+      "translit": "‘illa"
+    },
+    "علم الحديث": {
+      "french": "la science du hadith",
+      "translit": "‘ilm al-hadîth"
+    },
+    "علم العلل": {
+      "french": "la science des défauts cachés (‘ilal)",
+      "translit": "‘ilm al-‘ilal"
+    },
+    "غار ثور": {
+      "french": "la grotte de Thawr",
+      "translit": "ghâr Thawr"
+    },
+    "غريب": {
+      "french": "un terme rare et obscur (gharîb)",
+      "translit": "gharîb"
+    },
+    "غزوة": {
+      "french": "l’expédition (ghazwa)",
+      "translit": "ghazwa"
+    },
+    "غزوة أحد": {
+      "french": "la bataille d’Uhud",
+      "translit": "ghazwat Uhud"
+    },
+    "غزوة بدر": {
+      "french": "la bataille de Badr",
+      "translit": "ghazwat Badr"
+    },
+    "غيث الساري": {
+      "french": "Ghayth al-sârî",
+      "translit": "Ghayth al-sârî"
+    },
+    "فتنة": {
+      "french": "la discorde (fitna)",
+      "translit": "fitna"
+    },
+    "فسطاط": {
+      "french": "le campement",
+      "translit": "fustât"
+    },
+    "فضول الكلام": {
+      "french": "les paroles superflues",
+      "translit": "fudûl al-kalâm"
+    },
+    "فقه الدعوة": {
+      "french": "la jurisprudence de la prédication",
+      "translit": "fiqh al-da‘wa"
+    },
+    "قصة الغلام والساحر": {
+      "french": "l’histoire du garçon et du sorcier",
+      "translit": "Qissat al-ghulâm wal-sâhir"
+    },
+    "قصة الغلام والساحر والراهب": {
+      "french": "l’histoire du garçon, du sorcier et du moine",
+      "translit": "qissat al-ghulâm wal-sâhir wal-râhib"
+    },
+    "قطعي": {
+      "french": "catégorique",
+      "translit": "qat‘î"
+    },
+    "قلة ذات اليد": {
+      "french": "le manque de moyens",
+      "translit": "qillat dhât al-yad"
+    },
+    "قميص": {
+      "french": "la chemise",
+      "translit": "qamîs"
+    },
+    "قهر الرجال": {
+      "french": "la domination des hommes (qahr al-rijâl)",
+      "translit": "qahr al-rijâl"
+    },
+    "قيام": {
+      "french": "la station debout en prière",
+      "translit": "qiyâm"
+    },
+    "قيام الليل": {
+      "french": "la prière nocturne (qiyâm al-layl)",
+      "translit": "qiyâm al-layl"
+    },
+    "كتاب الاستقامة": {
+      "french": "Le Livre de la droiture",
+      "translit": "Kitâb al-istiqâma"
+    },
+    "كتاب الدعوات": {
+      "french": "le Livre des invocations",
+      "translit": "Kitâb al-da‘awât"
+    },
+    "كتاب الفتن": {
+      "french": "le Livre des troubles",
+      "translit": "Kitâb al-fitan"
+    },
+    "كتاب بدء الوحي": {
+      "french": "le Livre du commencement de la Révélation",
+      "translit": "Kitâb bad’ al-wahy"
+    },
+    "كرامات": {
+      "french": "les prodiges (karâmât)",
+      "translit": "karâmât"
+    },
+    "كرامة": {
+      "french": "un prodige accordé à un vertueux (karâma)",
+      "translit": "karâma"
+    },
+    "كظم الغيظ": {
+      "french": "la maîtrise de la colère (kazm al-ghayz)",
+      "translit": "kazm al-ghayz"
+    },
+    "كيفية الاستهداء بالقرآن": {
+      "french": "Comment se guider par le Coran",
+      "translit": "Kayfiyyat al-istihdâ’ bil-qur’ân"
+    },
+    "لا إفراط ولا تفريط": {
+      "french": "ni excès ni négligence",
+      "translit": "lâ ifrât wa lâ tafrît"
+    },
+    "لذة الايمان": {
+      "french": "la douceur de la foi",
+      "translit": "ladhdhat al-îmân"
+    },
+    "لكع": {
+      "french": "un homme vil",
+      "translit": "luka‘"
+    },
+    "متروك": {
+      "french": "matrûk (rejeté — degré de faiblesse plus grave que da‘îf)",
+      "translit": "matrûk"
+    },
+    "متصل": {
+      "french": "une chaîne continue (muttasil)",
+      "translit": "muttasil"
+    },
+    "متفق عليه": {
+      "french": "unanimement reconnu (rapporté par al-Bukhârî et Muslim)",
+      "translit": "muttafaq ‘alayh"
+    },
+    "متون": {
+      "french": "les textes des hadiths",
+      "translit": "mutûn"
+    },
+    "مجاهدة": {
+      "french": "l’effort (contre soi)",
+      "translit": "mujâhada"
+    },
+    "مجاهدة النفس": {
+      "french": "l’effort sur l’ego (mujâhadat al-nafs)",
+      "translit": "mujâhadat al-nafs"
+    },
+    "مجاهيل": {
+      "french": "les transmetteurs inconnus",
+      "translit": "majâhîl"
+    },
+    "محارات العقول": {
+      "french": "ce qui déroute les esprits",
+      "translit": "mahârât al-‘uqûl"
+    },
+    "محاسبة النفس": {
+      "french": "l’examen de conscience (muhâsaba)",
+      "translit": "muhâsabat al-nafs"
+    },
+    "محاسن الإسلام": {
+      "french": "les vertus de l’Islam",
+      "translit": "mahâsin al-islâm"
+    },
+    "محالات العقول": {
+      "french": "ce que les esprits jugent impossible",
+      "translit": "muhâlât al-‘uqûl"
+    },
+    "محبة": {
+      "french": "l’amour",
+      "translit": "mahabba"
+    },
+    "مدارج السالكين": {
+      "french": "Madârij al-sâlikîn (La Voie des itinérants)",
+      "translit": "Madârij al-sâlikîn"
+    },
+    "مراسيل": {
+      "french": "les hadiths mursal (au maillon manquant)",
+      "translit": "marâsîl"
+    },
+    "مراقبة": {
+      "french": "la vigilance envers Allah (murâqaba)",
+      "translit": "murâqaba"
+    },
+    "مرجعية الوحي": {
+      "french": "la Révélation comme référence",
+      "translit": "marja‘iyyat al-wahy"
+    },
+    "مرسل": {
+      "french": "un hadith mursal (chaîne rompue au niveau du Compagnon)",
+      "translit": "mursal"
+    },
+    "مركزة المركزيات": {
+      "french": "La Centralité des axes centraux",
+      "translit": "Markazat al-markaziyyât"
+    },
+    "مركزية الوحي": {
+      "french": "la centralité de la Révélation",
+      "translit": "markaziyyat al-wahy"
+    },
+    "مسند": {
+      "french": "avec chaînes complètes (musnad)",
+      "translit": "musnad"
+    },
+    "مشهد": {
+      "french": "un épisode vécu",
+      "translit": "mashhad (pl. mashâhid)"
+    },
+    "مضاعفة الحسنات": {
+      "french": "la multiplication des bonnes actions",
+      "translit": "mudâ‘afat al-hasanât"
+    },
+    "معية": {
+      "french": "la proximité bienveillante d’Allah envers les croyants (ma‘iyya)",
+      "translit": "ma‘iyya"
+    },
+    "مفاتح الغيب": {
+      "french": "les clés de l’invisible",
+      "translit": "mafâtih al-ghayb"
+    },
+    "مقاصد الدين": {
+      "french": "les finalités de la religion",
+      "translit": "maqâsid al-dîn"
+    },
+    "مقام": {
+      "french": "une station",
+      "translit": "maqâm"
+    },
+    "منقطع": {
+      "french": "discontinu (munqati‘)",
+      "translit": "munqati‘"
+    },
+    "منكر": {
+      "french": "réprouvé (munkar, grade de hadith)",
+      "translit": "munkar"
+    },
+    "منكرو السنة": {
+      "french": "les négateurs de la Sunna",
+      "translit": "munkirû al-Sunna"
+    },
+    "منهاج النبوة": {
+      "french": "la voie de la prophétie",
+      "translit": "minhâj al-nubuwwa"
+    },
+    "منهج": {
+      "french": "la méthodologie (manhaj)",
+      "translit": "manhaj"
+    },
+    "مهاجر": {
+      "french": "émigré (muhâjir)",
+      "translit": "muhâjir"
+    },
+    "موته صغرى": {
+      "french": "une petite mort",
+      "translit": "mawta sughrâ"
+    },
+    "موجبات الاستغفار": {
+      "french": "les motifs de la demande de pardon",
+      "translit": "mûjibât al-istighfâr"
+    },
+    "موضع الشاهد": {
+      "french": "le passage probant",
+      "translit": "mawdi‘ al-shâhid"
+    },
+    "نجوى": {
+      "french": "l’entretien secret",
+      "translit": "najwâ"
+    },
+    "نسبة": {
+      "french": "une application proportionnelle (nisba)",
+      "translit": "nisba"
+    },
+    "هيمنة الإسلام": {
+      "french": "la prépondérance de l’Islam",
+      "translit": "haymanat al-islâm"
+    },
+    "واجب الوقت": {
+      "french": "le devoir du moment",
+      "translit": "wâjib al-waqt"
+    },
+    "وسيلة شرعية": {
+      "french": "un moyen licite",
+      "translit": "wasîla shar‘iyya"
+    },
+    "وصية": {
+      "french": "la recommandation",
+      "translit": "wasiyya"
+    },
+    "وعك": {
+      "french": "la fièvre (wa‘k)",
+      "translit": "wa‘k"
+    },
+    "يتطيرون": {
+      "french": "tirent de mauvais présages",
+      "translit": "yatatayyarûn"
+    },
+    "يرقون": {
+      "french": "pratiquent la ruqya (sur autrui)",
+      "translit": "yarqûn"
+    },
+    "يسترقون": {
+      "french": "demandent la ruqya à autrui",
+      "translit": "yastarqûn"
+    },
+    "يكتوون": {
+      "french": "se font cautériser",
+      "translit": "yaktawûn"
+    }
+  },
+  "works": {}
+}

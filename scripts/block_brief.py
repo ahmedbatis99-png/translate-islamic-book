@@ -16,9 +16,10 @@ import sys
 
 from subs.assemble import validate_tiling
 from subs.scripture import sentence_problem
+from retrieval import lang as langs
 from retrieval.glossary import fold, subset_for
 
-MASTER = "data/glossary.json"
+MASTER = "data/glossary.json"   # English; a French run reads retrieval/lang.py's glossary
 LOOKAHEAD_SEGS = 5
 
 
@@ -58,16 +59,22 @@ def _provisional_terms(run_dir, n, block_text, subset):
     return out
 
 
-def show(run_dir, n, master_path):
+def show(run_dir, n, master_path=None):
     data = _load(run_dir)
     block = data["blocks"][n]
     segs = data["segments"][block["s0"]:block["s1"] + 1]
     block_text = " ".join(s["text"] for s in segs)
-    master = json.loads(pathlib.Path(master_path).read_text(encoding="utf-8"))
+    lang = langs.for_run(run_dir)
+    master = json.loads(pathlib.Path(master_path or lang["glossary"]).read_text(encoding="utf-8"))
     subset = subset_for(block_text, master)
     out = ["BLOCK %d of %s — segments %d..%d (inclusive), %d segments"
            % (n, run_dir, block["s0"], block["s1"], len(segs)),
-           "OUTPUT FILE: %s/work/translated/block_%03d.json" % (run_dir, n), ""]
+           "OUTPUT FILE: %s/work/translated/block_%03d.json" % (run_dir, n)]
+    if lang["code"] != langs.DEFAULT:
+        out.append("TARGET LANGUAGE: %s — write %s in `en`, follow templates/lecture-translator.%s.md, "
+                   "and call the lookups with --target %s"
+                   % (lang["name"], lang["name"], lang["code"], lang["code"]))
+    out.append("")
     if block.get("context"):
         out.append("CONTEXT (previous speech, for continuity only — do NOT translate):")
         out.append(block["context"])
@@ -93,12 +100,14 @@ def show(run_dir, n, master_path):
     return "\n".join(out)
 
 
-def load_indexes():
-    """The retrieval indexes, or (None, None) before the datasets are downloaded."""
+def load_indexes(run_dir=None):
+    """The retrieval indexes in the run's target language, or (None, None) before the
+    datasets are downloaded."""
     from retrieval.hadith_index import HadithIndex
     from retrieval.quran_index import QuranIndex
+    target = langs.of_run(run_dir) if run_dir is not None else None
     try:
-        return QuranIndex.load(), HadithIndex.load()
+        return QuranIndex.load(target=target), HadithIndex.load(target=target)
     except OSError:
         return None, None
 
@@ -123,7 +132,7 @@ def check(run_dir, n, scripture=True):
         if s.get("type") not in ("prose", "quran", "hadith"):
             problems.append("sentence %d has bad type %r" % (i, s.get("type")))
     if scripture and any(s.get("src") == "dataset" for s in sentences):
-        quran_index, hadith_index = load_indexes()
+        quran_index, hadith_index = load_indexes(run_dir)
         if quran_index is not None:
             for i, s in enumerate(sentences):
                 problem = sentence_problem(s, quran_index, hadith_index)
@@ -137,7 +146,8 @@ def main():
     ap.add_argument("command", choices=["show", "check"])
     ap.add_argument("run")
     ap.add_argument("--block", type=int, required=True)
-    ap.add_argument("--master", default=MASTER)
+    ap.add_argument("--master", default=None,
+                    help="glossary to subset (default: the run's language master)")
     args = ap.parse_args()
     if args.command == "show":
         print(show(args.run, args.block, args.master))

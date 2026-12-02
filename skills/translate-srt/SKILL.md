@@ -14,6 +14,15 @@ other agents: resolve this file's real path, `<repo>/skills/<name>/SKILL.md`, an
 `<repo>/AGENTS.md`), with `python` meaning `.venv/bin/python`. One video is
 one run: `runs/<slug>/`. First time here: `./install.sh`.
 
+## French subtitles
+
+When the user wants French instead of English, add `--target fr` at ingest
+(`python -m scripts.ingest_video <url-or-file> --run runs/<slug> --target fr`). The run records it
+in `runs/<slug>/lang`; every later command (`block_brief`, `finish_lecture`, `gate`) then uses the
+French datasets (Qur'an: Hamidullah; hadith: published French), `data/glossary.fr.json`, and writes
+`output/<slug>.fr.srt`. Translator and reviser prompts add: "Also read
+templates/lecture-translator.fr.md." The non-negotiables below are unchanged.
+
 ## Non-negotiables
 
 - Scripture is retrieved, never model-written: quoted Qur'an/hadith English comes verbatim

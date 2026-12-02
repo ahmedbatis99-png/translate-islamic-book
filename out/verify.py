@@ -149,11 +149,12 @@ def _check_quran_body(attrs, body, quran_index, ref, problems):
         problems.append("quran %s: block has no Arabic body" % ref)
     elif not (got == expected or got in expected):   # verbatim, whole or a substring of the ayah
         problems.append("quran %s: Arabic body deviates from dataset text" % ref)
-    published = " ".join(v.get(attrs.get("tr", "saheeh"), "") for v in verses).strip()
+    tr = attrs.get("tr") or getattr(quran_index, "primary", "saheeh")
+    published = " ".join(v.get(tr, "") for v in verses).strip()
     english = english_of(body)
     if published and english and english_status(english, [published]) == OWN:
-        problems.append("quran %s: English deviates from the %s text"
-                        % (ref, attrs.get("tr", "saheeh")))
+        problems.append("quran %s: %s deviates from the %s text"
+                        % (ref, "English" if tr in ("saheeh", "clear") else "translation", tr))
 
 
 def _check_hadith_body(attrs, body, hadith_index, ref, problems, flagged):

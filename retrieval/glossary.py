@@ -20,6 +20,7 @@ import json
 import pathlib
 import re
 
+from retrieval.lang import rendering
 from retrieval.normalize import normalize_arabic
 
 SECTIONS = ("terms", "names", "structure")
@@ -76,10 +77,14 @@ def _load(path):
 load = _load
 
 
+def _write_text(path, text):
+    """Write a git-tracked file with LF line endings, also on Windows."""
+    with open(path, "w", encoding="utf-8", newline="\n") as f:
+        f.write(text)
+
+
 def _write_master(path, master):
-    pathlib.Path(path).write_text(
-        json.dumps(master, ensure_ascii=False, indent=2, sort_keys=True) + "\n",
-        encoding="utf-8")
+    _write_text(path, json.dumps(master, ensure_ascii=False, indent=2, sort_keys=True) + "\n")
 
 
 def _collect_new_terms(run_dir):
@@ -106,8 +111,10 @@ def harvest(run_dir, master_path, changelog_path):
               "names": _folded_map(master.get("names", {}))}
     for key, entry in _collect_new_terms(run_dir).items():
         section = "names" if entry.get("kind") == "name" else "terms"
-        value = (entry.get("english", "") if section == "names"
-                 else {"translit": entry.get("translit", ""), "english": entry.get("english", "")})
+        # A French run reports its rendering as "french" and feeds the French master.
+        lang_key = "french" if "french" in entry else "english"
+        value = (entry.get(lang_key, "") if section == "names"
+                 else {"translit": entry.get("translit", ""), lang_key: entry.get(lang_key, "")})
         existing_key = folded[section].get(key)
         if existing_key is None:
             master.setdefault(section, {})[entry["ar"]] = value
@@ -123,11 +130,11 @@ def harvest(run_dir, master_path, changelog_path):
         lines = ["", "## %s — %s" % (datetime.date.today().isoformat(), run_dir.name)]
         for ar, info in added.items():
             val = info["value"]
-            rendered = val if isinstance(val, str) else "%s, %s" % (val["translit"], val["english"])
+            rendered = val if isinstance(val, str) else "%s, %s" % (val["translit"], rendering(val))
             lines.append("- %s: %s → %s" % (info["section"], ar, rendered))
         changelog = pathlib.Path(changelog_path)
         prev = changelog.read_text(encoding="utf-8") if changelog.exists() else "# Glossary changelog\n"
-        changelog.write_text(prev + "\n".join(lines) + "\n", encoding="utf-8")
+        _write_text(changelog, prev + "\n".join(lines) + "\n")
     (run_dir / "work" / "glossary-proposals.json").write_text(
         json.dumps(conflicts, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     return {"added": added, "conflicts": conflicts}
@@ -152,9 +159,9 @@ def _entry_differs(master_val, book_val):
     and any of the term's recorded senses counts as agreement."""
     if not isinstance(book_val, dict) or not isinstance(master_val, dict):
         return master_val != book_val
-    wanted = (book_val.get("translit"), book_val.get("english"))
+    wanted = (book_val.get("translit"), rendering(book_val))
     known = [master_val] + list(master_val.get("senses") or [])
-    return wanted not in [(k.get("translit"), k.get("english")) for k in known]
+    return wanted not in [(k.get("translit"), rendering(k)) for k in known]
 
 
 def diff(master, book):

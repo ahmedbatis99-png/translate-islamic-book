@@ -6,6 +6,7 @@
 import json
 import pathlib
 
+from retrieval.lang import srt_name
 from subs.retime import sentence_cues
 from subs.srt_io import compose_srt, mmss
 
@@ -71,7 +72,7 @@ def assemble(run_dir, italics=False):
                     stats["fallbacks"] += 1
     out_dir = run_dir / "output"
     out_dir.mkdir(parents=True, exist_ok=True)
-    out_path = out_dir / ("%s.en.srt" % run_dir.name)
+    out_path = out_dir / srt_name(run_dir)   # <slug>.en.srt, or .fr.srt for a French run
     out_path.write_text(compose_srt(cues), encoding="utf-8")
     stats["cues"] = len(cues)
     stats["warnings"] = warnings

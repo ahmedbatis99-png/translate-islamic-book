@@ -39,6 +39,10 @@ No chunks, no subagents: a post is small enough to do directly.
 
 Scheduling or publishing the post is a separate action: do it only when the user asks.
 
+**French:** `init` with `--target fr` records the language in `runs/<slug>/lang`; `check` and
+`finish` then use the French datasets and `data/glossary.fr.json`. Follow
+`templates/post-translator.fr.md` on top of `templates/post-translator.md`.
+
 ## Non-negotiables
 
 - Never write a verse or hadith from memory. The lookups supply the wording; `scripts.post check`

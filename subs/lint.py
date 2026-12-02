@@ -7,6 +7,7 @@ import pathlib
 import re
 
 from retrieval.glossary import fold
+from retrieval.lang import rendering, srt_name
 from subs.retime import MAX_CPS, MAX_DUR, MAX_LINE, MAX_LINES, cps
 from subs.scripture import sentence_problem
 from subs.srt_io import mmss, parse_srt
@@ -49,7 +50,7 @@ def lint_run(run_dir, master, quran_index=None, hadith_index=None):
     """Lint the emitted .srt + segment coverage + glossary drift vs the Arabic, and, when
     the retrieval indexes are supplied, every scripture sentence's claim to be verbatim."""
     run_dir = pathlib.Path(run_dir)
-    srt_path = run_dir / "output" / ("%s.en.srt" % run_dir.name)
+    srt_path = run_dir / "output" / srt_name(run_dir)
     cues, parse_warnings = parse_srt(srt_path.read_text(encoding="utf-8"))
     for c in cues:
         c["lines"] = c["text"].split("\n")
@@ -81,9 +82,10 @@ def lint_run(run_dir, master, quran_index=None, hadith_index=None):
     for ar, val in (master.get("terms") or {}).items():
         if " %s " % fold(ar) in arabic_folded:
             renderings = [val] + list(val.get("senses") or [])
-            forms = [(r.get(k) or "").lower() for r in renderings for k in ("english", "translit")]
+            forms = [(f or "").lower() for r in renderings
+                     for f in (rendering(r), r.get("translit"))]
             if all(f and f not in english for f in forms):
                 result["warnings"].append(
-                    "glossary drift: %s spoken but neither %r nor %r appears in the English"
-                    % (ar, val.get("english"), val.get("translit")))
+                    "glossary drift: %s spoken but neither %r nor %r appears in the subtitles"
+                    % (ar, rendering(val), val.get("translit")))
     return result

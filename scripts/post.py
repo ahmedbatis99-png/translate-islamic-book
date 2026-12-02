@@ -20,13 +20,14 @@ import sys
 from out.assemble import mark_own_renderings
 from out.lint import _chunk_findings
 from out.verify import OWN_RENDERING_MARK, parse_markers, verify
+from retrieval import lang as langs
 from retrieval.glossary import harvest, load, mentioned
 from retrieval.hadith_index import HadithIndex
 from retrieval.normalize import normalize_arabic
 from retrieval.quran_index import QuranIndex
 from retrieval.verbatim import words
 
-MASTER = "data/glossary.json"
+MASTER = "data/glossary.json"            # English; see retrieval/lang.py for the others
 CHANGELOG = "data/glossary-changelog.md"
 # ponytail: plain character counts; X weighs URLs and emoji differently, so a post right at
 # the limit may need a trim. Use the platform's real counter if that ever bites.
@@ -45,16 +46,23 @@ _HEADING = re.compile(r"^#{1,6}\s+", re.M)
 _SENTENCE_END = re.compile(r"(?<=[.!?؟»”\"])\s+")
 
 
+def _indexes(run):
+    target = langs.of_run(run)
+    return QuranIndex.load(target=target), HadithIndex.load(target=target)
+
+
 def _paths(run):
     run = pathlib.Path(run)
     return run, run / "source.txt", run / "work" / "post.md"
 
 
-def init(run, text):
+def init(run, text, target=None):
     run, source, _ = _paths(run)
     (run / "work").mkdir(parents=True, exist_ok=True)
+    if target:
+        langs.set_for_run(run, target)
     source.write_text(text.strip() + "\n", encoding="utf-8")
-    return mentioned(text, load(MASTER))
+    return mentioned(text, load(langs.for_run(run)["glossary"]))
 
 
 def check(run, quran_index, hadith_index):
@@ -75,8 +83,8 @@ def check(run, quran_index, hadith_index):
     arabic_words = len(normalize_arabic(source.read_text(encoding="utf-8")).split())
     english_words = len(words(re.sub(r"<!--.*?-->", " ", md, flags=re.S)))
     if english_words < _MIN_WORDS_PER_ARABIC_WORD * arabic_words:
-        problems.append("post.md: only %d English words for %d Arabic words — did a line get "
-                        "dropped?" % (english_words, arabic_words))
+        problems.append("post.md: only %d %s words for %d Arabic words — did a line get "
+                        "dropped?" % (english_words, langs.for_run(run)["name"], arabic_words))
     return problems, notes
 
 
@@ -87,14 +95,14 @@ def _plain_block(m, with_arabic):
     return "\n".join(arabic + [english]) if with_arabic else english
 
 
-def to_plain_text(md, hadith_index, with_arabic=False):
+def to_plain_text(md, hadith_index, with_arabic=False, target=None):
     """The reader's text: markers gone, † on anything unverified, its note at the foot."""
     md, marked = mark_own_renderings(md, hadith_index)
     text = _BLOCK.sub(lambda m: _plain_block(m, with_arabic), md)
     text = _HEADING.sub("", _EMPHASIS.sub(r"\1", _ARABIC_SPAN.sub(r"\1", text)))
     text = re.sub(r"\n{3,}", "\n\n", text).strip()
     if marked:
-        text += "\n\n%s English is the translator's own rendering." % OWN_RENDERING_MARK
+        text += "\n\n%s %s" % (OWN_RENDERING_MARK, langs.get(target)["own_rendering_note"])
     return text
 
 
@@ -141,12 +149,13 @@ def _review(run, md, notes, harvested):
 
 def finish(run, platform=None, with_arabic=False):
     run, _, post = _paths(run)
-    quran_index, hadith_index = QuranIndex.load(), HadithIndex.load()
+    lang = langs.for_run(run)
+    quran_index, hadith_index = _indexes(run)
     problems, notes = check(run, quran_index, hadith_index)
     if problems:
         return problems, None
     md = post.read_text(encoding="utf-8")
-    text = to_plain_text(md, hadith_index, with_arabic)
+    text = to_plain_text(md, hadith_index, with_arabic, target=lang["code"])
     limit = LIMITS.get(platform)
     out_dir = run / "output"
     out_dir.mkdir(exist_ok=True)
@@ -158,7 +167,7 @@ def finish(run, platform=None, with_arabic=False):
         out = out_dir / ("%s.thread.txt" % run.name)
         text = "\n\n---\n\n".join(split_thread(text, limit))
     out.write_text(text + "\n", encoding="utf-8")
-    harvested = harvest(run, MASTER, CHANGELOG)
+    harvested = harvest(run, lang["glossary"], lang["changelog"])
     (out_dir / "review.md").write_text(_review(run, md, notes, harvested), encoding="utf-8")
     return [], out
 
@@ -173,6 +182,8 @@ def main():
                     help="finish: apply this platform's length limit")
     ap.add_argument("--arabic", action="store_true",
                     help="finish: keep the Arabic of quoted verses and hadith")
+    ap.add_argument("--target", default=None,
+                    help="init: language to translate into, en (default) or fr; recorded in <run>/lang")
     args = ap.parse_args()
 
     if args.command == "init":
@@ -183,9 +194,9 @@ def main():
             sys.exit("saved the image. Read it, write its Arabic exactly as printed, then run "
                      "init again with --text or --from a text file.")
         text = args.text or pathlib.Path(args.source).read_text(encoding="utf-8-sig")
-        print(json.dumps(init(args.run, text), ensure_ascii=False, indent=2))
+        print(json.dumps(init(args.run, text, args.target), ensure_ascii=False, indent=2))
     elif args.command == "check":
-        problems, notes = check(args.run, QuranIndex.load(), HadithIndex.load())
+        problems, notes = check(args.run, *_indexes(args.run))
         for note in notes:
             print(note)
         for problem in problems:

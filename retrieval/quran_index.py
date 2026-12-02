@@ -43,10 +43,15 @@ def _match_key(text):
 
 
 class QuranIndex:
-    def __init__(self, arabic, saheeh, clear):
+    def __init__(self, arabic, saheeh=None, clear=None, translations=None):
+        """`translations`: {marker tr name: {(s, a): text}}, primary first. The two English
+        positional arguments are the historical (and default) form."""
         self.arabic = arabic
-        self.saheeh = saheeh
-        self.clear = clear
+        if translations is None:
+            translations = {"saheeh": saheeh or {}, "clear": clear or {}}
+        self.translations = translations
+        self.saheeh = translations.get("saheeh", {})
+        self.clear = translations.get("clear", {})
         self.order = sorted(arabic.keys())
         self.norm = {k: _match_key(v) for k, v in arabic.items()}
         # Per-surah match-key corpus + a char-offset -> ayah map, so a quotation can
@@ -74,19 +79,28 @@ class QuranIndex:
             for w in set(norm.split()):
                 self._word_ayat.setdefault(w, []).append(key)
 
+    @property
+    def primary(self):
+        """The marker `tr` name of the target language's main translation."""
+        return next(iter(self.translations))
+
     @classmethod
-    def load(cls, data_dir=None):
+    def load(cls, data_dir=None, target=None):
+        """`target`: a language code from retrieval/lang.py (None = $TRANSLATE_TARGET or en)."""
+        from .lang import get
+        lang = get(target)
         d = data_dir or os.path.join(_data_dir(), "quran")
+        names = list(lang["quran"])
         sources = [os.path.join(d, n + ".json") for n in
-                   ("ara-quranuthmanihaf", "eng-ummmuhammad", "eng-mustafakhattaba")]
+                   ["ara-quranuthmanihaf"] + [lang["quran"][k] for k in names]]
 
         def build():
             return tuple(_load_edition(p) for p in sources)
 
         # Cache the parsed editions; the match-key corpus is rebuilt at init (cheap).
-        arabic, saheeh, clear = load_cached("quran_index", sources, build,
-                                            os.path.join(d, ".cache"))
-        return cls(arabic, saheeh, clear)
+        cache_name = "quran_index" if lang["code"] == "en" else "quran_index_" + lang["code"]
+        editions = load_cached(cache_name, sources, build, os.path.join(d, ".cache"))
+        return cls(editions[0], translations=dict(zip(names, editions[1:])))
 
     def identify_spans(self, arabic_query, cap=20):
         """Every (surah, ayah_start, ayah_end) where the quotation occurs, in mushaf
@@ -146,5 +160,7 @@ class QuranIndex:
     def get_verse(self, s, a):
         if (s, a) not in self.arabic:
             return None
-        return {"surah": s, "ayah": a, "arabic": self.arabic[(s, a)],
-                "saheeh": self.saheeh.get((s, a), ""), "clear": self.clear.get((s, a), "")}
+        verse = {"surah": s, "ayah": a, "arabic": self.arabic[(s, a)]}
+        for name, texts in self.translations.items():
+            verse[name] = texts.get((s, a), "")
+        return verse

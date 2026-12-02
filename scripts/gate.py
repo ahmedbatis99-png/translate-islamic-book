@@ -14,6 +14,7 @@ import sys
 
 from out.lint import lint
 from out.verify import verify
+from retrieval import lang as langs
 from retrieval.hadith_index import HadithIndex
 from retrieval.quran_index import QuranIndex
 from scripts.block_brief import check as check_block
@@ -72,9 +73,9 @@ def gate_lecture(run, work, quran_index, hadith_index):
         problems.append("blocks not translated: %s" % state["missing"])
     for n in state["done"]:
         problems += ["block %d: %s" % (n, p) for p in check_block(str(run), n, scripture=False)]
-    if not (run / "output" / ("%s.en.srt" % run.name)).exists():
+    if not (run / "output" / langs.srt_name(run)).exists():
         return problems + ["not assembled: run scripts.finish_lecture"], notes
-    master = json.loads(pathlib.Path("data/glossary.json").read_text(encoding="utf-8"))
+    master = json.loads(pathlib.Path(langs.for_run(run)["glossary"]).read_text(encoding="utf-8"))
     linted = lint_run(str(run), master, quran_index, hadith_index)
     problems += linted["problems"]
     notes.append("%d lint warnings" % len(linted["warnings"]))
@@ -97,7 +98,8 @@ def gate(run_dir):
     kind = _kind(work)
     if kind is None:
         return None, ["no chunks.json, blocks.json or post.md in %s" % work], []
-    quran_index, hadith_index = QuranIndex.load(), HadithIndex.load()
+    target = langs.of_run(run)
+    quran_index, hadith_index = QuranIndex.load(target=target), HadithIndex.load(target=target)
     if kind == "post":
         from scripts.post import check as check_post
         problems, notes = check_post(run, quran_index, hadith_index)

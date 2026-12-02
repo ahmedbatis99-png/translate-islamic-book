@@ -27,9 +27,14 @@ import subprocess
 import sys
 import time
 
-QURAN_EDITIONS = ["ara-quranuthmanihaf", "eng-ummmuhammad", "eng-mustafakhattaba"]
+QURAN_EDITIONS = ["ara-quranuthmanihaf", "eng-ummmuhammad", "eng-mustafakhattaba",
+                  # French target (retrieval/lang.py): Hamidullah and its revised edition
+                  "fra-muhammadhamidul", "fra-muhammadhameedu"]
 HADITH_COLLECTIONS = ["bukhari", "muslim", "abudawud", "tirmidhi", "nasai",
                       "ibnmajah", "malik", "nawawi", "qudsi", "dehlawi"]
+# Collections hadith-api publishes in French at the pinned commit (no at-Tirmidhi).
+FRENCH_HADITH = ["bukhari", "muslim", "abudawud", "nasai", "ibnmajah", "malik",
+                 "nawawi", "qudsi", "dehlawi"]
 ARABIC_ONLY = {
     "ahmad": "Musnad_Ahmad_Ibn-Hanbal/musnad_ahmad_ibn-hanbal_ahadith_mushakkala.utf8.csv",
     "darimi": "Sunan_Al-Darimi/sunan_al-darimi_ahadith_mushakkala_mufassala.utf8.csv",
@@ -69,6 +74,7 @@ def dataset_files():
     rel = ["quran/%s.json" % n for n in QURAN_EDITIONS]
     rel += ["hadith/%s-%s.json" % (pfx, c)
             for c in HADITH_COLLECTIONS for pfx in ("ara", "eng")]
+    rel += ["hadith/fra-%s.json" % c for c in FRENCH_HADITH]
     for c in ARABIC_ONLY:
         rel += ["hadith/src-%s.csv" % c, "hadith/ara-%s.json" % c]
     return rel
@@ -136,7 +142,8 @@ def build_manifest(data_dir):
 
 def write_manifest(data_dir):
     m = build_manifest(data_dir)
-    with open(manifest_path(data_dir), "w", encoding="utf-8") as f:
+    # newline="\n": a git-tracked file keeps LF line endings when rewritten on Windows
+    with open(manifest_path(data_dir), "w", encoding="utf-8", newline="\n") as f:
         json.dump(m, f, indent=2, sort_keys=True)
         f.write("\n")
     return m
@@ -196,6 +203,10 @@ def main(argv=None):
             name = "%s-%s" % (pfx, coll)
             d = download(edition_url("hadith-api", name), os.path.join(data, "hadith", name + ".json"))
             print(("downloaded " if d else "skipped    ") + name)
+    for coll in FRENCH_HADITH:
+        name = "fra-%s" % coll
+        d = download(edition_url("hadith-api", name), os.path.join(data, "hadith", name + ".json"))
+        print(("downloaded " if d else "skipped    ") + name)
 
     for coll, path in ARABIC_ONLY.items():
         src = os.path.join(data, "hadith", "src-%s.csv" % coll)

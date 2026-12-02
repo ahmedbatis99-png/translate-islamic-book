@@ -7,6 +7,7 @@ out or omits it. Word order and word choice are not.
 """
 import difflib
 import re
+import unicodedata
 
 VERBATIM, STITCHED, OWN = "verbatim", "stitched", "own"
 # Share of the quoted words that must appear, in order, for an elided or trimmed quotation
@@ -20,14 +21,38 @@ _HONORIFIC = re.compile(
     r"|\bpeace be upon him\b"
     r"|\bmay allah be pleased with (?:him|her|them(?: both)?)\b"
     r"|\bmay allah(?:'s)? (?:peace and )?blessings? be upon him\b"
-    r"|\bmay allah bless him and grant him peace\b")
+    r"|\bmay allah bless him and grant him peace\b"
+    # French (matched after accents are folded, apostrophes removed)
+    r"|\((?:paix|que la paix|qu allah|que allah|salut)[^()]*\)"
+    r"|\bpaix et salut sur lui\b"
+    r"|\bque la paix et le salut (?:d allah )?soient sur lui\b"
+    r"|\bque la priere et le salut (?:d allah )?soient sur lui\b"
+    r"|\bque la paix soit sur (?:lui|elle|eux)\b"
+    r"|\bpaix sur (?:lui|elle|eux)\b"
+    r"|\bqu ?allah (?:l|les) agree\b"
+    r"|\bqu ?allah soit satisfait d (?:elle|eux)\b|\bqu ?allah soit satisfait de (?:lui|elle|eux)\b")
 _VERSE_NUMBER = re.compile(r"\(\d+\)")
+# Apostrophes become a space so French elisions split the same way on both sides
+# (l'homme, qu'Allah); English possessives (Allah's) are unaffected by either choice.
 _APOSTROPHE = re.compile(r"[`'’‘ʿʾ]")
 _NOT_WORD = re.compile(r"[^a-z0-9 ]+")
+_LIGATURES = str.maketrans({"œ": "oe", "æ": "ae", "ß": "ss"})
+
+
+def _fold_accents(t):
+    """é → e, ç → c, â → a: a French (or transliterated) word keeps all its letters."""
+    t = unicodedata.normalize("NFKD", t.translate(_LIGATURES))
+    return "".join(c for c in t if not unicodedata.combining(c))
+
+
+# Elisions that only occur in French (l'homme, qu'Allah): there an apostrophe is a word
+# break. English text keeps the historical behaviour (Allah's → allahs).
+_FRENCH_ELISION = re.compile(r"\b(?:l|d|qu|j|n|s|c|m|t|jusqu|lorsqu|puisqu)['’][a-z]")
 
 
 def words(text):
-    t = _APOSTROPHE.sub("", (text or "").lower())
+    t = _fold_accents((text or "").lower())
+    t = _APOSTROPHE.sub(" " if _FRENCH_ELISION.search(t) else "", t)
     t = _VERSE_NUMBER.sub(" ", _HONORIFIC.sub(" ", t))
     return _NOT_WORD.sub(" ", t).split()
 

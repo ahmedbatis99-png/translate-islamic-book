@@ -1,7 +1,7 @@
 """Ingest a YouTube URL or a caption file into a run directory.
 
     python -m scripts.ingest_video <url-or-file> --run runs/<slug>
-                                   [--pause 0.6] [--block-sec 180] [--lang ar]
+                                   [--pause 0.6] [--block-sec 180] [--lang ar] [--target fr]
 
 Writes ``work/timeline.json`` (word timeline) and ``work/blocks.json`` (proto-segments +
 translation blocks) and prints run stats. A URL is fetched with yt-dlp (json3 captions,
@@ -109,8 +109,13 @@ def main():
     ap.add_argument("--run", required=True, help="run directory, e.g. runs/<slug>")
     ap.add_argument("--pause", type=float, default=0.6)
     ap.add_argument("--block-sec", type=float, default=180.0)
-    ap.add_argument("--lang", default="ar")
+    ap.add_argument("--lang", default="ar", help="caption language to fetch (the source)")
+    ap.add_argument("--target", default=None,
+                    help="language to translate into: en (default) or fr; recorded in <run>/lang")
     args = ap.parse_args()
+    if args.target:   # absent: keep what the run already records (re-ingest keeps French)
+        from retrieval.lang import set_for_run
+        set_for_run(args.run, args.target)
     stats = ingest(args.source, args.run, args.pause, args.block_sec, args.lang)
     for w in stats["warnings"]:
         print("WARN:", w, file=sys.stderr)

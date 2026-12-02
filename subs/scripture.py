@@ -10,7 +10,9 @@ from retrieval.verbatim import OWN, english_status, words
 _QURAN_REF = re.compile(r"(\d+):(\d+)(?:\s*[-–]\s*(\d+))?")
 _HADITH_REF = re.compile(r"([a-z]+)\s+(\S+)")
 _SEPARATOR = re.compile(r"[,;]")
-_COLLECTION_ALIASES = (("ibn majah", "ibnmajah"), ("abu dawud", "abudawud"), ("abu dawood", "abudawud"))
+_COLLECTION_ALIASES = (("ibn majah", "ibnmajah"), ("abu dawud", "abudawud"), ("abu dawood", "abudawud"),
+                       ("ibn mâjah", "ibnmajah"), ("abû dâwud", "abudawud"), ("abû dâwûd", "abudawud"),
+                       ("al-bukhârî", "bukhari"), ("al-nasâ'î", "nasai"), ("mâlik", "malik"))
 
 
 def references(kind, ref, quran_index, hadith_index):
@@ -24,7 +26,9 @@ def references(kind, ref, quran_index, hadith_index):
                 verses = [quran_index.get_verse(int(m.group(1)), a)
                           for a in range(a0, int(m.group(3) or a0) + 1)]
                 if all(verses):
-                    out += [" ".join(v[k] for v in verses) for k in ("saheeh", "clear")]
+                    # every translation of the run's language (en: saheeh, clear)
+                    names = getattr(quran_index, "translations", ("saheeh", "clear"))
+                    out += [" ".join(v[k] for v in verses) for k in names]
         else:
             text = part.strip().lower()
             for alias, collection in _COLLECTION_ALIASES:

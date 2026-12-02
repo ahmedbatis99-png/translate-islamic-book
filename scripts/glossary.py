@@ -26,7 +26,7 @@ CHANGELOG = "data/glossary-changelog.md"
 
 
 def _write(path, data):
-    with open(path, "w", encoding="utf-8") as f:
+    with open(path, "w", encoding="utf-8", newline="\n") as f:
         json.dump(data, f, ensure_ascii=False, indent=2, sort_keys=True)
         f.write("\n")
 
@@ -47,13 +47,21 @@ def main():
     ap = argparse.ArgumentParser(description="Master glossary (see module docstring).")
     ap.add_argument("command", choices=["prime", "diff", "merge", "subset", "harvest", "resolve"])
     ap.add_argument("target", help="book glossary.json, run directory, or work directory")
-    ap.add_argument("--master", default=MASTER)
+    ap.add_argument("--master", default=None,
+                    help="default: data/glossary.json, or the run's language master (e.g. French)")
     ap.add_argument("--only", default=None, help="merge: comma-separated Arabic keys to include")
     ap.add_argument("--block", type=int, default=None, help="subset: block number")
     ap.add_argument("--accept", default=None, help="resolve: comma-separated Arabic keys")
     ap.add_argument("--pdf", default=None, help="prime: the book PDF (its text layer narrows "
                                                 "the glossary to what the book mentions)")
     args = ap.parse_args()
+    changelog = CHANGELOG
+    if args.master is None:
+        args.master = MASTER
+        if os.path.isdir(args.target):   # a run: its target language picks the master
+            from retrieval.lang import for_run
+            lang = for_run(args.target)
+            args.master, changelog = lang["glossary"], lang["changelog"]
 
     if args.command == "prime":
         dest = os.path.join(args.target, "glossary.json")
@@ -75,7 +83,7 @@ def main():
         print(json.dumps(subset_for(_block_text(args.target, args.block), load(args.master)),
                          ensure_ascii=False, indent=2))
     elif args.command == "harvest":
-        result = harvest(args.target, args.master, CHANGELOG)
+        result = harvest(args.target, args.master, changelog)
         print(json.dumps({"added": sorted(result["added"]),
                           "conflicts": [c["ar"] for c in result["conflicts"]]},
                          ensure_ascii=False, indent=2))

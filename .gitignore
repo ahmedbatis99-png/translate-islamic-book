@@ -20,6 +20,10 @@ data/*
 !data/glossary.json
 !data/glossary-seed-notes.md
 !data/glossary-changelog.md
+# French target (retrieval/lang.py): its master glossary, notes and changelog
+!data/glossary.fr.json
+!data/glossary-seed-notes.fr.md
+!data/glossary-changelog.fr.md
 !data/glossary-conflicts.md
 !data/series/
 # ...as are the sign-off-gated dataset-English corrections, the download manifest,
@@ -30,4 +34,5 @@ data/*
 
 # Editor's auto-loaded local copies (derived from runs/ + data/)
 editor/*.en.srt
+editor/*.fr.srt
 editor/bilingual.md

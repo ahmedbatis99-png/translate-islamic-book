@@ -4,21 +4,24 @@ import json
 
 from .hadith_index import HadithIndex
 
-_INDEX = None
+_INDEX = {}
 
 
-def _index():
-    global _INDEX
-    if _INDEX is None:
-        _INDEX = HadithIndex.load()
-    return _INDEX
+def _index(target=None):
+    from .lang import get
+    code = get(target)["code"]
+    if code not in _INDEX:
+        _INDEX[code] = HadithIndex.load(target=code)
+    return _INDEX[code]
 
 
-def match(arabic_query, min_conf=0.6, prefer=None):
+def match(arabic_query, min_conf=0.6, prefer=None, target=None):
     """matched:true + the entry, or matched:false — with `nearest` (the best
     sub-threshold candidate) when one exists, so a subagent can correct its
     reading of the page instead of retrying blind."""
-    r = _index().match(arabic_query, min_conf=0.0, prefer=prefer)
+    from .lang import get
+    lang = get(target)
+    r = _index(target).match(arabic_query, min_conf=0.0, prefer=prefer)
     if r is None:
         return {"matched": False}
     if r["confidence"] < min_conf:
@@ -27,6 +30,15 @@ def match(arabic_query, min_conf=0.6, prefer=None):
                             "confidence": r["confidence"],
                             "arabic": r["arabic"][:200]}}
     out = dict(r, matched=True)
+    if lang["code"] != "en":
+        # Name the field for what it holds: the published translation in the run's language.
+        name = lang["name"].lower()
+        out[name] = out.pop("english")
+        if not out[name].strip():
+            out["%s_missing" % name] = (
+                "no published %s translation in the dataset for this hadith — render the "
+                "matn yourself and mark the block src=arabic" % lang["name"])
+        return out
     if not r["english"].strip():
         out["english_missing"] = ("no published English in the dataset for this hadith — "
                                   "render the matn yourself and mark the block src=arabic")
@@ -43,8 +55,10 @@ def main(argv=None):
     p.add_argument("--prefer", default=None, metavar="COLLECTION",
                    help="the collection the AUTHOR cites (takhrij) — wins ties; "
                         "an unbundled collection is a harmless no-op")
+    p.add_argument("--target", default=None,
+                   help="target language of the run: en (default) or fr; also $TRANSLATE_TARGET")
     args = p.parse_args(argv)
-    print(json.dumps(match(args.match, args.min_conf, prefer=args.prefer),
+    print(json.dumps(match(args.match, args.min_conf, prefer=args.prefer, target=args.target),
                      ensure_ascii=False, indent=2))
 
 

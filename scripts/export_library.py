@@ -23,6 +23,7 @@ import subprocess
 import sys
 
 from retrieval.hadith_index import HadithIndex
+from retrieval.lang import for_run, srt_name
 from retrieval.quran_index import QuranIndex
 from scripts.gate import gate_book, gate_lecture
 from scripts.transcript import check_run as check_transcript, lecture_title
@@ -67,7 +68,7 @@ def _lecture_files(run, video_ok=lambda run, name: True, skipped=None):
     skipped = [] if skipped is None else skipped
     out = run / "output"
     files = {name: out / name for name in (
-        "%s.ar.md" % run.name, "%s.en.srt" % run.name, "bilingual.md", "transcript-changes.md")}
+        "%s.ar.md" % run.name, srt_name(run), "bilingual.md", "transcript-changes.md")}
     notes = run / "work" / "transcript" / "notes.md"
     if notes.exists():
         files["transcript-notes.md"] = notes
@@ -192,7 +193,7 @@ def _readme(books, lectures, held=()):
             nn = nn if key else ""
             files = " · ".join([
                 "[تفريغ عربي](%s%s.ar.md)" % (base, run.name),
-                "[English subtitles](%s%s.en.srt)" % (base, run.name),
+                "[%s subtitles](%s%s)" % (for_run(run)["name"], base, srt_name(run)),
                 "[Bilingual](%sbilingual.md)" % base,
                 "[Changes](%stranscript-changes.md)" % base]
                 + (["[Notes](%stranscript-notes.md)" % base]
@@ -217,10 +218,20 @@ def export(library, runs="runs", gate_fns=None, video_ok=None):
         raise SystemExit("no runs folder at %s: nothing exported, nothing pruned" % runs)
     if gate_fns is None:
         q, h = QuranIndex.load(), HadithIndex.load()
+        by_lang = {"en": (q, h)}
+
+        def indexes(r):
+            """The run's target-language indexes (a French lecture checks French text)."""
+            code = for_run(r)["code"]
+            if code not in by_lang:
+                by_lang[code] = (QuranIndex.load(target=code), HadithIndex.load(target=code))
+            return by_lang[code]
+
         # A lecture's transcript is re-rendered from its checked blocks before the gate, so
         # a hand-edited output/<slug>.ar.md can never be what gets exported.
         gate_fns = (lambda r: gate_book(r, r / "work", q, h)[0],
-                    lambda r: check_transcript(r, q, write=True)[0] or gate_lecture(r, r / "work", q, h)[0])
+                    lambda r: check_transcript(r, q, write=True)[0]
+                    or gate_lecture(r, r / "work", *indexes(r))[0])
         if video_ok is None:
             from scripts.video import check as check_video
             video_ok = lambda run, name: not check_video(run, name, q, h)[0]
